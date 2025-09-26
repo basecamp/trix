@@ -16,8 +16,8 @@ Copyright © 2026 37signals, LLC
   var style = "dist/trix.css";
   var files = [
   	"dist/*.css",
-  	"dist/*.js",
-  	"dist/*.map",
+  	"dist/**/*.js",
+  	"dist/**/*.map",
   	"src/{inspector,trix}/*.js"
   ];
   var repository = {
@@ -92,6 +92,14 @@ Copyright © 2026 37signals, LLC
   var engines = {
   	node: ">= 18"
   };
+  var peerDependencies = {
+  	"@rails/actiontext": "^8.1.100"
+  };
+  var peerDependenciesMeta = {
+  	"@rails/actiontext": {
+  		optional: true
+  	}
+  };
   var _package = {
   	name: name,
   	version: version,
@@ -110,7 +118,9 @@ Copyright © 2026 37signals, LLC
   	resolutions: resolutions,
   	scripts: scripts,
   	dependencies: dependencies,
-  	engines: engines
+  	engines: engines,
+  	peerDependencies: peerDependencies,
+  	peerDependenciesMeta: peerDependenciesMeta
   };
 
   const attachmentSelector = "[data-trix-attachment]";
@@ -1828,207 +1838,121 @@ $\
     }
   }
 
-  /*! @license DOMPurify 3.5.1 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.5.1/LICENSE */
-  function _OverloadYield$1(e, d) {
-    this.v = e, this.k = d;
+  /*! @license DOMPurify 3.2.7 | (c) Cure53 and other contributors | Released under the Apache license 2.0 and Mozilla Public License 2.0 | github.com/cure53/DOMPurify/blob/3.2.7/LICENSE */
+
+  const {
+    entries,
+    setPrototypeOf,
+    isFrozen,
+    getPrototypeOf,
+    getOwnPropertyDescriptor
+  } = Object;
+  let {
+    freeze,
+    seal,
+    create
+  } = Object; // eslint-disable-line import/no-mutable-exports
+  let {
+    apply,
+    construct
+  } = typeof Reflect !== 'undefined' && Reflect;
+  if (!freeze) {
+    freeze = function freeze(x) {
+      return x;
+    };
   }
-  function _arrayLikeToArray$1(r, a) {
-    (null == a || a > r.length) && (a = r.length);
-    for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-    return n;
+  if (!seal) {
+    seal = function seal(x) {
+      return x;
+    };
   }
-  function _iterableToArrayLimit$1(r, t) {
-    var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-    if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
-    if (null != e) {
-      var l,
-        n,
-        i,
-        a,
-        u = [],
-        o = !0,
-        f = !1;
-      try {
-        if (i = (e = e.call(r)).next, 0 === t) {
-          if (Object(e) !== e) return;
-          o = !1;
-        } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0);
-      } catch (r) {
-        f = !0, n = r;
-      } finally {
-        try {
-          if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return;
-        } finally {
-          if (f) throw n;
-        }
+  if (!apply) {
+    apply = function apply(func, thisArg) {
+      for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) {
+        args[_key - 2] = arguments[_key];
       }
-      return u;
-    }
+      return func.apply(thisArg, args);
+    };
   }
-  function _nonIterableRest$1() {
-    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
-  function _slicedToArray$1(r, e) {
-    return _iterableToArrayLimit$1(r, e) || _unsupportedIterableToArray$1(r, e) || _nonIterableRest$1();
-  }
-  function _unsupportedIterableToArray$1(r, a) {
-    if (r) {
-      if ("string" == typeof r) return _arrayLikeToArray$1(r, a);
-      var t = {}.toString.call(r).slice(8, -1);
-      return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray$1(r, a) : void 0;
-    }
-  }
-  function AsyncGenerator$1(e) {
-    var t, n;
-    function resume(t, n) {
-      try {
-        var r = e[t](n),
-          o = r.value,
-          u = o instanceof _OverloadYield$1;
-        Promise.resolve(u ? o.v : o).then(function (n) {
-          if (u) {
-            var i = "return" === t && o.k ? t : "next";
-            if (!o.k || n.done) return resume(i, n);
-            n = e[i](n).value;
-          }
-          settle(!!r.done, n);
-        }, function (e) {
-          resume("throw", e);
-        });
-      } catch (e) {
-        settle(2, e);
+  if (!construct) {
+    construct = function construct(Func) {
+      for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) {
+        args[_key2 - 1] = arguments[_key2];
       }
-    }
-    function settle(e, r) {
-      2 === e ? t.reject(r) : t.resolve({
-        value: r,
-        done: e
-      }), (t = t.next) ? resume(t.key, t.arg) : n = null;
-    }
-    this._invoke = function (e, r) {
-      return new Promise(function (o, u) {
-        var i = {
-          key: e,
-          arg: r,
-          resolve: o,
-          reject: u,
-          next: null
-        };
-        n ? n = n.next = i : (t = n = i, resume(e, r));
-      });
-    }, "function" != typeof e.return && (this.return = void 0);
+      return new Func(...args);
+    };
   }
-  AsyncGenerator$1.prototype["function" == typeof Symbol && Symbol.asyncIterator || "@@asyncIterator"] = function () {
-    return this;
-  }, AsyncGenerator$1.prototype.next = function (e) {
-    return this._invoke("next", e);
-  }, AsyncGenerator$1.prototype.throw = function (e) {
-    return this._invoke("throw", e);
-  }, AsyncGenerator$1.prototype.return = function (e) {
-    return this._invoke("return", e);
-  };
-  const entries = Object.entries;
-  const objectKeys = Object.keys;
-  const setPrototypeOf = Object.setPrototypeOf;
-  const isFrozen = Object.isFrozen;
-  const getPrototypeOf = Object.getPrototypeOf;
-  const getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-  let freeze = Object.freeze;
-  let seal = Object.seal;
-  let create = Object.create;
-  let _ref = typeof Reflect !== "undefined" && Reflect;
-  let apply = _ref.apply;
-  let construct = _ref.construct;
-  if (!freeze) freeze = function freeze(x) {
-    return x;
-  };
-  if (!seal) seal = function seal(x) {
-    return x;
-  };
-  if (!apply) apply = function apply(func, thisArg) {
-    for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) args[_key - 2] = arguments[_key];
-    return func.apply(thisArg, args);
-  };
-  if (!construct) construct = function construct(Func) {
-    for (var _len2 = arguments.length, args = new Array(_len2 > 1 ? _len2 - 1 : 0), _key2 = 1; _key2 < _len2; _key2++) args[_key2 - 1] = arguments[_key2];
-    return new Func(...args);
-  };
   const arrayForEach = unapply(Array.prototype.forEach);
   const arrayLastIndexOf = unapply(Array.prototype.lastIndexOf);
   const arrayPop = unapply(Array.prototype.pop);
   const arrayPush = unapply(Array.prototype.push);
-  const arraySlice = unapply(Array.prototype.slice);
   const arraySplice = unapply(Array.prototype.splice);
-  const arrayIsArray = Array.isArray;
-  const setCreate = unconstruct(Set);
-  const setAdd = unapply(Set.prototype.add);
-  const setHas = unapply(Set.prototype.has);
-  const setDelete = unapply(Set.prototype.delete);
-  const mapCreate = unconstruct(Map);
-  const mapGet = unapply(Map.prototype.get);
-  const mapSet = unapply(Map.prototype.set);
   const stringToLowerCase = unapply(String.prototype.toLowerCase);
   const stringToString = unapply(String.prototype.toString);
   const stringMatch = unapply(String.prototype.match);
   const stringReplace = unapply(String.prototype.replace);
   const stringIndexOf = unapply(String.prototype.indexOf);
   const stringTrim = unapply(String.prototype.trim);
-  const numberToString = unapply(Number.prototype.toString);
-  const booleanToString = unapply(Boolean.prototype.toString);
-  const bigintToString = typeof BigInt === "undefined" ? null : unapply(BigInt.prototype.toString);
-  const symbolToString = typeof Symbol === "undefined" ? null : unapply(Symbol.prototype.toString);
   const objectHasOwnProperty = unapply(Object.prototype.hasOwnProperty);
-  const objectToString = unapply(Object.prototype.toString);
-  const regExpTestRaw = RegExp.prototype.test;
-  const regExpTest = function regExpTest(regExp, value) {
-    if (regExp instanceof RegExp) regExp.lastIndex = 0;
-    return apply(regExpTestRaw, regExp, [value]);
-  };
+  const regExpTest = unapply(RegExp.prototype.test);
   const typeErrorCreate = unconstruct(TypeError);
   /**
-  * Creates a new function that calls the given function with a specified thisArg and arguments.
-  *
-  * @param func - The function to be wrapped and called.
-  * @returns A new function that calls the given function with a specified thisArg and arguments.
-  */
+   * Creates a new function that calls the given function with a specified thisArg and arguments.
+   *
+   * @param func - The function to be wrapped and called.
+   * @returns A new function that calls the given function with a specified thisArg and arguments.
+   */
   function unapply(func) {
     return function (thisArg) {
-      for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) args[_key3 - 1] = arguments[_key3];
+      if (thisArg instanceof RegExp) {
+        thisArg.lastIndex = 0;
+      }
+      for (var _len3 = arguments.length, args = new Array(_len3 > 1 ? _len3 - 1 : 0), _key3 = 1; _key3 < _len3; _key3++) {
+        args[_key3 - 1] = arguments[_key3];
+      }
       return apply(func, thisArg, args);
     };
   }
   /**
-  * Creates a new function that constructs an instance of the given constructor function with the provided arguments.
-  *
-  * @param func - The constructor function to be wrapped and called.
-  * @returns A new function that constructs an instance of the given constructor function with the provided arguments.
-  */
+   * Creates a new function that constructs an instance of the given constructor function with the provided arguments.
+   *
+   * @param func - The constructor function to be wrapped and called.
+   * @returns A new function that constructs an instance of the given constructor function with the provided arguments.
+   */
   function unconstruct(Func) {
     return function () {
-      for (var _len4 = arguments.length, args = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) args[_key4] = arguments[_key4];
+      for (var _len4 = arguments.length, args = new Array(_len4), _key4 = 0; _key4 < _len4; _key4++) {
+        args[_key4] = arguments[_key4];
+      }
       return construct(Func, args);
     };
   }
   /**
-  * Add properties to a lookup table
-  *
-  * @param set - The set to which elements will be added.
-  * @param array - The array containing elements to be added to the set.
-  * @param transformCaseFunc - An optional function to transform the case of each element before adding to the set.
-  * @returns The modified set with added elements.
-  */
+   * Add properties to a lookup table
+   *
+   * @param set - The set to which elements will be added.
+   * @param array - The array containing elements to be added to the set.
+   * @param transformCaseFunc - An optional function to transform the case of each element before adding to the set.
+   * @returns The modified set with added elements.
+   */
   function addToSet(set, array) {
-    let transformCaseFunc = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : stringToLowerCase;
-    if (setPrototypeOf) setPrototypeOf(set, null);
-    if (!arrayIsArray(array)) return set;
+    let transformCaseFunc = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : stringToLowerCase;
+    if (setPrototypeOf) {
+      // Make 'in' and truthy checks like Boolean(set.constructor)
+      // independent of any properties defined on Object.prototype.
+      // Prevent prototype setters from intercepting set as a this value.
+      setPrototypeOf(set, null);
+    }
     let l = array.length;
     while (l--) {
       let element = array[l];
-      if (typeof element === "string") {
+      if (typeof element === 'string') {
         const lcElement = transformCaseFunc(element);
         if (lcElement !== element) {
-          if (!isFrozen(array)) array[l] = lcElement;
+          // Config presets (e.g. tags.js, attrs.js) are immutable.
+          if (!isFrozen(array)) {
+            array[l] = lcElement;
+          }
           element = lcElement;
         }
       }
@@ -2037,95 +1961,59 @@ $\
     return set;
   }
   /**
-  * Clean up an array to harden against CSPP
-  *
-  * @param array - The array to be cleaned.
-  * @returns The cleaned version of the array
-  */
+   * Clean up an array to harden against CSPP
+   *
+   * @param array - The array to be cleaned.
+   * @returns The cleaned version of the array
+   */
   function cleanArray(array) {
-    for (let index = 0; index < array.length; index++) if (!objectHasOwnProperty(array, index)) array[index] = null;
+    for (let index = 0; index < array.length; index++) {
+      const isPropertyExist = objectHasOwnProperty(array, index);
+      if (!isPropertyExist) {
+        array[index] = null;
+      }
+    }
     return array;
   }
   /**
-  * Shallow clone an object
-  *
-  * @param object - The object to be cloned.
-  * @returns A new object that copies the original.
-  */
+   * Shallow clone an object
+   *
+   * @param object - The object to be cloned.
+   * @returns A new object that copies the original.
+   */
   function clone(object) {
     const newObject = create(null);
-    for (const _ref2 of entries(object)) {
-      var _ref3 = _slicedToArray$1(_ref2, 2);
-      const property = _ref3[0];
-      const value = _ref3[1];
-      if (objectHasOwnProperty(object, property)) {
-        if (arrayIsArray(value)) newObject[property] = cleanArray(value);else if (value && typeof value === "object" && value.constructor === Object) newObject[property] = clone(value);else newObject[property] = value;
+    for (const [property, value] of entries(object)) {
+      const isPropertyExist = objectHasOwnProperty(object, property);
+      if (isPropertyExist) {
+        if (Array.isArray(value)) {
+          newObject[property] = cleanArray(value);
+        } else if (value && typeof value === 'object' && value.constructor === Object) {
+          newObject[property] = clone(value);
+        } else {
+          newObject[property] = value;
+        }
       }
     }
     return newObject;
   }
   /**
-  * Copy a flat lookup table
-  *
-  * @param set - The set to copy.
-  * @returns A new prototype-free set with the same entries.
-  */
-  function cloneSet(set) {
-    const newSet = create(null);
-    const keys = objectKeys(set);
-    let l = keys.length;
-    while (l--) newSet[keys[l]] = set[keys[l]];
-    return newSet;
-  }
-  /**
-  * Convert non-node values into strings without depending on direct property access.
-  *
-  * @param value - The value to stringify.
-  * @returns A string representation of the provided value.
-  */
-  function stringifyValue(value) {
-    switch (typeof value) {
-      case "string":
-        return value;
-      case "number":
-        return numberToString(value);
-      case "boolean":
-        return booleanToString(value);
-      case "bigint":
-        return bigintToString ? bigintToString(value) : "0";
-      case "symbol":
-        return symbolToString ? symbolToString(value) : "Symbol()";
-      case "undefined":
-        return objectToString(value);
-      case "function":
-      case "object":
-        {
-          if (value === null) return objectToString(value);
-          const valueAsRecord = value;
-          const valueToString = lookupGetter(valueAsRecord, "toString");
-          if (typeof valueToString === "function") {
-            const stringified = valueToString(valueAsRecord);
-            return typeof stringified === "string" ? stringified : objectToString(stringified);
-          }
-          return objectToString(value);
-        }
-      default:
-        return objectToString(value);
-    }
-  }
-  /**
-  * This method automatically checks if the prop is function or getter and behaves accordingly.
-  *
-  * @param object - The object to look up the getter function in its prototype chain.
-  * @param prop - The property name for which to find the getter function.
-  * @returns The getter function found in the prototype chain or a fallback function.
-  */
+   * This method automatically checks if the prop is function or getter and behaves accordingly.
+   *
+   * @param object - The object to look up the getter function in its prototype chain.
+   * @param prop - The property name for which to find the getter function.
+   * @returns The getter function found in the prototype chain or a fallback function.
+   */
   function lookupGetter(object, prop) {
     while (object !== null) {
       const desc = getOwnPropertyDescriptor(object, prop);
       if (desc) {
-        if (desc.get) return unapply(desc.get);
-        if (typeof desc.value === "function") return unapply(desc.value);
+        if (desc.get) {
+          return unapply(desc.get);
+        }
+        if (typeof desc.value === 'function') {
+          return unapply(desc.value);
+        }
       }
       object = getPrototypeOf(object);
     }
@@ -2134,93 +2022,93 @@ $\
     }
     return fallbackValue;
   }
-  /**
-  * Like lookupGetter, but for accessor properties only, and returns null
-  * instead of a null-returning fallback when no getter exists on the chain.
-  * Lets a caller fall back to a direct property read in environments that
-  * lack the getter, where a fallback returning null would be indistinguishable
-  * from a legitimate null value (e.g. namespaceURI of a no-namespace element).
-  *
-  * @param object - The object (usually a prototype) to start the lookup at.
-  * @param prop - The accessor property name.
-  * @returns The unapplied getter, or null if none was found.
-  */
-  function lookupAccessor(object, prop) {
-    while (object !== null) {
-      const desc = getOwnPropertyDescriptor(object, prop);
-      if (desc) return desc.get ? unapply(desc.get) : null;
-      object = getPrototypeOf(object);
-    }
-    return null;
-  }
-  function isRegex(value) {
-    if (!value) return false;
-    try {
-      regExpTest(value, "");
-      return true;
-    } catch (_unused) {
-      return false;
-    }
-  }
-  const html$1 = freeze(["a", "abbr", "acronym", "address", "area", "article", "aside", "audio", "b", "bdi", "bdo", "big", "blink", "blockquote", "body", "br", "button", "canvas", "caption", "center", "cite", "code", "col", "colgroup", "content", "data", "datalist", "dd", "decorator", "del", "details", "dfn", "dialog", "dir", "div", "dl", "dt", "element", "em", "fieldset", "figcaption", "figure", "font", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "head", "header", "hgroup", "hr", "html", "i", "img", "input", "ins", "kbd", "label", "legend", "li", "main", "map", "mark", "marquee", "menu", "menuitem", "meter", "nav", "nobr", "ol", "optgroup", "option", "output", "p", "picture", "pre", "progress", "q", "rp", "rt", "ruby", "s", "samp", "search", "section", "select", "shadow", "slot", "small", "source", "spacer", "span", "strike", "strong", "style", "sub", "summary", "sup", "table", "tbody", "td", "template", "textarea", "tfoot", "th", "thead", "time", "tr", "track", "tt", "u", "ul", "var", "video", "wbr"]);
-  const svg$1 = freeze(["svg", "a", "altglyph", "altglyphdef", "altglyphitem", "animatecolor", "animatemotion", "animatetransform", "circle", "clippath", "defs", "desc", "ellipse", "filter", "font", "g", "glyph", "glyphref", "hkern", "image", "line", "lineargradient", "marker", "mask", "metadata", "mpath", "path", "pattern", "polygon", "polyline", "radialgradient", "rect", "stop", "style", "switch", "symbol", "text", "textpath", "title", "tref", "tspan", "view", "vkern"]);
-  const svgFilters = freeze(["feBlend", "feColorMatrix", "feComponentTransfer", "feComposite", "feConvolveMatrix", "feDiffuseLighting", "feDisplacementMap", "feDistantLight", "feDropShadow", "feFlood", "feFuncA", "feFuncB", "feFuncG", "feFuncR", "feGaussianBlur", "feImage", "feMerge", "feMergeNode", "feMorphology", "feOffset", "fePointLight", "feSpecularLighting", "feSpotLight", "feTile", "feTurbulence"]);
-  const svgDisallowed = freeze(["animate", "color-profile", "cursor", "discard", "font-face", "font-face-format", "font-face-name", "font-face-src", "font-face-uri", "foreignobject", "hatch", "hatchpath", "mesh", "meshgradient", "meshpatch", "meshrow", "missing-glyph", "script", "set", "solidcolor", "unknown", "use"]);
-  const mathMl$1 = freeze(["math", "menclose", "merror", "mfenced", "mfrac", "mglyph", "mi", "mlabeledtr", "mmultiscripts", "mn", "mo", "mover", "mpadded", "mphantom", "mroot", "mrow", "ms", "mspace", "msqrt", "mstyle", "msub", "msup", "msubsup", "mtable", "mtd", "mtext", "mtr", "munder", "munderover", "mprescripts"]);
-  const mathMlDisallowed = freeze(["maction", "maligngroup", "malignmark", "mlongdiv", "mscarries", "mscarry", "msgroup", "mstack", "msline", "msrow", "semantics", "annotation", "annotation-xml", "mprescripts", "none"]);
-  const text = freeze(["#text"]);
-  const html = freeze(["accept", "action", "align", "alt", "autocapitalize", "autocomplete", "autopictureinpicture", "autoplay", "background", "bgcolor", "border", "capture", "cellpadding", "cellspacing", "checked", "cite", "class", "clear", "color", "cols", "colspan", "command", "commandfor", "controls", "controlslist", "coords", "crossorigin", "datetime", "decoding", "default", "dir", "disabled", "disablepictureinpicture", "disableremoteplayback", "download", "draggable", "enctype", "enterkeyhint", "exportparts", "face", "for", "headers", "height", "hidden", "high", "href", "hreflang", "id", "inert", "inputmode", "integrity", "ismap", "kind", "label", "lang", "list", "loading", "loop", "low", "max", "maxlength", "media", "method", "min", "minlength", "multiple", "muted", "name", "nonce", "noshade", "novalidate", "nowrap", "open", "optimum", "part", "pattern", "placeholder", "playsinline", "popover", "popovertarget", "popovertargetaction", "poster", "preload", "pubdate", "radiogroup", "readonly", "rel", "required", "rev", "reversed", "role", "rows", "rowspan", "spellcheck", "scope", "selected", "shape", "size", "sizes", "slot", "span", "srclang", "start", "src", "srcset", "step", "style", "summary", "tabindex", "title", "translate", "type", "usemap", "valign", "value", "width", "wrap", "xmlns"]);
-  const svg = freeze(["accent-height", "accumulate", "additive", "alignment-baseline", "amplitude", "ascent", "attributename", "attributetype", "azimuth", "basefrequency", "baseline-shift", "begin", "bias", "by", "class", "clip", "clippathunits", "clip-path", "clip-rule", "color", "color-interpolation", "color-interpolation-filters", "color-profile", "color-rendering", "cx", "cy", "d", "dx", "dy", "diffuseconstant", "direction", "display", "divisor", "dominant-baseline", "dur", "edgemode", "elevation", "end", "exponent", "fill", "fill-opacity", "fill-rule", "filter", "filterunits", "flood-color", "flood-opacity", "font-family", "font-size", "font-size-adjust", "font-stretch", "font-style", "font-variant", "font-weight", "fx", "fy", "g1", "g2", "glyph-name", "glyphref", "gradientunits", "gradienttransform", "height", "href", "id", "image-rendering", "in", "in2", "intercept", "k", "k1", "k2", "k3", "k4", "kerning", "keypoints", "keysplines", "keytimes", "lang", "lengthadjust", "letter-spacing", "kernelmatrix", "kernelunitlength", "lighting-color", "local", "marker-end", "marker-mid", "marker-start", "markerheight", "markerunits", "markerwidth", "maskcontentunits", "maskunits", "max", "mask", "mask-type", "media", "method", "mode", "min", "name", "numoctaves", "offset", "operator", "opacity", "order", "orient", "orientation", "origin", "overflow", "paint-order", "path", "pathlength", "patterncontentunits", "patterntransform", "patternunits", "pointer-events", "points", "preservealpha", "preserveaspectratio", "primitiveunits", "r", "rx", "ry", "radius", "refx", "refy", "repeatcount", "repeatdur", "restart", "result", "rotate", "scale", "seed", "shape-rendering", "slope", "specularconstant", "specularexponent", "spreadmethod", "startoffset", "stddeviation", "stitchtiles", "stop-color", "stop-opacity", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-opacity", "stroke", "stroke-width", "style", "surfacescale", "systemlanguage", "tabindex", "tablevalues", "targetx", "targety", "transform", "transform-origin", "text-anchor", "text-decoration", "text-orientation", "text-rendering", "textlength", "type", "u1", "u2", "unicode", "values", "vector-effect", "viewbox", "visibility", "version", "vert-adv-y", "vert-origin-x", "vert-origin-y", "width", "word-spacing", "wrap", "writing-mode", "xchannelselector", "ychannelselector", "x", "x1", "x2", "xmlns", "y", "y1", "y2", "z", "zoomandpan"]);
-  const mathMl = freeze(["accent", "accentunder", "align", "bevelled", "close", "columnalign", "columnlines", "columnspacing", "columnspan", "denomalign", "depth", "dir", "display", "displaystyle", "encoding", "fence", "frame", "height", "href", "id", "largeop", "length", "linethickness", "lquote", "lspace", "mathbackground", "mathcolor", "mathsize", "mathvariant", "maxsize", "minsize", "movablelimits", "notation", "numalign", "open", "rowalign", "rowlines", "rowspacing", "rowspan", "rspace", "rquote", "scriptlevel", "scriptminsize", "scriptsizemultiplier", "selection", "separator", "separators", "stretchy", "subscriptshift", "supscriptshift", "symmetric", "voffset", "width", "xmlns"]);
-  const xml = freeze(["xlink:href", "xml:id", "xlink:title", "xml:space", "xmlns:xlink"]);
-  const MUSTACHE_EXPR = seal(/{{[\w\W]*|^[\w\W]*}}/g);
-  const ERB_EXPR = seal(/<%[\w\W]*|^[\w\W]*%>/g);
-  const TMPLIT_EXPR = seal(/\${[\w\W]*/g);
-  const TMPL_MARKER = seal(/{{|}}|\${|<%|%>/);
-  const NON_WHITESPACE = seal(/[^\t\n\f\r ]/);
-  const NUL = seal(/\u0000/g);
-  const DATA_ATTR = seal(/^data-[\-\w.\u00B7-\uFFFF]+$/);
-  const ARIA_ATTR = seal(/^aria-[\-\w]+$/);
-  const IS_ALLOWED_URI = seal(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i);
+  const html$1 = freeze(['a', 'abbr', 'acronym', 'address', 'area', 'article', 'aside', 'audio', 'b', 'bdi', 'bdo', 'big', 'blink', 'blockquote', 'body', 'br', 'button', 'canvas', 'caption', 'center', 'cite', 'code', 'col', 'colgroup', 'content', 'data', 'datalist', 'dd', 'decorator', 'del', 'details', 'dfn', 'dialog', 'dir', 'div', 'dl', 'dt', 'element', 'em', 'fieldset', 'figcaption', 'figure', 'font', 'footer', 'form', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'head', 'header', 'hgroup', 'hr', 'html', 'i', 'img', 'input', 'ins', 'kbd', 'label', 'legend', 'li', 'main', 'map', 'mark', 'marquee', 'menu', 'menuitem', 'meter', 'nav', 'nobr', 'ol', 'optgroup', 'option', 'output', 'p', 'picture', 'pre', 'progress', 'q', 'rp', 'rt', 'ruby', 's', 'samp', 'search', 'section', 'select', 'shadow', 'slot', 'small', 'source', 'spacer', 'span', 'strike', 'strong', 'style', 'sub', 'summary', 'sup', 'table', 'tbody', 'td', 'template', 'textarea', 'tfoot', 'th', 'thead', 'time', 'tr', 'track', 'tt', 'u', 'ul', 'var', 'video', 'wbr']);
+  const svg$1 = freeze(['svg', 'a', 'altglyph', 'altglyphdef', 'altglyphitem', 'animatecolor', 'animatemotion', 'animatetransform', 'circle', 'clippath', 'defs', 'desc', 'ellipse', 'enterkeyhint', 'exportparts', 'filter', 'font', 'g', 'glyph', 'glyphref', 'hkern', 'image', 'inputmode', 'line', 'lineargradient', 'marker', 'mask', 'metadata', 'mpath', 'part', 'path', 'pattern', 'polygon', 'polyline', 'radialgradient', 'rect', 'slot', 'stop', 'style', 'switch', 'symbol', 'text', 'textpath', 'title', 'tref', 'tspan', 'view', 'vkern']);
+  const svgFilters = freeze(['feBlend', 'feColorMatrix', 'feComponentTransfer', 'feComposite', 'feConvolveMatrix', 'feDiffuseLighting', 'feDisplacementMap', 'feDistantLight', 'feDropShadow', 'feFlood', 'feFuncA', 'feFuncB', 'feFuncG', 'feFuncR', 'feGaussianBlur', 'feImage', 'feMerge', 'feMergeNode', 'feMorphology', 'feOffset', 'fePointLight', 'feSpecularLighting', 'feSpotLight', 'feTile', 'feTurbulence']);
+  // List of SVG elements that are disallowed by default.
+  // We still need to know them so that we can do namespace
+  // checks properly in case one wants to add them to
+  // allow-list.
+  const svgDisallowed = freeze(['animate', 'color-profile', 'cursor', 'discard', 'font-face', 'font-face-format', 'font-face-name', 'font-face-src', 'font-face-uri', 'foreignobject', 'hatch', 'hatchpath', 'mesh', 'meshgradient', 'meshpatch', 'meshrow', 'missing-glyph', 'script', 'set', 'solidcolor', 'unknown', 'use']);
+  const mathMl$1 = freeze(['math', 'menclose', 'merror', 'mfenced', 'mfrac', 'mglyph', 'mi', 'mlabeledtr', 'mmultiscripts', 'mn', 'mo', 'mover', 'mpadded', 'mphantom', 'mroot', 'mrow', 'ms', 'mspace', 'msqrt', 'mstyle', 'msub', 'msup', 'msubsup', 'mtable', 'mtd', 'mtext', 'mtr', 'munder', 'munderover', 'mprescripts']);
+  // Similarly to SVG, we want to know all MathML elements,
+  // even those that we disallow by default.
+  const mathMlDisallowed = freeze(['maction', 'maligngroup', 'malignmark', 'mlongdiv', 'mscarries', 'mscarry', 'msgroup', 'mstack', 'msline', 'msrow', 'semantics', 'annotation', 'annotation-xml', 'mprescripts', 'none']);
+  const text = freeze(['#text']);
+  const html = freeze(['accept', 'action', 'align', 'alt', 'autocapitalize', 'autocomplete', 'autopictureinpicture', 'autoplay', 'background', 'bgcolor', 'border', 'capture', 'cellpadding', 'cellspacing', 'checked', 'cite', 'class', 'clear', 'color', 'cols', 'colspan', 'controls', 'controlslist', 'coords', 'crossorigin', 'datetime', 'decoding', 'default', 'dir', 'disabled', 'disablepictureinpicture', 'disableremoteplayback', 'download', 'draggable', 'enctype', 'enterkeyhint', 'exportparts', 'face', 'for', 'headers', 'height', 'hidden', 'high', 'href', 'hreflang', 'id', 'inert', 'inputmode', 'integrity', 'ismap', 'kind', 'label', 'lang', 'list', 'loading', 'loop', 'low', 'max', 'maxlength', 'media', 'method', 'min', 'minlength', 'multiple', 'muted', 'name', 'nonce', 'noshade', 'novalidate', 'nowrap', 'open', 'optimum', 'part', 'pattern', 'placeholder', 'playsinline', 'popover', 'popovertarget', 'popovertargetaction', 'poster', 'preload', 'pubdate', 'radiogroup', 'readonly', 'rel', 'required', 'rev', 'reversed', 'role', 'rows', 'rowspan', 'spellcheck', 'scope', 'selected', 'shape', 'size', 'sizes', 'slot', 'span', 'srclang', 'start', 'src', 'srcset', 'step', 'style', 'summary', 'tabindex', 'title', 'translate', 'type', 'usemap', 'valign', 'value', 'width', 'wrap', 'xmlns', 'slot']);
+  const svg = freeze(['accent-height', 'accumulate', 'additive', 'alignment-baseline', 'amplitude', 'ascent', 'attributename', 'attributetype', 'azimuth', 'basefrequency', 'baseline-shift', 'begin', 'bias', 'by', 'class', 'clip', 'clippathunits', 'clip-path', 'clip-rule', 'color', 'color-interpolation', 'color-interpolation-filters', 'color-profile', 'color-rendering', 'cx', 'cy', 'd', 'dx', 'dy', 'diffuseconstant', 'direction', 'display', 'divisor', 'dur', 'edgemode', 'elevation', 'end', 'exponent', 'fill', 'fill-opacity', 'fill-rule', 'filter', 'filterunits', 'flood-color', 'flood-opacity', 'font-family', 'font-size', 'font-size-adjust', 'font-stretch', 'font-style', 'font-variant', 'font-weight', 'fx', 'fy', 'g1', 'g2', 'glyph-name', 'glyphref', 'gradientunits', 'gradienttransform', 'height', 'href', 'id', 'image-rendering', 'in', 'in2', 'intercept', 'k', 'k1', 'k2', 'k3', 'k4', 'kerning', 'keypoints', 'keysplines', 'keytimes', 'lang', 'lengthadjust', 'letter-spacing', 'kernelmatrix', 'kernelunitlength', 'lighting-color', 'local', 'marker-end', 'marker-mid', 'marker-start', 'markerheight', 'markerunits', 'markerwidth', 'maskcontentunits', 'maskunits', 'max', 'mask', 'media', 'method', 'mode', 'min', 'name', 'numoctaves', 'offset', 'operator', 'opacity', 'order', 'orient', 'orientation', 'origin', 'overflow', 'paint-order', 'path', 'pathlength', 'patterncontentunits', 'patterntransform', 'patternunits', 'points', 'preservealpha', 'preserveaspectratio', 'primitiveunits', 'r', 'rx', 'ry', 'radius', 'refx', 'refy', 'repeatcount', 'repeatdur', 'restart', 'result', 'rotate', 'scale', 'seed', 'shape-rendering', 'slope', 'specularconstant', 'specularexponent', 'spreadmethod', 'startoffset', 'stddeviation', 'stitchtiles', 'stop-color', 'stop-opacity', 'stroke-dasharray', 'stroke-dashoffset', 'stroke-linecap', 'stroke-linejoin', 'stroke-miterlimit', 'stroke-opacity', 'stroke', 'stroke-width', 'style', 'surfacescale', 'systemlanguage', 'tabindex', 'tablevalues', 'targetx', 'targety', 'transform', 'transform-origin', 'text-anchor', 'text-decoration', 'text-rendering', 'textlength', 'type', 'u1', 'u2', 'unicode', 'values', 'viewbox', 'visibility', 'version', 'vert-adv-y', 'vert-origin-x', 'vert-origin-y', 'width', 'word-spacing', 'wrap', 'writing-mode', 'xchannelselector', 'ychannelselector', 'x', 'x1', 'x2', 'xmlns', 'y', 'y1', 'y2', 'z', 'zoomandpan']);
+  const mathMl = freeze(['accent', 'accentunder', 'align', 'bevelled', 'close', 'columnsalign', 'columnlines', 'columnspan', 'denomalign', 'depth', 'dir', 'display', 'displaystyle', 'encoding', 'fence', 'frame', 'height', 'href', 'id', 'largeop', 'length', 'linethickness', 'lspace', 'lquote', 'mathbackground', 'mathcolor', 'mathsize', 'mathvariant', 'maxsize', 'minsize', 'movablelimits', 'notation', 'numalign', 'open', 'rowalign', 'rowlines', 'rowspacing', 'rowspan', 'rspace', 'rquote', 'scriptlevel', 'scriptminsize', 'scriptsizemultiplier', 'selection', 'separator', 'separators', 'stretchy', 'subscriptshift', 'supscriptshift', 'symmetric', 'voffset', 'width', 'xmlns']);
+  const xml = freeze(['xlink:href', 'xml:id', 'xlink:title', 'xml:space', 'xmlns:xlink']);
+
+  // eslint-disable-next-line unicorn/better-regex
+  const MUSTACHE_EXPR = seal(/\{\{[\w\W]*|[\w\W]*\}\}/gm); // Specify template detection regex for SAFE_FOR_TEMPLATES mode
+  const ERB_EXPR = seal(/<%[\w\W]*|[\w\W]*%>/gm);
+  const TMPLIT_EXPR = seal(/\$\{[\w\W]*/gm); // eslint-disable-line unicorn/better-regex
+  const DATA_ATTR = seal(/^data-[\-\w.\u00B7-\uFFFF]+$/); // eslint-disable-line no-useless-escape
+  const ARIA_ATTR = seal(/^aria-[\-\w]+$/); // eslint-disable-line no-useless-escape
+  const IS_ALLOWED_URI = seal(/^(?:(?:(?:f|ht)tps?|mailto|tel|callto|sms|cid|xmpp|matrix):|[^a-z]|[a-z+.\-]+(?:[^a-z+.\-:]|$))/i // eslint-disable-line no-useless-escape
+  );
   const IS_SCRIPT_OR_DATA = seal(/^(?:\w+script|data):/i);
-  const ATTR_WHITESPACE = seal(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g);
+  const ATTR_WHITESPACE = seal(/[\u0000-\u0020\u00A0\u1680\u180E\u2000-\u2029\u205F\u3000]/g // eslint-disable-line no-control-regex
+  );
   const DOCTYPE_NAME = seal(/^html$/i);
   const CUSTOM_ELEMENT = seal(/^[a-z][.\w]*(-[.\w]+)+$/i);
-  const ELEMENT_MARKUP_PROBE = seal(/<[/\w!]/g);
-  const COMMENT_MARKUP_PROBE = seal(/<[/\w]/g);
-  const COMMENT_UNSAFE = seal(/<[/\w]|^-?>|--!?>|<!-$/g);
-  const FALLBACK_TAG_CLOSE = seal(/<\/no(script|embed|frames)/i);
-  const SELF_CLOSING_TAG = seal(/\/>/i);
-  const ATTR_VALUE_BREAKOUT = seal(/((--!?|])>)|<\/(style|script|title|xmp|textarea|noscript|iframe|noembed|noframes)/i);
-  const LEADING_WHITESPACE = seal(/^[\r\n\t ]+/);
+  var EXPRESSIONS = /*#__PURE__*/Object.freeze({
+    __proto__: null,
+    ARIA_ATTR: ARIA_ATTR,
+    ATTR_WHITESPACE: ATTR_WHITESPACE,
+    CUSTOM_ELEMENT: CUSTOM_ELEMENT,
+    DATA_ATTR: DATA_ATTR,
+    DOCTYPE_NAME: DOCTYPE_NAME,
+    ERB_EXPR: ERB_EXPR,
+    IS_ALLOWED_URI: IS_ALLOWED_URI,
+    IS_SCRIPT_OR_DATA: IS_SCRIPT_OR_DATA,
+    MUSTACHE_EXPR: MUSTACHE_EXPR,
+    TMPLIT_EXPR: TMPLIT_EXPR
+  });
+
+  /* eslint-disable @typescript-eslint/indent */
+  // https://developer.mozilla.org/en-US/docs/Web/API/Node/nodeType
   const NODE_TYPE = {
     element: 1,
+    attribute: 2,
     text: 3,
-    processingInstruction: 7,
+    cdataSection: 4,
+    entityReference: 5,
+    // Deprecated
+    entityNode: 6,
+    // Deprecated
+    progressingInstruction: 7,
     comment: 8,
     document: 9,
-    documentFragment: 11
+    documentType: 10,
+    documentFragment: 11,
+    notation: 12 // Deprecated
   };
-  const LITERAL_TEXT_ELEMENTS = freeze(addToSet({}, ["style", "script", "xmp", "iframe", "noembed", "noframes", "plaintext", "noscript"]));
-  const ESCAPABLE_TEXT_ELEMENTS = freeze(addToSet({}, ["textarea", "title"]));
-  const VOID_ELEMENTS = freeze(addToSet({}, ["area", "base", "basefont", "bgsound", "br", "col", "embed", "frame", "hr", "img", "input", "keygen", "link", "meta", "param", "source", "track", "wbr"]));
   const getGlobal = function getGlobal() {
-    return typeof window === "undefined" ? null : window;
+    return typeof window === 'undefined' ? null : window;
   };
   /**
-  * Creates a no-op policy for internal use only.
-  * Don't export this function outside this module!
-  * @param trustedTypes The policy factory.
-  * @param purifyHostElement The Script element used to load DOMPurify (to determine policy name suffix).
-  * @return The policy created (or null, if Trusted Types
-  * are not supported or creating the policy failed).
-  */
+   * Creates a no-op policy for internal use only.
+   * Don't export this function outside this module!
+   * @param trustedTypes The policy factory.
+   * @param purifyHostElement The Script element used to load DOMPurify (to determine policy name suffix).
+   * @return The policy created (or null, if Trusted Types
+   * are not supported or creating the policy failed).
+   */
   const _createTrustedTypesPolicy = function _createTrustedTypesPolicy(trustedTypes, purifyHostElement) {
-    if (typeof trustedTypes !== "object" || typeof trustedTypes.createPolicy !== "function") return null;
+    if (typeof trustedTypes !== 'object' || typeof trustedTypes.createPolicy !== 'function') {
+      return null;
+    }
+    // Allow the callers to control the unique policy name
+    // by adding a data-tt-policy-suffix to the script element with the DOMPurify.
+    // Policy creation with duplicate names throws in Trusted Types.
     let suffix = null;
-    const ATTR_NAME = "data-tt-policy-suffix";
-    if (purifyHostElement && purifyHostElement.hasAttribute(ATTR_NAME)) suffix = purifyHostElement.getAttribute(ATTR_NAME);
-    const policyName = "dompurify" + (suffix ? "#" + suffix : "");
+    const ATTR_NAME = 'data-tt-policy-suffix';
+    if (purifyHostElement && purifyHostElement.hasAttribute(ATTR_NAME)) {
+      suffix = purifyHostElement.getAttribute(ATTR_NAME);
+    }
+    const policyName = 'dompurify' + (suffix ? '#' + suffix : '');
     try {
       return trustedTypes.createPolicy(policyName, {
         createHTML(html) {
@@ -2231,7 +2119,10 @@ $\
         }
       });
     } catch (_) {
-      console.warn("TrustedTypes policy " + policyName + " could not be created.");
+      // Policy creation failed (most likely another DOMPurify script has
+      // already run). Skip creating the policy, as this will only cause errors
+      // if TT are enforced.
+      console.warn('TrustedTypes policy ' + policyName + ' could not be created.');
       return null;
     }
   };
@@ -2248,279 +2139,290 @@ $\
       uponSanitizeShadowNode: []
     };
   };
-  /**
-  * Resolve a set-valued configuration option.
-  *
-  * @param cfg the cloned, prototype-free configuration object
-  * @param key the configuration property to read
-  * @param fallback the set to use when the option is absent or not an array
-  * @param options case transform, and an optional base set to extend a copy of
-  * @returns a fresh set built from cfg[key], or the fallback
-  */
-  const _resolveSetOption = function _resolveSetOption(cfg, key, fallback, options) {
-    return objectHasOwnProperty(cfg, key) && arrayIsArray(cfg[key]) ? addToSet(options.base ? cloneSet(options.base) : {}, cfg[key], options.transform) : fallback;
-  };
-  /**
-  * Resolve an object-valued configuration option.
-  *
-  * @param cfg the cloned, prototype-free configuration object
-  * @param key the configuration property to read
-  * @param fallback the read-only value to use when the option is absent
-  * @returns a prototype-free clone of cfg[key], or the fallback
-  */
-  const _resolveObjectOption = function _resolveObjectOption(cfg, key, fallback) {
-    const value = objectHasOwnProperty(cfg, key) ? cfg[key] : void 0;
-    return value && typeof value === "object" ? clone(value) : fallback;
-  };
   function createDOMPurify() {
-    let window = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : getGlobal();
+    let window = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : getGlobal();
     const DOMPurify = root => createDOMPurify(root);
-    DOMPurify.version = "3.5.1";
+    DOMPurify.version = '3.2.7';
     DOMPurify.removed = [];
     if (!window || !window.document || window.document.nodeType !== NODE_TYPE.document || !window.Element) {
+      // Not running in a browser, provide a factory function
+      // so that you can pass your own Window
       DOMPurify.isSupported = false;
       return DOMPurify;
     }
-    let document = window.document;
+    let {
+      document
+    } = window;
     const originalDocument = document;
     const currentScript = originalDocument.currentScript;
-    const HTMLTemplateElement = window.HTMLTemplateElement,
-      Node = window.Node,
-      Element = window.Element,
-      NodeFilter = window.NodeFilter,
-      DOMParser = window.DOMParser,
-      MutationObserver = window.MutationObserver,
-      trustedTypes = window.trustedTypes;
+    const {
+      DocumentFragment,
+      HTMLTemplateElement,
+      Node,
+      Element,
+      NodeFilter,
+      NamedNodeMap = window.NamedNodeMap || window.MozNamedAttrMap,
+      HTMLFormElement,
+      DOMParser,
+      trustedTypes
+    } = window;
     const ElementPrototype = Element.prototype;
-    const remove = lookupGetter(ElementPrototype, "remove");
-    const removeChild = lookupGetter(ElementPrototype, "removeChild");
-    const removeAttributeNode = lookupGetter(ElementPrototype, "removeAttributeNode");
-    const getNextSibling = lookupGetter(ElementPrototype, "nextSibling");
-    const getChildNodes = lookupGetter(ElementPrototype, "childNodes");
-    const getParentNode = lookupGetter(ElementPrototype, "parentNode");
-    const getShadowRoot = lookupGetter(ElementPrototype, "shadowRoot");
-    const getAttributes = lookupGetter(ElementPrototype, "attributes");
-    const getNodeType = Node && Node.prototype ? lookupGetter(Node.prototype, "nodeType") : null;
-    const getNodeName = Node && Node.prototype ? lookupGetter(Node.prototype, "nodeName") : null;
-    const getOwnerDocument = Node && Node.prototype ? lookupGetter(Node.prototype, "ownerDocument") : null;
-    const _readNodeType = function _readNodeType(node) {
-      return getNodeType ? getNodeType(node) : node.nodeType;
-    };
-    const _readNodeName = function _readNodeName(node) {
-      return getNodeName ? getNodeName(node) : node.nodeName;
-    };
-    const getNamespaceURI = lookupAccessor(ElementPrototype, "namespaceURI");
-    const _readNamespaceURI = function _readNamespaceURI(element) {
-      return getNamespaceURI ? getNamespaceURI(element) : element.namespaceURI;
-    };
-    const _readAttributes = function _readAttributes(node) {
-      return _readNodeType(node) === NODE_TYPE.element ? getAttributes(node) : null;
-    };
-    if (typeof HTMLTemplateElement === "function") {
-      const template = document.createElement("template");
-      if (template.content && template.content.ownerDocument) document = template.content.ownerDocument;
+    const cloneNode = lookupGetter(ElementPrototype, 'cloneNode');
+    const remove = lookupGetter(ElementPrototype, 'remove');
+    const getNextSibling = lookupGetter(ElementPrototype, 'nextSibling');
+    const getChildNodes = lookupGetter(ElementPrototype, 'childNodes');
+    const getParentNode = lookupGetter(ElementPrototype, 'parentNode');
+    // As per issue #47, the web-components registry is inherited by a
+    // new document created via createHTMLDocument. As per the spec
+    // (http://w3c.github.io/webcomponents/spec/custom/#creating-and-passing-registries)
+    // a new empty registry is used when creating a template contents owner
+    // document, so we use that as our parent document to ensure nothing
+    // is inherited.
+    if (typeof HTMLTemplateElement === 'function') {
+      const template = document.createElement('template');
+      if (template.content && template.content.ownerDocument) {
+        document = template.content.ownerDocument;
+      }
     }
     let trustedTypesPolicy;
-    let emptyHTML = "";
-    let defaultTrustedTypesPolicy;
-    let defaultTrustedTypesPolicyResolved = false;
-    let IN_TRUSTED_TYPES_POLICY = 0;
-    const _assertNotInTrustedTypesPolicy = function _assertNotInTrustedTypesPolicy() {
-      if (IN_TRUSTED_TYPES_POLICY > 0) throw typeErrorCreate("A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the \"DOMPurify and Trusted Types\" section of the README.");
-    };
-    const _createTrustedHTML = function _createTrustedHTML(html) {
-      _assertNotInTrustedTypesPolicy();
-      IN_TRUSTED_TYPES_POLICY++;
-      try {
-        return trustedTypesPolicy.createHTML(html);
-      } finally {
-        IN_TRUSTED_TYPES_POLICY--;
-      }
-    };
-    const _signOutput = function _signOutput(html) {
-      return trustedTypesPolicy && RETURN_TRUSTED_TYPE ? _createTrustedHTML(html) : html;
-    };
-    const _createTrustedScriptURL = function _createTrustedScriptURL(scriptUrl) {
-      _assertNotInTrustedTypesPolicy();
-      IN_TRUSTED_TYPES_POLICY++;
-      try {
-        return trustedTypesPolicy.createScriptURL(scriptUrl);
-      } finally {
-        IN_TRUSTED_TYPES_POLICY--;
-      }
-    };
-    const _getDefaultTrustedTypesPolicy = function _getDefaultTrustedTypesPolicy() {
-      if (!defaultTrustedTypesPolicyResolved) {
-        defaultTrustedTypesPolicy = _createTrustedTypesPolicy(trustedTypes, currentScript);
-        defaultTrustedTypesPolicyResolved = true;
-      }
-      return defaultTrustedTypesPolicy;
-    };
-    const _document = document,
-      implementation = _document.implementation,
-      createNodeIterator = _document.createNodeIterator,
-      createDocumentFragment = _document.createDocumentFragment,
-      getElementsByTagName = _document.getElementsByTagName;
-    const importNode = originalDocument.importNode;
+    let emptyHTML = '';
+    const {
+      implementation,
+      createNodeIterator,
+      createDocumentFragment,
+      getElementsByTagName
+    } = document;
+    const {
+      importNode
+    } = originalDocument;
     let hooks = _createHooksMap();
     /**
-    * Expose whether this browser supports running the full DOMPurify.
-    */
-    DOMPurify.isSupported = typeof entries === "function" && typeof getParentNode === "function" && implementation && implementation.createHTMLDocument !== void 0;
-    const MUSTACHE_EXPR$1 = MUSTACHE_EXPR,
-      ERB_EXPR$1 = ERB_EXPR,
-      TMPLIT_EXPR$1 = TMPLIT_EXPR,
-      DATA_ATTR$1 = DATA_ATTR,
-      ARIA_ATTR$1 = ARIA_ATTR,
-      IS_SCRIPT_OR_DATA$1 = IS_SCRIPT_OR_DATA,
-      ATTR_WHITESPACE$1 = ATTR_WHITESPACE,
-      CUSTOM_ELEMENT$1 = CUSTOM_ELEMENT;
-    let IS_ALLOWED_URI$1 = IS_ALLOWED_URI;
+     * Expose whether this browser supports running the full DOMPurify.
+     */
+    DOMPurify.isSupported = typeof entries === 'function' && typeof getParentNode === 'function' && implementation && implementation.createHTMLDocument !== undefined;
+    const {
+      MUSTACHE_EXPR,
+      ERB_EXPR,
+      TMPLIT_EXPR,
+      DATA_ATTR,
+      ARIA_ATTR,
+      IS_SCRIPT_OR_DATA,
+      ATTR_WHITESPACE,
+      CUSTOM_ELEMENT
+    } = EXPRESSIONS;
+    let {
+      IS_ALLOWED_URI: IS_ALLOWED_URI$1
+    } = EXPRESSIONS;
     /**
-    * We consider the elements and attributes below to be safe. Ideally
-    * don't add any new ones but feel free to remove unwanted ones.
-    */
+     * We consider the elements and attributes below to be safe. Ideally
+     * don't add any new ones but feel free to remove unwanted ones.
+     */
+    /* allowed element names */
     let ALLOWED_TAGS = null;
     const DEFAULT_ALLOWED_TAGS = addToSet({}, [...html$1, ...svg$1, ...svgFilters, ...mathMl$1, ...text]);
+    /* Allowed attribute names */
     let ALLOWED_ATTR = null;
     const DEFAULT_ALLOWED_ATTR = addToSet({}, [...html, ...svg, ...mathMl, ...xml]);
-    let CUSTOM_ELEMENT_HANDLING = null;
-    let FORBID_TAGS = null;
-    let FORBID_ATTR = null;
-    const EXTRA_ELEMENT_HANDLING = Object.seal(create(null, {
-      tagCheck: {
+    /*
+     * Configure how DOMPurify should handle custom elements and their attributes as well as customized built-in elements.
+     * @property {RegExp|Function|null} tagNameCheck one of [null, regexPattern, predicate]. Default: `null` (disallow any custom elements)
+     * @property {RegExp|Function|null} attributeNameCheck one of [null, regexPattern, predicate]. Default: `null` (disallow any attributes not on the allow list)
+     * @property {boolean} allowCustomizedBuiltInElements allow custom elements derived from built-ins if they pass CUSTOM_ELEMENT_HANDLING.tagNameCheck. Default: `false`.
+     */
+    let CUSTOM_ELEMENT_HANDLING = Object.seal(create(null, {
+      tagNameCheck: {
         writable: true,
         configurable: false,
         enumerable: true,
         value: null
       },
-      attributeCheck: {
+      attributeNameCheck: {
         writable: true,
         configurable: false,
         enumerable: true,
         value: null
+      },
+      allowCustomizedBuiltInElements: {
+        writable: true,
+        configurable: false,
+        enumerable: true,
+        value: false
       }
     }));
+    /* Explicitly forbidden tags (overrides ALLOWED_TAGS/ADD_TAGS) */
+    let FORBID_TAGS = null;
+    /* Explicitly forbidden attributes (overrides ALLOWED_ATTR/ADD_ATTR) */
+    let FORBID_ATTR = null;
+    /* Decide if ARIA attributes are okay */
     let ALLOW_ARIA_ATTR = true;
+    /* Decide if custom data attributes are okay */
     let ALLOW_DATA_ATTR = true;
+    /* Decide if unknown protocols are okay */
     let ALLOW_UNKNOWN_PROTOCOLS = false;
+    /* Decide if self-closing tags in attributes are allowed.
+     * Usually removed due to a mXSS issue in jQuery 3.0 */
     let ALLOW_SELF_CLOSE_IN_ATTR = true;
+    /* Output should be safe for common template engines.
+     * This means, DOMPurify removes data attributes, mustaches and ERB
+     */
     let SAFE_FOR_TEMPLATES = false;
+    /* Output should be safe even for XML used within HTML and alike.
+     * This means, DOMPurify removes comments when containing risky content.
+     */
     let SAFE_FOR_XML = true;
+    /* Decide if document with <html>... should be returned */
     let WHOLE_DOCUMENT = false;
+    /* Track whether config is already set on this instance of DOMPurify. */
     let SET_CONFIG = false;
-    let SET_CONFIG_ALLOWED_TAGS = null;
-    let SET_CONFIG_ALLOWED_ATTR = null;
+    /* Decide if all elements (e.g. style, script) must be children of
+     * document.body. By default, browsers might move them to document.head */
     let FORCE_BODY = false;
+    /* Decide if a DOM `HTMLBodyElement` should be returned, instead of a html
+     * string (or a TrustedHTML object if Trusted Types are supported).
+     * If `WHOLE_DOCUMENT` is enabled a `HTMLHtmlElement` will be returned instead
+     */
     let RETURN_DOM = false;
+    /* Decide if a DOM `DocumentFragment` should be returned, instead of a html
+     * string  (or a TrustedHTML object if Trusted Types are supported) */
     let RETURN_DOM_FRAGMENT = false;
+    /* Try to return a Trusted Type object instead of a string, return a string in
+     * case Trusted Types are not supported  */
     let RETURN_TRUSTED_TYPE = false;
+    /* Output should be free from DOM clobbering attacks?
+     * This sanitizes markups named with colliding, clobberable built-in DOM APIs.
+     */
     let SANITIZE_DOM = true;
+    /* Achieve full DOM Clobbering protection by isolating the namespace of named
+     * properties and JS variables, mitigating attacks that abuse the HTML/DOM spec rules.
+     *
+     * HTML/DOM spec rules that enable DOM Clobbering:
+     *   - Named Access on Window (§7.3.3)
+     *   - DOM Tree Accessors (§3.1.5)
+     *   - Form Element Parent-Child Relations (§4.10.3)
+     *   - Iframe srcdoc / Nested WindowProxies (§4.8.5)
+     *   - HTMLCollection (§4.2.10.2)
+     *
+     * Namespace isolation is implemented by prefixing `id` and `name` attributes
+     * with a constant string, i.e., `user-content-`
+     */
     let SANITIZE_NAMED_PROPS = false;
-    const SANITIZE_NAMED_PROPS_PREFIX = "user-content-";
+    const SANITIZE_NAMED_PROPS_PREFIX = 'user-content-';
+    /* Keep element content when removing element? */
     let KEEP_CONTENT = true;
+    /* If a `Node` is passed to sanitize(), then performs sanitization in-place instead
+     * of importing it into a new Document and returning a sanitized copy */
     let IN_PLACE = false;
-    let IN_PLACE_VISITED = null;
-    let IN_PLACE_RETURNS = null;
-    let USE_PROFILES = false;
+    /* Allow usage of profiles like html, svg and mathMl */
+    let USE_PROFILES = {};
+    /* Tags to ignore content of when KEEP_CONTENT is true */
     let FORBID_CONTENTS = null;
-    const DEFAULT_FORBID_CONTENTS = addToSet({}, ["annotation-xml", "audio", "colgroup", "desc", "foreignobject", "head", "iframe", "math", "mi", "mn", "mo", "ms", "mtext", "noembed", "noframes", "noscript", "plaintext", "script", "selectedcontent", "style", "svg", "template", "thead", "title", "video", "xmp"]);
+    const DEFAULT_FORBID_CONTENTS = addToSet({}, ['annotation-xml', 'audio', 'colgroup', 'desc', 'foreignobject', 'head', 'iframe', 'math', 'mi', 'mn', 'mo', 'ms', 'mtext', 'noembed', 'noframes', 'noscript', 'plaintext', 'script', 'style', 'svg', 'template', 'thead', 'title', 'video', 'xmp']);
+    /* Tags that are safe for data: URIs */
     let DATA_URI_TAGS = null;
-    const DEFAULT_DATA_URI_TAGS = addToSet({}, ["audio", "video", "img", "source", "image", "track"]);
+    const DEFAULT_DATA_URI_TAGS = addToSet({}, ['audio', 'video', 'img', 'source', 'image', 'track']);
+    /* Attributes safe for values like "javascript:" */
     let URI_SAFE_ATTRIBUTES = null;
-    const DEFAULT_URI_SAFE_ATTRIBUTES = addToSet({}, ["alt", "class", "for", "id", "label", "name", "pattern", "placeholder", "role", "summary", "title", "value", "style", "xmlns"]);
-    const MATHML_NAMESPACE = "http://www.w3.org/1998/Math/MathML";
-    const SVG_NAMESPACE = "http://www.w3.org/2000/svg";
-    const HTML_NAMESPACE = "http://www.w3.org/1999/xhtml";
+    const DEFAULT_URI_SAFE_ATTRIBUTES = addToSet({}, ['alt', 'class', 'for', 'id', 'label', 'name', 'pattern', 'placeholder', 'role', 'summary', 'title', 'value', 'style', 'xmlns']);
+    const MATHML_NAMESPACE = 'http://www.w3.org/1998/Math/MathML';
+    const SVG_NAMESPACE = 'http://www.w3.org/2000/svg';
+    const HTML_NAMESPACE = 'http://www.w3.org/1999/xhtml';
+    /* Document namespace */
     let NAMESPACE = HTML_NAMESPACE;
     let IS_EMPTY_INPUT = false;
+    /* Allowed XHTML+XML namespaces */
     let ALLOWED_NAMESPACES = null;
     const DEFAULT_ALLOWED_NAMESPACES = addToSet({}, [MATHML_NAMESPACE, SVG_NAMESPACE, HTML_NAMESPACE], stringToString);
-    const DEFAULT_MATHML_TEXT_INTEGRATION_POINTS = freeze(addToSet({}, ["mi", "mo", "mn", "ms", "mtext"]));
-    let MATHML_TEXT_INTEGRATION_POINTS = null;
-    const DEFAULT_HTML_INTEGRATION_POINTS = freeze(addToSet({}, ["annotation-xml"]));
-    let HTML_INTEGRATION_POINTS = null;
-    const DEFAULT_CUSTOM_ELEMENT_HANDLING = freeze(create(null));
-    const COMMON_SVG_AND_HTML_ELEMENTS = addToSet({}, ["title", "style", "font", "a", "script"]);
+    let MATHML_TEXT_INTEGRATION_POINTS = addToSet({}, ['mi', 'mo', 'mn', 'ms', 'mtext']);
+    let HTML_INTEGRATION_POINTS = addToSet({}, ['annotation-xml']);
+    // Certain elements are allowed in both SVG and HTML
+    // namespace. We need to specify them explicitly
+    // so that they don't get erroneously deleted from
+    // HTML namespace.
+    const COMMON_SVG_AND_HTML_ELEMENTS = addToSet({}, ['title', 'style', 'font', 'a', 'script']);
+    /* Parsing of strict XHTML documents */
     let PARSER_MEDIA_TYPE = null;
-    const SUPPORTED_PARSER_MEDIA_TYPES = ["application/xhtml+xml", "text/html"];
-    const DEFAULT_PARSER_MEDIA_TYPE = "text/html";
+    const SUPPORTED_PARSER_MEDIA_TYPES = ['application/xhtml+xml', 'text/html'];
+    const DEFAULT_PARSER_MEDIA_TYPE = 'text/html';
     let transformCaseFunc = null;
+    /* Keep a reference to config to pass to hooks */
     let CONFIG = null;
-    let ACTIVE_CONFIG = null;
-    const formElement = document.createElement("form");
+    /* Ideally, do not touch anything below this line */
+    /* ______________________________________________ */
+    const formElement = document.createElement('form');
     const isRegexOrFunction = function isRegexOrFunction(testValue) {
       return testValue instanceof RegExp || testValue instanceof Function;
     };
     /**
-    * _parseConfig
-    *
-    * @param cfg optional config literal
-    */
+     * _parseConfig
+     *
+     * @param cfg optional config literal
+     */
+    // eslint-disable-next-line complexity
     const _parseConfig = function _parseConfig() {
-      let cfg = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
-      if (!cfg || typeof cfg !== "object") cfg = {};
+      let cfg = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
+      if (CONFIG && CONFIG === cfg) {
+        return;
+      }
+      /* Shield configuration object from tampering */
+      if (!cfg || typeof cfg !== 'object') {
+        cfg = {};
+      }
+      /* Shield configuration object from prototype pollution */
       cfg = clone(cfg);
-      PARSER_MEDIA_TYPE = SUPPORTED_PARSER_MEDIA_TYPES.indexOf(cfg.PARSER_MEDIA_TYPE) === -1 ? DEFAULT_PARSER_MEDIA_TYPE : cfg.PARSER_MEDIA_TYPE;
-      transformCaseFunc = PARSER_MEDIA_TYPE === "application/xhtml+xml" ? stringToString : stringToLowerCase;
-      ALLOWED_TAGS = _resolveSetOption(cfg, "ALLOWED_TAGS", DEFAULT_ALLOWED_TAGS, {
-        transform: transformCaseFunc
-      });
-      ALLOWED_ATTR = _resolveSetOption(cfg, "ALLOWED_ATTR", DEFAULT_ALLOWED_ATTR, {
-        transform: transformCaseFunc
-      });
-      ALLOWED_NAMESPACES = _resolveSetOption(cfg, "ALLOWED_NAMESPACES", DEFAULT_ALLOWED_NAMESPACES, {
-        transform: stringToString
-      });
-      URI_SAFE_ATTRIBUTES = _resolveSetOption(cfg, "ADD_URI_SAFE_ATTR", DEFAULT_URI_SAFE_ATTRIBUTES, {
-        transform: transformCaseFunc,
-        base: DEFAULT_URI_SAFE_ATTRIBUTES
-      });
-      DATA_URI_TAGS = _resolveSetOption(cfg, "ADD_DATA_URI_TAGS", DEFAULT_DATA_URI_TAGS, {
-        transform: transformCaseFunc,
-        base: DEFAULT_DATA_URI_TAGS
-      });
-      FORBID_CONTENTS = _resolveSetOption(cfg, "FORBID_CONTENTS", DEFAULT_FORBID_CONTENTS, {
-        transform: transformCaseFunc
-      });
-      FORBID_TAGS = _resolveSetOption(cfg, "FORBID_TAGS", create(null), {
-        transform: transformCaseFunc
-      });
-      FORBID_ATTR = _resolveSetOption(cfg, "FORBID_ATTR", create(null), {
-        transform: transformCaseFunc
-      });
-      USE_PROFILES = objectHasOwnProperty(cfg, "USE_PROFILES") ? cfg.USE_PROFILES && typeof cfg.USE_PROFILES === "object" ? clone(cfg.USE_PROFILES) : cfg.USE_PROFILES : false;
-      ALLOW_ARIA_ATTR = cfg.ALLOW_ARIA_ATTR !== false;
-      ALLOW_DATA_ATTR = cfg.ALLOW_DATA_ATTR !== false;
-      ALLOW_UNKNOWN_PROTOCOLS = cfg.ALLOW_UNKNOWN_PROTOCOLS || false;
-      ALLOW_SELF_CLOSE_IN_ATTR = cfg.ALLOW_SELF_CLOSE_IN_ATTR !== false;
-      SAFE_FOR_TEMPLATES = cfg.SAFE_FOR_TEMPLATES || false;
-      SAFE_FOR_XML = cfg.SAFE_FOR_XML !== false;
-      WHOLE_DOCUMENT = cfg.WHOLE_DOCUMENT || false;
-      RETURN_DOM = cfg.RETURN_DOM || false;
-      RETURN_DOM_FRAGMENT = cfg.RETURN_DOM_FRAGMENT || false;
-      RETURN_TRUSTED_TYPE = cfg.RETURN_TRUSTED_TYPE || false;
-      FORCE_BODY = cfg.FORCE_BODY || false;
-      SANITIZE_DOM = cfg.SANITIZE_DOM !== false;
-      SANITIZE_NAMED_PROPS = cfg.SANITIZE_NAMED_PROPS || false;
-      KEEP_CONTENT = cfg.KEEP_CONTENT !== false;
-      IN_PLACE = cfg.IN_PLACE || false;
-      IS_ALLOWED_URI$1 = isRegex(cfg.ALLOWED_URI_REGEXP) ? cfg.ALLOWED_URI_REGEXP : IS_ALLOWED_URI;
-      NAMESPACE = typeof cfg.NAMESPACE === "string" ? cfg.NAMESPACE : HTML_NAMESPACE;
-      MATHML_TEXT_INTEGRATION_POINTS = _resolveObjectOption(cfg, "MATHML_TEXT_INTEGRATION_POINTS", DEFAULT_MATHML_TEXT_INTEGRATION_POINTS);
-      HTML_INTEGRATION_POINTS = _resolveObjectOption(cfg, "HTML_INTEGRATION_POINTS", DEFAULT_HTML_INTEGRATION_POINTS);
-      const customElementHandling = _resolveObjectOption(cfg, "CUSTOM_ELEMENT_HANDLING", DEFAULT_CUSTOM_ELEMENT_HANDLING);
-      CUSTOM_ELEMENT_HANDLING = create(null);
-      if (objectHasOwnProperty(customElementHandling, "tagNameCheck") && isRegexOrFunction(customElementHandling.tagNameCheck)) CUSTOM_ELEMENT_HANDLING.tagNameCheck = customElementHandling.tagNameCheck;
-      if (objectHasOwnProperty(customElementHandling, "attributeNameCheck") && isRegexOrFunction(customElementHandling.attributeNameCheck)) CUSTOM_ELEMENT_HANDLING.attributeNameCheck = customElementHandling.attributeNameCheck;
-      if (objectHasOwnProperty(customElementHandling, "allowCustomizedBuiltInElements") && typeof customElementHandling.allowCustomizedBuiltInElements === "boolean") CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements = customElementHandling.allowCustomizedBuiltInElements;
-      seal(CUSTOM_ELEMENT_HANDLING);
-      if (SAFE_FOR_TEMPLATES) ALLOW_DATA_ATTR = false;
-      if (RETURN_DOM_FRAGMENT) RETURN_DOM = true;
+      PARSER_MEDIA_TYPE =
+      // eslint-disable-next-line unicorn/prefer-includes
+      SUPPORTED_PARSER_MEDIA_TYPES.indexOf(cfg.PARSER_MEDIA_TYPE) === -1 ? DEFAULT_PARSER_MEDIA_TYPE : cfg.PARSER_MEDIA_TYPE;
+      // HTML tags and attributes are not case-sensitive, converting to lowercase. Keeping XHTML as is.
+      transformCaseFunc = PARSER_MEDIA_TYPE === 'application/xhtml+xml' ? stringToString : stringToLowerCase;
+      /* Set configuration parameters */
+      ALLOWED_TAGS = objectHasOwnProperty(cfg, 'ALLOWED_TAGS') ? addToSet({}, cfg.ALLOWED_TAGS, transformCaseFunc) : DEFAULT_ALLOWED_TAGS;
+      ALLOWED_ATTR = objectHasOwnProperty(cfg, 'ALLOWED_ATTR') ? addToSet({}, cfg.ALLOWED_ATTR, transformCaseFunc) : DEFAULT_ALLOWED_ATTR;
+      ALLOWED_NAMESPACES = objectHasOwnProperty(cfg, 'ALLOWED_NAMESPACES') ? addToSet({}, cfg.ALLOWED_NAMESPACES, stringToString) : DEFAULT_ALLOWED_NAMESPACES;
+      URI_SAFE_ATTRIBUTES = objectHasOwnProperty(cfg, 'ADD_URI_SAFE_ATTR') ? addToSet(clone(DEFAULT_URI_SAFE_ATTRIBUTES), cfg.ADD_URI_SAFE_ATTR, transformCaseFunc) : DEFAULT_URI_SAFE_ATTRIBUTES;
+      DATA_URI_TAGS = objectHasOwnProperty(cfg, 'ADD_DATA_URI_TAGS') ? addToSet(clone(DEFAULT_DATA_URI_TAGS), cfg.ADD_DATA_URI_TAGS, transformCaseFunc) : DEFAULT_DATA_URI_TAGS;
+      FORBID_CONTENTS = objectHasOwnProperty(cfg, 'FORBID_CONTENTS') ? addToSet({}, cfg.FORBID_CONTENTS, transformCaseFunc) : DEFAULT_FORBID_CONTENTS;
+      FORBID_TAGS = objectHasOwnProperty(cfg, 'FORBID_TAGS') ? addToSet({}, cfg.FORBID_TAGS, transformCaseFunc) : clone({});
+      FORBID_ATTR = objectHasOwnProperty(cfg, 'FORBID_ATTR') ? addToSet({}, cfg.FORBID_ATTR, transformCaseFunc) : clone({});
+      USE_PROFILES = objectHasOwnProperty(cfg, 'USE_PROFILES') ? cfg.USE_PROFILES : false;
+      ALLOW_ARIA_ATTR = cfg.ALLOW_ARIA_ATTR !== false; // Default true
+      ALLOW_DATA_ATTR = cfg.ALLOW_DATA_ATTR !== false; // Default true
+      ALLOW_UNKNOWN_PROTOCOLS = cfg.ALLOW_UNKNOWN_PROTOCOLS || false; // Default false
+      ALLOW_SELF_CLOSE_IN_ATTR = cfg.ALLOW_SELF_CLOSE_IN_ATTR !== false; // Default true
+      SAFE_FOR_TEMPLATES = cfg.SAFE_FOR_TEMPLATES || false; // Default false
+      SAFE_FOR_XML = cfg.SAFE_FOR_XML !== false; // Default true
+      WHOLE_DOCUMENT = cfg.WHOLE_DOCUMENT || false; // Default false
+      RETURN_DOM = cfg.RETURN_DOM || false; // Default false
+      RETURN_DOM_FRAGMENT = cfg.RETURN_DOM_FRAGMENT || false; // Default false
+      RETURN_TRUSTED_TYPE = cfg.RETURN_TRUSTED_TYPE || false; // Default false
+      FORCE_BODY = cfg.FORCE_BODY || false; // Default false
+      SANITIZE_DOM = cfg.SANITIZE_DOM !== false; // Default true
+      SANITIZE_NAMED_PROPS = cfg.SANITIZE_NAMED_PROPS || false; // Default false
+      KEEP_CONTENT = cfg.KEEP_CONTENT !== false; // Default true
+      IN_PLACE = cfg.IN_PLACE || false; // Default false
+      IS_ALLOWED_URI$1 = cfg.ALLOWED_URI_REGEXP || IS_ALLOWED_URI;
+      NAMESPACE = cfg.NAMESPACE || HTML_NAMESPACE;
+      MATHML_TEXT_INTEGRATION_POINTS = cfg.MATHML_TEXT_INTEGRATION_POINTS || MATHML_TEXT_INTEGRATION_POINTS;
+      HTML_INTEGRATION_POINTS = cfg.HTML_INTEGRATION_POINTS || HTML_INTEGRATION_POINTS;
+      CUSTOM_ELEMENT_HANDLING = cfg.CUSTOM_ELEMENT_HANDLING || {};
+      if (cfg.CUSTOM_ELEMENT_HANDLING && isRegexOrFunction(cfg.CUSTOM_ELEMENT_HANDLING.tagNameCheck)) {
+        CUSTOM_ELEMENT_HANDLING.tagNameCheck = cfg.CUSTOM_ELEMENT_HANDLING.tagNameCheck;
+      }
+      if (cfg.CUSTOM_ELEMENT_HANDLING && isRegexOrFunction(cfg.CUSTOM_ELEMENT_HANDLING.attributeNameCheck)) {
+        CUSTOM_ELEMENT_HANDLING.attributeNameCheck = cfg.CUSTOM_ELEMENT_HANDLING.attributeNameCheck;
+      }
+      if (cfg.CUSTOM_ELEMENT_HANDLING && typeof cfg.CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements === 'boolean') {
+        CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements = cfg.CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements;
+      }
+      if (SAFE_FOR_TEMPLATES) {
+        ALLOW_DATA_ATTR = false;
+      }
+      if (RETURN_DOM_FRAGMENT) {
+        RETURN_DOM = true;
+      }
+      /* Parse profile info */
       if (USE_PROFILES) {
-        if ((objectHasOwnProperty(cfg, "ALLOWED_TAGS") || objectHasOwnProperty(cfg, "ALLOWED_ATTR")) && typeof console !== "undefined" && typeof console.warn === "function") console.warn("DOMPurify: USE_PROFILES overrides ALLOWED_TAGS and ALLOWED_ATTR. Do not use these options together.");
         ALLOWED_TAGS = addToSet({}, text);
-        ALLOWED_ATTR = create(null);
+        ALLOWED_ATTR = [];
         if (USE_PROFILES.html === true) {
           addToSet(ALLOWED_TAGS, html$1);
           addToSet(ALLOWED_ATTR, html);
@@ -2541,1208 +2443,744 @@ $\
           addToSet(ALLOWED_ATTR, xml);
         }
       }
-      EXTRA_ELEMENT_HANDLING.tagCheck = null;
-      EXTRA_ELEMENT_HANDLING.attributeCheck = null;
-      if (objectHasOwnProperty(cfg, "ADD_TAGS")) {
-        if (typeof cfg.ADD_TAGS === "function") EXTRA_ELEMENT_HANDLING.tagCheck = cfg.ADD_TAGS;else if (arrayIsArray(cfg.ADD_TAGS)) {
-          if (ALLOWED_TAGS === DEFAULT_ALLOWED_TAGS) ALLOWED_TAGS = cloneSet(ALLOWED_TAGS);
-          addToSet(ALLOWED_TAGS, cfg.ADD_TAGS, transformCaseFunc);
+      /* Merge configuration parameters */
+      if (cfg.ADD_TAGS) {
+        if (ALLOWED_TAGS === DEFAULT_ALLOWED_TAGS) {
+          ALLOWED_TAGS = clone(ALLOWED_TAGS);
         }
+        addToSet(ALLOWED_TAGS, cfg.ADD_TAGS, transformCaseFunc);
       }
-      if (objectHasOwnProperty(cfg, "ADD_ATTR")) {
-        if (typeof cfg.ADD_ATTR === "function") EXTRA_ELEMENT_HANDLING.attributeCheck = cfg.ADD_ATTR;else if (arrayIsArray(cfg.ADD_ATTR)) {
-          if (ALLOWED_ATTR === DEFAULT_ALLOWED_ATTR) ALLOWED_ATTR = cloneSet(ALLOWED_ATTR);
-          addToSet(ALLOWED_ATTR, cfg.ADD_ATTR, transformCaseFunc);
+      if (cfg.ADD_ATTR) {
+        if (ALLOWED_ATTR === DEFAULT_ALLOWED_ATTR) {
+          ALLOWED_ATTR = clone(ALLOWED_ATTR);
         }
+        addToSet(ALLOWED_ATTR, cfg.ADD_ATTR, transformCaseFunc);
       }
-      if (objectHasOwnProperty(cfg, "ADD_FORBID_CONTENTS") && arrayIsArray(cfg.ADD_FORBID_CONTENTS)) {
-        if (FORBID_CONTENTS === DEFAULT_FORBID_CONTENTS) FORBID_CONTENTS = cloneSet(FORBID_CONTENTS);
-        addToSet(FORBID_CONTENTS, cfg.ADD_FORBID_CONTENTS, transformCaseFunc);
+      if (cfg.ADD_URI_SAFE_ATTR) {
+        addToSet(URI_SAFE_ATTRIBUTES, cfg.ADD_URI_SAFE_ATTR, transformCaseFunc);
       }
-      if (KEEP_CONTENT) ALLOWED_TAGS["#text"] = true;
-      if (WHOLE_DOCUMENT) addToSet(ALLOWED_TAGS, ["html", "head", "body"]);
+      if (cfg.FORBID_CONTENTS) {
+        if (FORBID_CONTENTS === DEFAULT_FORBID_CONTENTS) {
+          FORBID_CONTENTS = clone(FORBID_CONTENTS);
+        }
+        addToSet(FORBID_CONTENTS, cfg.FORBID_CONTENTS, transformCaseFunc);
+      }
+      /* Add #text in case KEEP_CONTENT is set to true */
+      if (KEEP_CONTENT) {
+        ALLOWED_TAGS['#text'] = true;
+      }
+      /* Add html, head and body to ALLOWED_TAGS in case WHOLE_DOCUMENT is true */
+      if (WHOLE_DOCUMENT) {
+        addToSet(ALLOWED_TAGS, ['html', 'head', 'body']);
+      }
+      /* Add tbody to ALLOWED_TAGS in case tables are permitted, see #286, #365 */
       if (ALLOWED_TAGS.table) {
-        ALLOWED_TAGS.tbody = true;
+        addToSet(ALLOWED_TAGS, ['tbody']);
         delete FORBID_TAGS.tbody;
       }
       if (cfg.TRUSTED_TYPES_POLICY) {
-        if (typeof cfg.TRUSTED_TYPES_POLICY.createHTML !== "function") throw typeErrorCreate("TRUSTED_TYPES_POLICY configuration option must provide a \"createHTML\" hook.");
-        if (typeof cfg.TRUSTED_TYPES_POLICY.createScriptURL !== "function") throw typeErrorCreate("TRUSTED_TYPES_POLICY configuration option must provide a \"createScriptURL\" hook.");
-        const previousTrustedTypesPolicy = trustedTypesPolicy;
-        trustedTypesPolicy = cfg.TRUSTED_TYPES_POLICY;
-        try {
-          emptyHTML = _createTrustedHTML("");
-        } catch (error) {
-          trustedTypesPolicy = previousTrustedTypesPolicy;
-          throw error;
+        if (typeof cfg.TRUSTED_TYPES_POLICY.createHTML !== 'function') {
+          throw typeErrorCreate('TRUSTED_TYPES_POLICY configuration option must provide a "createHTML" hook.');
         }
-      } else if (cfg.TRUSTED_TYPES_POLICY === null) {
-        trustedTypesPolicy = void 0;
-        emptyHTML = "";
+        if (typeof cfg.TRUSTED_TYPES_POLICY.createScriptURL !== 'function') {
+          throw typeErrorCreate('TRUSTED_TYPES_POLICY configuration option must provide a "createScriptURL" hook.');
+        }
+        // Overwrite existing TrustedTypes policy.
+        trustedTypesPolicy = cfg.TRUSTED_TYPES_POLICY;
+        // Sign local variables required by `sanitize`.
+        emptyHTML = trustedTypesPolicy.createHTML('');
       } else {
-        if (trustedTypesPolicy === void 0) trustedTypesPolicy = _getDefaultTrustedTypesPolicy();
-        if (trustedTypesPolicy && typeof emptyHTML === "string") emptyHTML = _createTrustedHTML("");
+        // Uninitialized policy, attempt to initialize the internal dompurify policy.
+        if (trustedTypesPolicy === undefined) {
+          trustedTypesPolicy = _createTrustedTypesPolicy(trustedTypes, currentScript);
+        }
+        // If creating the internal policy succeeded sign internal variables.
+        if (trustedTypesPolicy !== null && typeof emptyHTML === 'string') {
+          emptyHTML = trustedTypesPolicy.createHTML('');
+        }
       }
-      CONFIG = freeze(cfg);
+      // Prevent further manipulation of configuration.
+      // Not available in IE8, Safari 5, etc.
+      if (freeze) {
+        freeze(cfg);
+      }
+      CONFIG = cfg;
     };
+    /* Keep track of all possible SVG and MathML tags
+     * so that we can perform the namespace checks
+     * correctly. */
     const ALL_SVG_TAGS = addToSet({}, [...svg$1, ...svgFilters, ...svgDisallowed]);
     const ALL_MATHML_TAGS = addToSet({}, [...mathMl$1, ...mathMlDisallowed]);
     /**
-    * Namespace rules for an element in the SVG namespace.
-    *
-    * @param tagName the element's lowercase tag name
-    * @param parentNamespace the (possibly simulated) parent's namespace
-    * @param parentTagName the parent's lowercase tag name
-    * @returns true if a spec-compliant parser could produce this element
-    */
-    const _checkSvgNamespace = function _checkSvgNamespace(tagName, parentNamespace, parentTagName) {
-      if (parentNamespace === HTML_NAMESPACE) return tagName === "svg";
-      if (parentNamespace === MATHML_NAMESPACE) return tagName === "svg" && (parentTagName === "annotation-xml" || MATHML_TEXT_INTEGRATION_POINTS[parentTagName]);
-      return Boolean(ALL_SVG_TAGS[tagName]);
-    };
-    /**
-    * Namespace rules for an element in the MathML namespace.
-    *
-    * @param tagName the element's lowercase tag name
-    * @param parentNamespace the (possibly simulated) parent's namespace
-    * @param parentTagName the parent's lowercase tag name
-    * @returns true if a spec-compliant parser could produce this element
-    */
-    const _checkMathMlNamespace = function _checkMathMlNamespace(tagName, parentNamespace, parentTagName) {
-      if (parentNamespace === HTML_NAMESPACE) return tagName === "math";
-      if (parentNamespace === SVG_NAMESPACE) return tagName === "math" && HTML_INTEGRATION_POINTS[parentTagName];
-      return Boolean(ALL_MATHML_TAGS[tagName]);
-    };
-    /**
-    * Namespace rules for an element in the HTML namespace.
-    *
-    * @param tagName the element's lowercase tag name
-    * @param parentNamespace the (possibly simulated) parent's namespace
-    * @param parentTagName the parent's lowercase tag name
-    * @returns true if a spec-compliant parser could produce this element
-    */
-    const _checkHtmlNamespace = function _checkHtmlNamespace(tagName, parentNamespace, parentTagName) {
-      if (parentNamespace === SVG_NAMESPACE && !HTML_INTEGRATION_POINTS[parentTagName]) return false;
-      if (parentNamespace === MATHML_NAMESPACE && !MATHML_TEXT_INTEGRATION_POINTS[parentTagName]) return false;
-      return !ALL_MATHML_TAGS[tagName] && (COMMON_SVG_AND_HTML_ELEMENTS[tagName] || !ALL_SVG_TAGS[tagName]);
-    };
-    /**
-    * @param element a DOM element whose namespace is being checked
-    * @returns Return false if the element has a
-    *  namespace that a spec-compliant parser would never
-    *  return. Return true otherwise.
-    */
+     * @param element a DOM element whose namespace is being checked
+     * @returns Return false if the element has a
+     *  namespace that a spec-compliant parser would never
+     *  return. Return true otherwise.
+     */
     const _checkValidNamespace = function _checkValidNamespace(element) {
-      const elementNamespace = _readNamespaceURI(element);
-      const tagName = stringToLowerCase(_readNodeName(element));
-      const parentNode = getParentNode(element);
-      let parentNamespace = NAMESPACE;
-      let parentTagName = "template";
-      if (parentNode && _readNodeType(parentNode) === NODE_TYPE.element) {
-        parentNamespace = _readNamespaceURI(parentNode);
-        parentTagName = stringToLowerCase(_readNodeName(parentNode));
+      let parent = getParentNode(element);
+      // In JSDOM, if we're inside shadow DOM, then parentNode
+      // can be null. We just simulate parent in this case.
+      if (!parent || !parent.tagName) {
+        parent = {
+          namespaceURI: NAMESPACE,
+          tagName: 'template'
+        };
       }
-      if (!ALLOWED_NAMESPACES[elementNamespace]) return false;
-      if (elementNamespace === SVG_NAMESPACE) return _checkSvgNamespace(tagName, parentNamespace, parentTagName);
-      if (elementNamespace === MATHML_NAMESPACE) return _checkMathMlNamespace(tagName, parentNamespace, parentTagName);
-      if (elementNamespace === HTML_NAMESPACE) return _checkHtmlNamespace(tagName, parentNamespace, parentTagName);
-      return PARSER_MEDIA_TYPE === "application/xhtml+xml";
+      const tagName = stringToLowerCase(element.tagName);
+      const parentTagName = stringToLowerCase(parent.tagName);
+      if (!ALLOWED_NAMESPACES[element.namespaceURI]) {
+        return false;
+      }
+      if (element.namespaceURI === SVG_NAMESPACE) {
+        // The only way to switch from HTML namespace to SVG
+        // is via <svg>. If it happens via any other tag, then
+        // it should be killed.
+        if (parent.namespaceURI === HTML_NAMESPACE) {
+          return tagName === 'svg';
+        }
+        // The only way to switch from MathML to SVG is via`
+        // svg if parent is either <annotation-xml> or MathML
+        // text integration points.
+        if (parent.namespaceURI === MATHML_NAMESPACE) {
+          return tagName === 'svg' && (parentTagName === 'annotation-xml' || MATHML_TEXT_INTEGRATION_POINTS[parentTagName]);
+        }
+        // We only allow elements that are defined in SVG
+        // spec. All others are disallowed in SVG namespace.
+        return Boolean(ALL_SVG_TAGS[tagName]);
+      }
+      if (element.namespaceURI === MATHML_NAMESPACE) {
+        // The only way to switch from HTML namespace to MathML
+        // is via <math>. If it happens via any other tag, then
+        // it should be killed.
+        if (parent.namespaceURI === HTML_NAMESPACE) {
+          return tagName === 'math';
+        }
+        // The only way to switch from SVG to MathML is via
+        // <math> and HTML integration points
+        if (parent.namespaceURI === SVG_NAMESPACE) {
+          return tagName === 'math' && HTML_INTEGRATION_POINTS[parentTagName];
+        }
+        // We only allow elements that are defined in MathML
+        // spec. All others are disallowed in MathML namespace.
+        return Boolean(ALL_MATHML_TAGS[tagName]);
+      }
+      if (element.namespaceURI === HTML_NAMESPACE) {
+        // The only way to switch from SVG to HTML is via
+        // HTML integration points, and from MathML to HTML
+        // is via MathML text integration points
+        if (parent.namespaceURI === SVG_NAMESPACE && !HTML_INTEGRATION_POINTS[parentTagName]) {
+          return false;
+        }
+        if (parent.namespaceURI === MATHML_NAMESPACE && !MATHML_TEXT_INTEGRATION_POINTS[parentTagName]) {
+          return false;
+        }
+        // We disallow tags that are specific for MathML
+        // or SVG and should never appear in HTML namespace
+        return !ALL_MATHML_TAGS[tagName] && (COMMON_SVG_AND_HTML_ELEMENTS[tagName] || !ALL_SVG_TAGS[tagName]);
+      }
+      // For XHTML and XML documents that support custom namespaces
+      if (PARSER_MEDIA_TYPE === 'application/xhtml+xml' && ALLOWED_NAMESPACES[element.namespaceURI]) {
+        return true;
+      }
+      // The code should never reach this place (this means
+      // that the element somehow got namespace that is not
+      // HTML, SVG, MathML or allowed via ALLOWED_NAMESPACES).
+      // Return false just in case.
+      return false;
     };
     /**
-    * _forceRemove
-    *
-    * @param node a DOM node
-    */
+     * _forceRemove
+     *
+     * @param node a DOM node
+     */
     const _forceRemove = function _forceRemove(node) {
       arrayPush(DOMPurify.removed, {
         element: node
       });
-      _unmarkVisited(node);
       try {
+        // eslint-disable-next-line unicorn/prefer-dom-node-remove
         getParentNode(node).removeChild(node);
       } catch (_) {
         remove(node);
-        if (!getParentNode(node)) throw typeErrorCreate("a node selected for removal could not be detached from its tree and cannot be safely returned; refusing to sanitize in place");
       }
     };
     /**
-    * Removes an Attr node as that exact node, without book-keeping. Name-based
-    * removal lowercases the name in HTML documents and would miss a
-    * case-preserved one such as `ONERROR`, so it is only the fallback for
-    * clobbered or detached nodes.
-    *
-    * @param element the element to strip the attribute from
-    * @param attribute the Attr node to remove
-    * @param name the attribute's name, for the fallback path
-    */
-    const _stripAttributeNode = function _stripAttributeNode(element, attribute, name) {
+     * _removeAttribute
+     *
+     * @param name an Attribute name
+     * @param element a DOM node
+     */
+    const _removeAttribute = function _removeAttribute(name, element) {
       try {
-        removeAttributeNode(element, attribute);
-      } catch (_) {
-        try {
-          element.removeAttribute(name);
-        } catch (_) {}
-      }
-    };
-    /**
-    * Fail-closed teardown of an in-place root: strip every disallowed attribute
-    * in the subtree first, so nothing armed is left behind, then remove all
-    * children and the root's own attributes.
-    *
-    * @param root the in-place root to empty
-    */
-    const _neutralizeRoot = function _neutralizeRoot(root) {
-      _neutralizeSubtree(root);
-      const childNodes = getChildNodes(root);
-      if (childNodes) arrayForEach(arraySlice(childNodes), child => {
-        try {
-          removeChild(root, child);
-        } catch (_) {}
-      });
-      if (_readNodeType(root) === NODE_TYPE.element) _stripAttributes(root, false);
-    };
-    /**
-    * Removes an attribute, preferably as its exact Attr node: name-based
-    * removal lowercases the name in HTML documents and misses case-preserved
-    * names, e.g. from imported XHTML.
-    *
-    * @param name an Attribute name
-    * @param element a DOM node
-    * @param attr the exact Attr node to remove, when the caller has it
-    */
-    const _removeAttribute = function _removeAttribute(name, element, attr) {
-      if (!attr) try {
-        attr = element.getAttributeNode(name);
-      } catch (_) {
-        attr = null;
-      }
-      arrayPush(DOMPurify.removed, {
-        attribute: attr || null,
-        from: element
-      });
-      if (attr) _stripAttributeNode(element, attr, name);else try {
-        element.removeAttribute(name);
-      } catch (_) {}
-      if (name === "is") {
-        if (RETURN_DOM || RETURN_DOM_FRAGMENT) try {
-          _forceRemove(element);
-        } catch (_) {} else try {
-          element.setAttribute(name, "");
-        } catch (_) {}
-      }
-    };
-    /**
-    * Removes an element's attributes without book-keeping. Used to neutralize
-    * nodes discarded from an in-place tree.
-    *
-    * @param element the element to strip
-    * @param keepAllowed whether attributes on the allowlist stay
-    */
-    const _stripAttributes = function _stripAttributes(element, keepAllowed) {
-      const attributes = getAttributes(element);
-      if (!attributes) return;
-      for (let i = attributes.length - 1; i >= 0; --i) {
-        const attribute = attributes[i];
-        const name = attribute && attribute.name;
-        if (typeof name === "string" && !(keepAllowed && ALLOWED_ATTR[transformCaseFunc(name)])) _stripAttributeNode(element, attribute, name);
-      }
-    };
-    /**
-    * Iterative depth-first walk, so deep trees cannot overflow the call stack,
-    * reading through the cached getters, so clobbering cannot hide children.
-    * When `visit` returns false, the node's children are skipped. With
-    * `intoShadow`, open shadow roots are walked after their host's children.
-    *
-    * @param root where to start
-    * @param visit called for every node
-    * @param intoShadow whether to enter open shadow roots
-    */
-    const _walkTree = function _walkTree(root, visit) {
-      let intoShadow = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : false;
-      const stack = [root];
-      while (stack.length > 0) {
-        const node = stack.pop();
-        if (visit(node) === false) continue;
-        if (intoShadow && _readNodeType(node) === NODE_TYPE.element) {
-          const shadowRoot = getShadowRoot(node);
-          if (_isDocumentFragment(shadowRoot)) stack.push(shadowRoot);
-        }
-        const childNodes = getChildNodes(node);
-        if (childNodes) for (let i = childNodes.length - 1; i >= 0; --i) stack.push(childNodes[i]);
-      }
-    };
-    /**
-    * Strips disallowed attributes from every element of a discarded subtree,
-    * so a handler that is already queued (a loading image) cannot fire.
-    *
-    * @param root the root of a removed subtree
-    */
-    const _neutralizeSubtree = function _neutralizeSubtree(root) {
-      _walkTree(root, node => {
-        if (_readNodeType(node) === NODE_TYPE.element) _stripAttributes(node, true);
-      });
-    };
-    /**
-    * All nodes under `root`, root first, including open shadow roots. Template
-    * content is not entered, it is inert.
-    *
-    * @param root the in-place root
-    * @return the nodes
-    */
-    const _collectLiveNodes = function _collectLiveNodes(root) {
-      const nodes = [];
-      _walkTree(root, node => {
-        nodes.push(node);
-      }, true);
-      return nodes;
-    };
-    /**
-    * Watches every <selectedcontent> under the in-place root. The engine
-    * re-mirrors the selected <option> into it whenever the walk changes the
-    * selection, and drops the previous copy armed and otherwise out of reach.
-    *
-    * @param before the root's nodes, collected before the walk
-    * @return the observer, or null if there is nothing to watch
-    */
-    const _observeMirrorTargets = function _observeMirrorTargets(before) {
-      let observer = null;
-      if (!MutationObserver) return observer;
-      arrayForEach(before, node => {
-        if (_readNodeType(node) === NODE_TYPE.element && transformCaseFunc(_readNodeName(node)) === "selectedcontent") {
-          observer = observer || new MutationObserver(() => void 0);
-          observer.observe(node, {
-            childList: true
-          });
-        }
-      });
-      return observer;
-    };
-    /**
-    * Neutralizes every mirror copy that entered or left a watched
-    * <selectedcontent>, wherever it is now.
-    *
-    * @param observer the observer from _observeMirrorTargets
-    */
-    const _neutralizeMirrorCopies = function _neutralizeMirrorCopies(observer) {
-      arrayForEach(observer.takeRecords(), record => {
-        arrayForEach(record.addedNodes, _neutralizeSubtree);
-        arrayForEach(record.removedNodes, _neutralizeSubtree);
-      });
-      observer.disconnect();
-    };
-    /**
-    * Strips disallowed attributes from every element that was under the
-    * in-place root when the call started and no longer is, whatever removed
-    * or moved it.
-    *
-    * @param root the in-place root
-    * @param before the root's nodes, collected before the walk
-    */
-    const _neutralizeEscapedElements = function _neutralizeEscapedElements(root, before) {
-      const reachable = setCreate();
-      arrayForEach(_collectLiveNodes(root), node => {
-        if (_readNodeType(node) === NODE_TYPE.element) setAdd(reachable, node);
-      });
-      arrayForEach(before, node => {
-        if (_readNodeType(node) === NODE_TYPE.element && !setHas(reachable, node)) _stripAttributes(node, true);
-      });
-    };
-    /**
-    * Neutralizes everything that left the in-place tree during the call: what
-    * DOMPurify removed, and what hooks or custom elements removed or moved out.
-    *
-    * @param root the in-place root
-    * @param before the root's nodes, collected before the walk
-    * @return true if the root itself was removed
-    */
-    const _neutralizeDiscarded = function _neutralizeDiscarded(root, before) {
-      let rootRemoved = false;
-      arrayForEach(DOMPurify.removed, entry => {
-        if (entry.element) {
-          rootRemoved = rootRemoved || entry.element === root;
-          _neutralizeSubtree(entry.element);
-        }
-      });
-      _neutralizeEscapedElements(root, before);
-      return rootRemoved;
-    };
-    /**
-    * Fail-closed teardown of an in-place tree that cannot be returned: empties
-    * the root and neutralizes everything that was under it, open shadow roots
-    * included.
-    *
-    * @param root the in-place root
-    * @param before the root's nodes, collected before the walk
-    */
-    const _failClosed = function _failClosed(root, before) {
-      _neutralizeRoot(root);
-      _neutralizeDiscarded(root, before);
-    };
-    const MAX_UNVISITED_ROUNDS = 8;
-    /**
-    * The walk only moves forward, so a node moved to a position it already
-    * passed is never visited. Give every original node that is still in the
-    * tree but unvisited the normal treatment, hooks included. Nodes created
-    * during the call are left alone. Fails closed if the tree keeps changing.
-    *
-    * @param root the in-place root
-    * @param before the root's nodes, collected before the walk
-    */
-    const _sanitizeUnvisitedNodes = function _sanitizeUnvisitedNodes(root, before) {
-      const visited = IN_PLACE_VISITED;
-      let original = null;
-      const getOriginal = () => {
-        if (!original) {
-          original = setCreate();
-          arrayForEach(before, beforeNode => {
-            setAdd(original, beforeNode);
-          });
-        }
-        return original;
-      };
-      for (let round = 0;; round++) {
-        const live = _collectLiveNodes(root);
-        const containers = [root];
-        let pending = false;
-        arrayForEach(live, node => {
-          if (_readNodeType(node) === NODE_TYPE.documentFragment) arrayPush(containers, node);else if (!pending && !setHas(visited, node)) pending = setHas(getOriginal(), node);
+        arrayPush(DOMPurify.removed, {
+          attribute: element.getAttributeNode(name),
+          from: element
         });
-        if (!pending) return;
-        if (round >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate("the tree kept changing during in-place sanitization; refusing to return it");
-        arrayForEach(containers, (container, index) => {
-          _sanitizeUnvisitedIn(container, index > 0, root, getOriginal());
+      } catch (_) {
+        arrayPush(DOMPurify.removed, {
+          attribute: null,
+          from: element
         });
       }
-    };
-    /**
-    * One _sanitizeUnvisitedNodes pass over the root or an open shadow root.
-    *
-    * @param container the root or an open shadow root
-    * @param inShadow whether container is a shadow root
-    * @param root the in-place root
-    * @param original the root's nodes collected before the walk, as a set
-    */
-    const _sanitizeUnvisitedIn = function _sanitizeUnvisitedIn(container, inShadow, root, original) {
-      const iterator = _createNodeIterator(container);
-      let node;
-      while (node = iterator.nextNode()) {
-        if (!setHas(original, node) || setHas(IN_PLACE_VISITED, node)) continue;
-        if (inShadow) _executeHooks(hooks.uponSanitizeShadowNode, node, null);
-        _sanitizeNode(node, root);
+      element.removeAttribute(name);
+      // We void attribute values for unremovable "is" attributes
+      if (name === 'is') {
+        if (RETURN_DOM || RETURN_DOM_FRAGMENT) {
+          try {
+            _forceRemove(element);
+          } catch (_) {}
+        } else {
+          try {
+            element.setAttribute(name, '');
+          } catch (_) {}
+        }
       }
     };
     /**
-    * Records that _sanitizeElements processed `node`. No-op outside IN_PLACE.
-    * Fails closed when a node that left the tree comes back too often.
-    *
-    * @param node the node being processed
-    */
-    const _markVisited = function _markVisited(node) {
-      if (!IN_PLACE_VISITED) return;
-      setAdd(IN_PLACE_VISITED, node);
-      const returns = mapGet(IN_PLACE_RETURNS, node);
-      if (returns === void 0) return;
-      if (returns >= MAX_UNVISITED_ROUNDS) throw typeErrorCreate("the tree kept changing during in-place sanitization; refusing to return it");
-      mapSet(IN_PLACE_RETURNS, node, returns + 1);
-    };
-    /**
-    * Forgets that `node` was processed: it was removed or detached. If a hook
-    * or custom element puts it back, _sanitizeUnvisitedNodes handles it again.
-    *
-    * @param node the node that left the tree
-    */
-    const _unmarkVisited = function _unmarkVisited(node) {
-      if (!IN_PLACE_VISITED) return;
-      setDelete(IN_PLACE_VISITED, node);
-      if (mapGet(IN_PLACE_RETURNS, node) === void 0) mapSet(IN_PLACE_RETURNS, node, 0);
-    };
-    /**
-    * Patch-linkage attributes (declarative partial updates): `patchsrc`
-    * always, `for` everywhere except on <label> and <output>. Gated on
-    * SAFE_FOR_XML. Shared by the IN_PLACE pre-pass and _isValidAttribute.
-    *
-    * @param lcName the transformCaseFunc'd attribute name
-    * @param lcTag the transformCaseFunc'd tag name of the carrying element
-    * @return true if the attribute is patch linkage and must be dropped
-    */
-    const _isPatchLinkageAttribute = function _isPatchLinkageAttribute(lcName, lcTag) {
-      if (!SAFE_FOR_XML) return false;
-      if (lcName === "patchsrc") return true;
-      return lcName === "for" && lcTag !== "label" && lcTag !== "output";
-    };
-    /**
-    * IN_PLACE pre-pass: sever all patch linkage before the walk, so no patch
-    * can fire mid-walk into a part of the tree the walker already passed.
-    * Removes range markers (processing instructions, comments with markup)
-    * and strips linkage attributes. It cannot undo a patch that already fired.
-    *
-    * TODO: if the shipped feature can patch through `for` on <label>/<output>,
-    * drop that pair here too.
-    *
-    * @param root the in-place root to sweep
-    */
-    const _neutralizePatchLinkage = function _neutralizePatchLinkage(root) {
-      if (!SAFE_FOR_XML) return;
-      _walkTree(root, node => {
-        const nodeType = _readNodeType(node);
-        if (nodeType === NODE_TYPE.processingInstruction || nodeType === NODE_TYPE.comment && regExpTest(COMMENT_MARKUP_PROBE, node.data)) {
-          try {
-            remove(node);
-          } catch (_) {}
-          return false;
-        }
-        if (nodeType === NODE_TYPE.element) {
-          const element = node;
-          const lcTag = transformCaseFunc(_readNodeName(node));
-          try {
-            if (element.hasAttribute && element.hasAttribute("patchsrc")) element.removeAttribute("patchsrc");
-            if (element.hasAttribute && element.hasAttribute("for") && _isPatchLinkageAttribute("for", lcTag)) element.removeAttribute("for");
-          } catch (_) {}
-        }
-        return true;
-      });
-    };
-    /**
-    * _initDocument
-    *
-    * @param dirty - a string of dirty markup
-    * @return a DOM, filled with the dirty markup
-    */
+     * _initDocument
+     *
+     * @param dirty - a string of dirty markup
+     * @return a DOM, filled with the dirty markup
+     */
     const _initDocument = function _initDocument(dirty) {
+      /* Create a HTML document */
       let doc = null;
       let leadingWhitespace = null;
-      if (FORCE_BODY) dirty = "<remove></remove>" + dirty;else {
-        const matches = stringMatch(dirty, LEADING_WHITESPACE);
+      if (FORCE_BODY) {
+        dirty = '<remove></remove>' + dirty;
+      } else {
+        /* If FORCE_BODY isn't used, leading whitespace needs to be preserved manually */
+        const matches = stringMatch(dirty, /^[\r\n\t ]+/);
         leadingWhitespace = matches && matches[0];
       }
-      if (PARSER_MEDIA_TYPE === "application/xhtml+xml" && NAMESPACE === HTML_NAMESPACE) dirty = "<html xmlns=\"http://www.w3.org/1999/xhtml\"><head></head><body>" + dirty + "</body></html>";
-      const dirtyPayload = trustedTypesPolicy ? _createTrustedHTML(dirty) : dirty;
-      if (NAMESPACE === HTML_NAMESPACE) try {
-        doc = new DOMParser().parseFromString(dirtyPayload, PARSER_MEDIA_TYPE);
-      } catch (_) {}
-      if (!doc || !doc.documentElement) {
-        doc = implementation.createDocument(NAMESPACE, "template", null);
+      if (PARSER_MEDIA_TYPE === 'application/xhtml+xml' && NAMESPACE === HTML_NAMESPACE) {
+        // Root of XHTML doc must contain xmlns declaration (see https://www.w3.org/TR/xhtml1/normative.html#strict)
+        dirty = '<html xmlns="http://www.w3.org/1999/xhtml"><head></head><body>' + dirty + '</body></html>';
+      }
+      const dirtyPayload = trustedTypesPolicy ? trustedTypesPolicy.createHTML(dirty) : dirty;
+      /*
+       * Use the DOMParser API by default, fallback later if needs be
+       * DOMParser not work for svg when has multiple root element.
+       */
+      if (NAMESPACE === HTML_NAMESPACE) {
         try {
-          doc.documentElement.innerHTML = IS_EMPTY_INPUT ? emptyHTML : dirtyPayload;
+          doc = new DOMParser().parseFromString(dirtyPayload, PARSER_MEDIA_TYPE);
         } catch (_) {}
       }
+      /* Use createHTMLDocument in case DOMParser is not available */
+      if (!doc || !doc.documentElement) {
+        doc = implementation.createDocument(NAMESPACE, 'template', null);
+        try {
+          doc.documentElement.innerHTML = IS_EMPTY_INPUT ? emptyHTML : dirtyPayload;
+        } catch (_) {
+          // Syntax error if dirtyPayload is invalid xml
+        }
+      }
       const body = doc.body || doc.documentElement;
-      if (dirty && leadingWhitespace) body.insertBefore(document.createTextNode(leadingWhitespace), body.childNodes[0] || null);
-      if (NAMESPACE === HTML_NAMESPACE) return getElementsByTagName.call(doc, WHOLE_DOCUMENT ? "html" : "body")[0];
+      if (dirty && leadingWhitespace) {
+        body.insertBefore(document.createTextNode(leadingWhitespace), body.childNodes[0] || null);
+      }
+      /* Work on whole document or just its body */
+      if (NAMESPACE === HTML_NAMESPACE) {
+        return getElementsByTagName.call(doc, WHOLE_DOCUMENT ? 'html' : 'body')[0];
+      }
       return WHOLE_DOCUMENT ? doc.documentElement : body;
     };
     /**
-    * Creates a NodeIterator over `root`. ownerDocument is read through the
-    * cached getter: a form child named "ownerDocument" shadows the direct
-    * read and would make createNodeIterator throw.
-    *
-    * @param root The node to start traversing on.
-    * @param characterDataOnly whether to skip elements
-    * @return The created NodeIterator
-    */
+     * Creates a NodeIterator object that you can use to traverse filtered lists of nodes or elements in a document.
+     *
+     * @param root The root element or node to start traversing on.
+     * @return The created NodeIterator
+     */
     const _createNodeIterator = function _createNodeIterator(root) {
-      let characterDataOnly = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : false;
-      const doc = getOwnerDocument ? getOwnerDocument(root) : root.ownerDocument;
-      return createNodeIterator.call(doc || root, root, (characterDataOnly ? 0 : NodeFilter.SHOW_ELEMENT) | NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_TEXT | NodeFilter.SHOW_PROCESSING_INSTRUCTION | NodeFilter.SHOW_CDATA_SECTION, null);
+      return createNodeIterator.call(root.ownerDocument || root, root,
+      // eslint-disable-next-line no-bitwise
+      NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_COMMENT | NodeFilter.SHOW_TEXT | NodeFilter.SHOW_PROCESSING_INSTRUCTION | NodeFilter.SHOW_CDATA_SECTION, null);
     };
     /**
-    * Replace template expression syntax (mustache, ERB, template
-    * literal) with a space; shared by all SAFE_FOR_TEMPLATES scrub
-    * sites. Order matters: mustache, then ERB, then template literal.
-    *
-    * @param value the string to scrub
-    * @returns the scrubbed string
-    */
-    const _stripTemplateExpressions = function _stripTemplateExpressions(value) {
-      value = stringReplace(value, MUSTACHE_EXPR$1, " ");
-      value = stringReplace(value, ERB_EXPR$1, " ");
-      value = stringReplace(value, TMPLIT_EXPR$1, " ");
-      return value;
-    };
-    /**
-    * Strips template expressions from the character data under `node`,
-    * template contents included. Runs after the walk, since an expression can
-    * also form when a removed element leaves two text nodes adjacent. Works on
-    * the nodes rather than on markup, which keeps node references intact and
-    * sees `<%` unescaped. Attribute values are handled in _sanitizeAttributes.
-    *
-    * @param node The root element whose character data should be scrubbed.
-    */
-    const _scrubTemplateExpressions2 = function _scrubTemplateExpressions(node) {
-      var _node$querySelectorAl;
-      _scrubOwnCharacterData(node);
-      const templates = (_node$querySelectorAl = node.querySelectorAll) === null || _node$querySelectorAl === void 0 ? void 0 : _node$querySelectorAl.call(node, "template");
-      if (templates) arrayForEach(templates, tmpl => {
-        if (_isDocumentFragment(tmpl.content)) _scrubTemplateExpressions2(tmpl.content);
-      });
-    };
-    const TABLE_STRUCTURE = "table,tbody,thead,tfoot,tr,colgroup";
-    const TABLE_CONTENT = addToSet({}, ["caption", "colgroup", "col", "thead", "tbody", "tfoot", "tr", "td", "th", "style", "script", "template"]);
-    /**
-    * Moves content the HTML parser would foster-parent to where it would put
-    * it: in front of the table. Only a tree the parser did not build, or one
-    * changed after the parse, holds such content. Without this, a reparse
-    * reorders the text and can join fragments that were not neighbours.
-    *
-    * @param root The root whose tables should be checked.
-    */
-    const _fosterTableContent = function _fosterTableContent(root) {
-      var _root$querySelectorAl;
-      if (PARSER_MEDIA_TYPE === "application/xhtml+xml") return;
-      const structures = (_root$querySelectorAl = root.querySelectorAll) === null || _root$querySelectorAl === void 0 ? void 0 : _root$querySelectorAl.call(root, TABLE_STRUCTURE);
-      if (!structures || structures.length === 0) return;
-      arrayForEach(structures, structure => {
-        arrayForEach(arraySlice(getChildNodes(structure)), child => {
-          const nodeType = _readNodeType(child);
-          if (!(nodeType === NODE_TYPE.text ? regExpTest(NON_WHITESPACE, child.data) : nodeType === NODE_TYPE.element && !TABLE_CONTENT[stringToLowerCase(_readNodeName(child))])) return;
-          let table = structure;
-          while (table && stringToLowerCase(_readNodeName(table)) !== "table") table = table === root ? null : getParentNode(table);
-          const tableParent = table && table !== root ? getParentNode(table) : null;
-          if (tableParent) try {
-            tableParent.insertBefore(child, table);
-          } catch (_) {}
-        });
-      });
-    };
-    /**
-    * Normalizes `node` and strips template expressions from its own character
-    * data. Template contents and shadow roots are not entered, their own
-    * _sanitizeShadowDOM call scrubs them.
-    *
-    * @param node The root whose own character data should be scrubbed.
-    */
-    const _scrubOwnCharacterData = function _scrubOwnCharacterData(node) {
-      _fosterTableContent(node);
-      node.normalize();
-      const walker = _createNodeIterator(node, true);
-      let previousText = null;
-      let currentNode = walker.nextNode();
-      while (currentNode) {
-        let data = currentNode.data;
-        if (regExpTest(NUL, data)) {
-          data = stringReplace(data, NUL, "");
-          currentNode.data = data;
-        }
-        if (regExpTest(TMPL_MARKER, data)) {
-          data = _stripTemplateExpressions(data);
-          currentNode.data = data;
-        }
-        if (data && _readNodeType(currentNode) === NODE_TYPE.text) {
-          if (previousText) {
-            const tail = previousText.data;
-            const boundary = tail[tail.length - 1] + data[0];
-            if (regExpTest(TMPL_MARKER, boundary)) previousText.data = _stripTemplateExpressions(tail + data[0]);
-          }
-          previousText = currentNode;
-        }
-        currentNode = walker.nextNode();
-      }
-    };
-    /**
-    * Detects DOM clobbering on a form, the only element whose named children
-    * shadow its own properties. Each probe compares a direct read with what
-    * the property has to be.
-    *
-    * @param element element to check for clobbering attacks
-    * @return true if clobbered, false if safe
-    */
+     * _isClobbered
+     *
+     * @param element element to check for clobbering attacks
+     * @return true if clobbered, false if safe
+     */
     const _isClobbered = function _isClobbered(element) {
-      const realTagName = getNodeName ? getNodeName(element) : null;
-      if (typeof realTagName !== "string") return false;
-      if (transformCaseFunc(realTagName) !== "form") return false;
-      return typeof element.nodeName !== "string" || typeof element.textContent !== "string" || typeof element.removeChild !== "function" || element.attributes !== getAttributes(element) || typeof element.removeAttribute !== "function" || typeof element.removeAttributeNode !== "function" || typeof element.getAttributeNode !== "function" || typeof element.setAttribute !== "function" || typeof element.namespaceURI !== "string" || typeof element.insertBefore !== "function" || typeof element.hasChildNodes !== "function" || element.nodeType !== getNodeType(element) || element.childNodes !== getChildNodes(element);
+      return element instanceof HTMLFormElement && (typeof element.nodeName !== 'string' || typeof element.textContent !== 'string' || typeof element.removeChild !== 'function' || !(element.attributes instanceof NamedNodeMap) || typeof element.removeAttribute !== 'function' || typeof element.setAttribute !== 'function' || typeof element.namespaceURI !== 'string' || typeof element.insertBefore !== 'function' || typeof element.hasChildNodes !== 'function');
     };
     /**
-    * Reads nodeType through the cached getter, so the result holds for nodes
-    * from any realm (GHSA-4w3q-35jp-p934) and cannot be clobbered.
-    *
-    * @param value anything
-    * @return the node type, or null if value is not a DOM node
-    */
-    const _nodeTypeOf = function _nodeTypeOf(value) {
-      if (!getNodeType || typeof value !== "object" || value === null) return null;
-      try {
-        const nodeType = getNodeType(value);
-        return typeof nodeType === "number" ? nodeType : null;
-      } catch (_) {
-        return null;
-      }
-    };
-    const _isDocumentFragment = function _isDocumentFragment(value) {
-      return _nodeTypeOf(value) === NODE_TYPE.documentFragment;
-    };
+     * Checks whether the given object is a DOM node.
+     *
+     * @param value object to check whether it's a DOM node
+     * @return true is object is a DOM node
+     */
     const _isNode = function _isNode(value) {
-      return _nodeTypeOf(value) !== null;
+      return typeof Node === 'function' && value instanceof Node;
     };
     function _executeHooks(hooks, currentNode, data) {
-      if (hooks.length === 0) return;
       arrayForEach(hooks, hook => {
         hook.call(DOMPurify, currentNode, data, CONFIG);
       });
     }
     /**
-    * Elements in a state the HTML parser never produces: a void element with
-    * children, a text-only element with an element child or, for literal-text
-    * elements, with markup-like text. See VOID_ELEMENTS, LITERAL_TEXT_ELEMENTS
-    * and ESCAPABLE_TEXT_ELEMENTS. Reads textContent, as an XML document
-    * escapes innerHTML. Elements only: a processing instruction's nodeName is
-    * its target and can collide with these names.
-    *
-    * @param currentNode the element to inspect
-    * @param tagName the element's transformCaseFunc'd tag name
-    * @return true if the element must be removed
-    */
-    const _isMalformedElement = function _isMalformedElement(currentNode, tagName) {
-      const isVoid = Boolean(VOID_ELEMENTS[tagName]);
-      const literal = Boolean(LITERAL_TEXT_ELEMENTS[tagName]);
-      if (!isVoid && !literal && !ESCAPABLE_TEXT_ELEMENTS[tagName]) return false;
-      if (_readNamespaceURI(currentNode) !== HTML_NAMESPACE) return false;
-      if (isVoid) return currentNode.hasChildNodes();
-      if (_isNode(currentNode.firstElementChild)) return true;
-      return literal && typeof currentNode.textContent === "string" && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent);
-    };
-    /**
-    * Structural-threat checks that condemn a node regardless of the
-    * allowlists: mXSS via namespace confusion, risky CSS construction,
-    * processing instructions, markup-bearing comments. Pure predicate;
-    * the caller removes. Check order is load-bearing.
-    *
-    * @param currentNode the node to inspect
-    * @param tagName the node's transformCaseFunc'd tag name
-    * @param nodeType the node's type, read through the cached getter
-    * @param root the current walk root
-    * @return true if the node must be removed
-    */
-    const _isUnsafeNode = function _isUnsafeNode(currentNode, tagName, nodeType, root) {
-      if (SAFE_FOR_XML && nodeType === NODE_TYPE.element && !(tagName === "body" && getParentNode(currentNode) === root) && currentNode.hasChildNodes() && !_isNode(currentNode.firstElementChild) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.textContent) && regExpTest(ELEMENT_MARKUP_PROBE, currentNode.innerHTML)) return true;
-      if (SAFE_FOR_XML && nodeType === NODE_TYPE.element && _isMalformedElement(currentNode, tagName)) return true;
-      if (nodeType === NODE_TYPE.processingInstruction) return true;
-      if (SAFE_FOR_XML && nodeType === NODE_TYPE.comment && regExpTest(COMMENT_UNSAFE, currentNode.data)) return true;
-      return false;
-    };
-    /**
-    * Evaluate a CUSTOM_ELEMENT_HANDLING check (a RegExp or a predicate
-    * function, per the validation in _parseConfig) against a name.
-    * Additional arguments are forwarded to predicate functions - the
-    * attributeNameCheck predicate receives the tag name as its second
-    * argument. A null/absent check never matches.
-    *
-    * @param check the configured tagNameCheck / attributeNameCheck value
-    * @param name the name to test
-    * @param args extra arguments forwarded to a predicate function
-    * @return true if the check matches the name
-    */
-    const _matchesNameCheck = function _matchesNameCheck(check, name) {
-      if (check instanceof RegExp) return regExpTest(check, name);
-      if (check instanceof Function) {
-        for (var _len = arguments.length, args = new Array(_len > 2 ? _len - 2 : 0), _key = 2; _key < _len; _key++) args[_key - 2] = arguments[_key];
-        return Boolean(check(name, ...args));
-      }
-      return false;
-    };
-    /**
-    * Handles a node whose tag is forbidden or not allowlisted: hoists its
-    * content per KEEP_CONTENT and removes it. The one exception is a custom
-    * element allowed via CUSTOM_ELEMENT_HANDLING, which is kept.
-    *
-    * @param currentNode the disallowed node
-    * @param tagName the node's transformCaseFunc'd tag name
-    * @return true if the node was removed, false if kept
-    */
-    const _sanitizeDisallowedNode = function _sanitizeDisallowedNode(currentNode, tagName, root) {
-      if (!FORBID_TAGS[tagName] && _isBasicCustomElement(tagName) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, tagName)) return false;
-      if (KEEP_CONTENT && !FORBID_CONTENTS[tagName] && !FORBID_CONTENTS[stringToLowerCase(tagName)]) {
-        const parentNode = getParentNode(currentNode);
-        const childNodes = getChildNodes(currentNode);
-        if (childNodes && parentNode && currentNode !== root) {
-          const childCount = childNodes.length;
-          for (let i = childCount - 1; i >= 0; --i) parentNode.insertBefore(childNodes[i], getNextSibling(currentNode));
-        }
-      }
-      _forceRemove(currentNode);
-      return true;
-    };
-    /**
-    * Forks an allowlist off its shared binding (the instance default or the
-    * setConfig() capture) before a hook sees it, so a hook's widening stays
-    * within the call. A set that is already call-local is returned as is.
-    *
-    * @param hookList the uponSanitize* hook array for this event
-    * @param set the current ALLOWED_TAGS / ALLOWED_ATTR binding
-    * @param defaultSet the per-instance DEFAULT_ALLOWED_* constant
-    * @param setConfigSet the captured setConfig() binding, or null
-    * @return a call-local clone if a hook is present and set is still shared,
-    *   else set unchanged
-    */
-    const _forkSharedAllowlist = function _forkSharedAllowlist(hookList, set, defaultSet, setConfigSet) {
-      if (hookList.length === 0) return set;
-      return set === defaultSet || set === setConfigSet ? cloneSet(set) : set;
-    };
-    /**
-    * A hook may have detached the node it was called for. If so, treat it as
-    * removed and stop processing it; the walk root is exempt. On the IN_PLACE
-    * path the detached subtree is neutralized right away.
-    *
-    * @param currentNode the node a hook may have detached
-    * @param root the current walk root
-    * @return true if the node was detached
-    */
-    const _handleHookDetachedNode = function _handleHookDetachedNode(currentNode, root) {
-      if (currentNode === root || getParentNode(currentNode) !== null) return false;
-      if (IN_PLACE) _neutralizeSubtree(currentNode);
-      _unmarkVisited(currentNode);
-      return true;
-    };
-    /**
-    * _sanitizeElements
-    *
-    * @protect nodeName
-    * @protect textContent
-    * @protect removeChild
-    * @param currentNode to check for permission to exist
-    * @return true if node was killed, false if left alive
-    */
-    const _sanitizeElements = function _sanitizeElements(currentNode, root) {
-      _markVisited(currentNode);
+     * _sanitizeElements
+     *
+     * @protect nodeName
+     * @protect textContent
+     * @protect removeChild
+     * @param currentNode to check for permission to exist
+     * @return true if node was killed, false if left alive
+     */
+    const _sanitizeElements = function _sanitizeElements(currentNode) {
+      let content = null;
+      /* Execute a hook if present */
       _executeHooks(hooks.beforeSanitizeElements, currentNode, null);
-      if (_handleHookDetachedNode(currentNode, root)) return true;
+      /* Check if element is clobbered or can clobber */
       if (_isClobbered(currentNode)) {
         _forceRemove(currentNode);
         return true;
       }
-      const tagName = transformCaseFunc(_readNodeName(currentNode));
-      const nodeType = _readNodeType(currentNode);
-      ALLOWED_TAGS = _forkSharedAllowlist(hooks.uponSanitizeElement, ALLOWED_TAGS, DEFAULT_ALLOWED_TAGS, SET_CONFIG_ALLOWED_TAGS);
+      /* Now let's check the element's type and name */
+      const tagName = transformCaseFunc(currentNode.nodeName);
+      /* Execute a hook if present */
       _executeHooks(hooks.uponSanitizeElement, currentNode, {
         tagName,
         allowedTags: ALLOWED_TAGS
       });
-      if (_handleHookDetachedNode(currentNode, root)) return true;
-      if (_isUnsafeNode(currentNode, tagName, nodeType, root)) {
+      /* Detect mXSS attempts abusing namespace confusion */
+      if (SAFE_FOR_XML && currentNode.hasChildNodes() && !_isNode(currentNode.firstElementChild) && regExpTest(/<[/\w!]/g, currentNode.innerHTML) && regExpTest(/<[/\w!]/g, currentNode.textContent)) {
         _forceRemove(currentNode);
         return true;
       }
-      if ((FORBID_TAGS[tagName] || !(EXTRA_ELEMENT_HANDLING.tagCheck instanceof Function && EXTRA_ELEMENT_HANDLING.tagCheck(tagName)) && !ALLOWED_TAGS[tagName]) && _sanitizeDisallowedNode(currentNode, tagName, root)) return true;
-      if (nodeType === NODE_TYPE.element && !_checkValidNamespace(currentNode)) {
+      /* Remove any occurrence of processing instructions */
+      if (currentNode.nodeType === NODE_TYPE.progressingInstruction) {
         _forceRemove(currentNode);
         return true;
       }
-      if ((tagName === "noscript" || tagName === "noembed" || tagName === "noframes") && regExpTest(FALLBACK_TAG_CLOSE, currentNode.innerHTML)) {
+      /* Remove any kind of possibly harmful comments */
+      if (SAFE_FOR_XML && currentNode.nodeType === NODE_TYPE.comment && regExpTest(/<[/\w]/g, currentNode.data)) {
         _forceRemove(currentNode);
         return true;
       }
-      if (SAFE_FOR_TEMPLATES && nodeType === NODE_TYPE.text) {
-        const text = currentNode.textContent;
-        const content = _stripTemplateExpressions(text);
-        if (text !== content) {
+      /* Remove element if anything forbids its presence */
+      if (!ALLOWED_TAGS[tagName] || FORBID_TAGS[tagName]) {
+        /* Check if we have a custom element to handle */
+        if (!FORBID_TAGS[tagName] && _isBasicCustomElement(tagName)) {
+          if (CUSTOM_ELEMENT_HANDLING.tagNameCheck instanceof RegExp && regExpTest(CUSTOM_ELEMENT_HANDLING.tagNameCheck, tagName)) {
+            return false;
+          }
+          if (CUSTOM_ELEMENT_HANDLING.tagNameCheck instanceof Function && CUSTOM_ELEMENT_HANDLING.tagNameCheck(tagName)) {
+            return false;
+          }
+        }
+        /* Keep content except for bad-listed elements */
+        if (KEEP_CONTENT && !FORBID_CONTENTS[tagName]) {
+          const parentNode = getParentNode(currentNode) || currentNode.parentNode;
+          const childNodes = getChildNodes(currentNode) || currentNode.childNodes;
+          if (childNodes && parentNode) {
+            const childCount = childNodes.length;
+            for (let i = childCount - 1; i >= 0; --i) {
+              const childClone = cloneNode(childNodes[i], true);
+              childClone.__removalCount = (currentNode.__removalCount || 0) + 1;
+              parentNode.insertBefore(childClone, getNextSibling(currentNode));
+            }
+          }
+        }
+        _forceRemove(currentNode);
+        return true;
+      }
+      /* Check whether element has a valid namespace */
+      if (currentNode instanceof Element && !_checkValidNamespace(currentNode)) {
+        _forceRemove(currentNode);
+        return true;
+      }
+      /* Make sure that older browsers don't get fallback-tag mXSS */
+      if ((tagName === 'noscript' || tagName === 'noembed' || tagName === 'noframes') && regExpTest(/<\/no(script|embed|frames)/i, currentNode.innerHTML)) {
+        _forceRemove(currentNode);
+        return true;
+      }
+      /* Sanitize element content to be template-safe */
+      if (SAFE_FOR_TEMPLATES && currentNode.nodeType === NODE_TYPE.text) {
+        /* Get the element's text content */
+        content = currentNode.textContent;
+        arrayForEach([MUSTACHE_EXPR, ERB_EXPR, TMPLIT_EXPR], expr => {
+          content = stringReplace(content, expr, ' ');
+        });
+        if (currentNode.textContent !== content) {
           arrayPush(DOMPurify.removed, {
             element: currentNode.cloneNode()
           });
           currentNode.textContent = content;
         }
       }
+      /* Execute a hook if present */
       _executeHooks(hooks.afterSanitizeElements, currentNode, null);
-      return _handleHookDetachedNode(currentNode, root);
+      return false;
     };
     /**
-    * _isValidAttribute
-    *
-    * @param lcTag Lowercase tag name of containing element.
-    * @param lcName Lowercase attribute name.
-    * @param value Attribute value.
-    * @return Returns true if `value` is valid, otherwise false.
-    */
+     * _isValidAttribute
+     *
+     * @param lcTag Lowercase tag name of containing element.
+     * @param lcName Lowercase attribute name.
+     * @param value Attribute value.
+     * @return Returns true if `value` is valid, otherwise false.
+     */
+    // eslint-disable-next-line complexity
     const _isValidAttribute = function _isValidAttribute(lcTag, lcName, value) {
-      if (FORBID_ATTR[lcName]) return false;
-      if (_isPatchLinkageAttribute(lcName, lcTag)) return false;
-      if (SANITIZE_DOM && (lcName === "id" || lcName === "name") && (value in document || value in formElement)) return false;
-      const nameIsPermitted = ALLOWED_ATTR[lcName] || EXTRA_ELEMENT_HANDLING.attributeCheck instanceof Function && EXTRA_ELEMENT_HANDLING.attributeCheck(lcName, lcTag);
-      if (ALLOW_DATA_ATTR && regExpTest(DATA_ATTR$1, lcName)) return true;
-      if (ALLOW_ARIA_ATTR && regExpTest(ARIA_ATTR$1, lcName)) return true;
-      if (!nameIsPermitted) return _isBasicCustomElement(lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, lcTag) && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.attributeNameCheck, lcName, lcTag) || lcName === "is" && CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements && _matchesNameCheck(CUSTOM_ELEMENT_HANDLING.tagNameCheck, value);
-      if (URI_SAFE_ATTRIBUTES[lcName]) return true;
-      const compactValue = stringReplace(value, ATTR_WHITESPACE$1, "");
-      if (regExpTest(IS_ALLOWED_URI$1, compactValue)) return true;
-      if ((lcName === "src" || lcName === "xlink:href" || lcName === "href") && lcTag !== "script" && stringIndexOf(value, "data:") === 0 && DATA_URI_TAGS[lcTag]) return true;
-      if (ALLOW_UNKNOWN_PROTOCOLS && !regExpTest(IS_SCRIPT_OR_DATA$1, compactValue)) return true;
-      return !value;
-    };
-    const RESERVED_CUSTOM_ELEMENT_NAMES = addToSet({}, ["annotation-xml", "color-profile", "font-face", "font-face-format", "font-face-name", "font-face-src", "font-face-uri", "missing-glyph"]);
-    /**
-    * _isBasicCustomElement
-    * checks if at least one dash is included in tagName, and it's not the first char
-    * for more sophisticated checking see https://github.com/sindresorhus/validate-element-name
-    *
-    * @param tagName name of the tag of the node to sanitize
-    * @returns Returns true if the tag name meets the basic criteria for a custom element, otherwise false.
-    */
-    const _isBasicCustomElement = function _isBasicCustomElement(tagName) {
-      return !RESERVED_CUSTOM_ELEMENT_NAMES[stringToLowerCase(tagName)] && regExpTest(CUSTOM_ELEMENT$1, tagName);
-    };
-    /**
-    * Wrap an attribute value in the matching Trusted Types object when
-    * the active policy requires it. Namespaced attributes pass through
-    * unchanged (no TT support yet, see
-    * https://bugs.chromium.org/p/chromium/issues/detail?id=1305293).
-    *
-    * @param lcTag lowercase tag name of the containing element
-    * @param lcName lowercase attribute name
-    * @param namespaceURI the attribute's namespace, if any
-    * @param value the attribute value to wrap
-    * @return the value, wrapped when Trusted Types demand it
-    */
-    const _applyTrustedTypesToAttribute = function _applyTrustedTypesToAttribute(lcTag, lcName, namespaceURI, value) {
-      if (trustedTypesPolicy && typeof trustedTypes === "object" && typeof trustedTypes.getAttributeType === "function" && !namespaceURI) switch (trustedTypes.getAttributeType(lcTag, lcName)) {
-        case "TrustedHTML":
-          return _createTrustedHTML(value);
-        case "TrustedScriptURL":
-          return _createTrustedScriptURL(value);
-      }
-      return value;
-    };
-    /**
-    * Writes a changed attribute value back. If the new value clobbers, the
-    * element is removed; if the write fails, the attribute is.
-    *
-    * @param currentNode the element carrying the attribute
-    * @param name the attribute name as present on the element
-    * @param namespaceURI the attribute's namespace, if any
-    * @param value the new attribute value
-    * @return true if the value was written without introducing clobbering
-    */
-    const _setAttributeValue = function _setAttributeValue(currentNode, name, namespaceURI, value) {
-      try {
-        if (namespaceURI) currentNode.setAttributeNS(namespaceURI, name, value);else currentNode.setAttribute(name, value);
-        if (_isClobbered(currentNode)) {
-          _forceRemove(currentNode);
-          return false;
-        }
-        return true;
-      } catch (_) {
-        _removeAttribute(name, currentNode);
+      /* Make sure attribute cannot clobber */
+      if (SANITIZE_DOM && (lcName === 'id' || lcName === 'name') && (value in document || value in formElement)) {
         return false;
       }
+      /* Allow valid data-* attributes: At least one character after "-"
+          (https://html.spec.whatwg.org/multipage/dom.html#embedding-custom-non-visible-data-with-the-data-*-attributes)
+          XML-compatible (https://html.spec.whatwg.org/multipage/infrastructure.html#xml-compatible and http://www.w3.org/TR/xml/#d0e804)
+          We don't need to check the value; it's always URI safe. */
+      if (ALLOW_DATA_ATTR && !FORBID_ATTR[lcName] && regExpTest(DATA_ATTR, lcName)) ;else if (ALLOW_ARIA_ATTR && regExpTest(ARIA_ATTR, lcName)) ;else if (!ALLOWED_ATTR[lcName] || FORBID_ATTR[lcName]) {
+        if (
+        // First condition does a very basic check if a) it's basically a valid custom element tagname AND
+        // b) if the tagName passes whatever the user has configured for CUSTOM_ELEMENT_HANDLING.tagNameCheck
+        // and c) if the attribute name passes whatever the user has configured for CUSTOM_ELEMENT_HANDLING.attributeNameCheck
+        _isBasicCustomElement(lcTag) && (CUSTOM_ELEMENT_HANDLING.tagNameCheck instanceof RegExp && regExpTest(CUSTOM_ELEMENT_HANDLING.tagNameCheck, lcTag) || CUSTOM_ELEMENT_HANDLING.tagNameCheck instanceof Function && CUSTOM_ELEMENT_HANDLING.tagNameCheck(lcTag)) && (CUSTOM_ELEMENT_HANDLING.attributeNameCheck instanceof RegExp && regExpTest(CUSTOM_ELEMENT_HANDLING.attributeNameCheck, lcName) || CUSTOM_ELEMENT_HANDLING.attributeNameCheck instanceof Function && CUSTOM_ELEMENT_HANDLING.attributeNameCheck(lcName, lcTag)) ||
+        // Alternative, second condition checks if it's an `is`-attribute, AND
+        // the value passes whatever the user has configured for CUSTOM_ELEMENT_HANDLING.tagNameCheck
+        lcName === 'is' && CUSTOM_ELEMENT_HANDLING.allowCustomizedBuiltInElements && (CUSTOM_ELEMENT_HANDLING.tagNameCheck instanceof RegExp && regExpTest(CUSTOM_ELEMENT_HANDLING.tagNameCheck, value) || CUSTOM_ELEMENT_HANDLING.tagNameCheck instanceof Function && CUSTOM_ELEMENT_HANDLING.tagNameCheck(value))) ;else {
+          return false;
+        }
+        /* Check value is safe. First, is attr inert? If so, is safe */
+      } else if (URI_SAFE_ATTRIBUTES[lcName]) ;else if (regExpTest(IS_ALLOWED_URI$1, stringReplace(value, ATTR_WHITESPACE, ''))) ;else if ((lcName === 'src' || lcName === 'xlink:href' || lcName === 'href') && lcTag !== 'script' && stringIndexOf(value, 'data:') === 0 && DATA_URI_TAGS[lcTag]) ;else if (ALLOW_UNKNOWN_PROTOCOLS && !regExpTest(IS_SCRIPT_OR_DATA, stringReplace(value, ATTR_WHITESPACE, ''))) ;else if (value) {
+        return false;
+      } else ;
+      return true;
     };
     /**
-    * Value checks that apply before a hook can force-keep an attribute. Also
-    * used by isValidAttribute(), so it never approves a value that sanitize()
-    * would strip.
-    *
-    * @param name the attribute name as found on the node (case preserved)
-    * @param value the attribute value
-    * @returns true if the attribute must be removed because of its value
-    */
-    const _isUnsafeAttributeValue = function _isUnsafeAttributeValue(name, value) {
-      if (SAFE_FOR_XML && regExpTest(ATTR_VALUE_BREAKOUT, value)) return true;
-      return stringToLowerCase(name) === "attributename" && stringIndexOf(value, "href") !== -1;
+     * _isBasicCustomElement
+     * checks if at least one dash is included in tagName, and it's not the first char
+     * for more sophisticated checking see https://github.com/sindresorhus/validate-element-name
+     *
+     * @param tagName name of the tag of the node to sanitize
+     * @returns Returns true if the tag name meets the basic criteria for a custom element, otherwise false.
+     */
+    const _isBasicCustomElement = function _isBasicCustomElement(tagName) {
+      return tagName !== 'annotation-xml' && stringMatch(tagName, CUSTOM_ELEMENT);
     };
     /**
-    * _sanitizeAttributes
-    *
-    * @protect attributes
-    * @protect nodeName
-    * @protect removeAttribute
-    * @protect setAttribute
-    *
-    * @param currentNode to sanitize
-    * @param root the current walk root
-    */
-    const _sanitizeAttributes = function _sanitizeAttributes(currentNode, root) {
+     * _sanitizeAttributes
+     *
+     * @protect attributes
+     * @protect nodeName
+     * @protect removeAttribute
+     * @protect setAttribute
+     *
+     * @param currentNode to sanitize
+     */
+    const _sanitizeAttributes = function _sanitizeAttributes(currentNode) {
+      /* Execute a hook if present */
       _executeHooks(hooks.beforeSanitizeAttributes, currentNode, null);
-      if (_handleHookDetachedNode(currentNode, root)) return;
-      const attributes = _readAttributes(currentNode);
-      if (!attributes || _isClobbered(currentNode)) return;
-      ALLOWED_ATTR = _forkSharedAllowlist(hooks.uponSanitizeAttribute, ALLOWED_ATTR, DEFAULT_ALLOWED_ATTR, SET_CONFIG_ALLOWED_ATTR);
+      const {
+        attributes
+      } = currentNode;
+      /* Check if we have attributes; if not we might have a text node */
+      if (!attributes || _isClobbered(currentNode)) {
+        return;
+      }
       const hookEvent = {
-        attrName: "",
-        attrValue: "",
+        attrName: '',
+        attrValue: '',
         keepAttr: true,
         allowedAttributes: ALLOWED_ATTR,
-        forceKeepAttr: void 0
+        forceKeepAttr: undefined
       };
       let l = attributes.length;
-      const lcTag = transformCaseFunc(_readNodeName(currentNode));
+      /* Go backwards over all attributes; safely remove bad ones */
       while (l--) {
         const attr = attributes[l];
-        if (!attr) continue;
-        const name = attr.name,
-          namespaceURI = attr.namespaceURI,
-          attrValue = attr.value;
+        const {
+          name,
+          namespaceURI,
+          value: attrValue
+        } = attr;
         const lcName = transformCaseFunc(name);
         const initValue = attrValue;
-        let value = name === "value" ? initValue : stringTrim(initValue);
-        let recreatedNamedProp = false;
+        let value = name === 'value' ? initValue : stringTrim(initValue);
+        /* Execute a hook if present */
         hookEvent.attrName = lcName;
         hookEvent.attrValue = value;
         hookEvent.keepAttr = true;
-        hookEvent.forceKeepAttr = void 0;
+        hookEvent.forceKeepAttr = undefined; // Allows developers to see this is a property they can set
         _executeHooks(hooks.uponSanitizeAttribute, currentNode, hookEvent);
         value = hookEvent.attrValue;
-        if (SANITIZE_NAMED_PROPS && (lcName === "id" || lcName === "name") && stringIndexOf(value, SANITIZE_NAMED_PROPS_PREFIX) !== 0) {
-          _removeAttribute(name, currentNode, attr);
+        /* Full DOM Clobbering protection via namespace isolation,
+         * Prefix id and name attributes with `user-content-`
+         */
+        if (SANITIZE_NAMED_PROPS && (lcName === 'id' || lcName === 'name')) {
+          // Remove the attribute with this value
+          _removeAttribute(name, currentNode);
+          // Prefix the value and later re-create the attribute with the sanitized value
           value = SANITIZE_NAMED_PROPS_PREFIX + value;
-          recreatedNamedProp = true;
         }
-        if (_isUnsafeAttributeValue(name, value)) {
-          _removeAttribute(name, currentNode, attr);
+        /* Work around a security issue with comments inside attributes */
+        if (SAFE_FOR_XML && regExpTest(/((--!?|])>)|<\/(style|title|textarea)/i, value)) {
+          _removeAttribute(name, currentNode);
           continue;
         }
-        if (hookEvent.forceKeepAttr) continue;
+        /* Make sure we cannot easily use animated hrefs, even if animations are allowed */
+        if (lcName === 'attributename' && stringMatch(value, 'href')) {
+          _removeAttribute(name, currentNode);
+          continue;
+        }
+        /* Did the hooks approve of the attribute? */
+        if (hookEvent.forceKeepAttr) {
+          continue;
+        }
+        /* Did the hooks approve of the attribute? */
         if (!hookEvent.keepAttr) {
-          _removeAttribute(name, currentNode, attr);
+          _removeAttribute(name, currentNode);
           continue;
         }
-        if (!ALLOW_SELF_CLOSE_IN_ATTR && regExpTest(SELF_CLOSING_TAG, value)) {
-          _removeAttribute(name, currentNode, attr);
+        /* Work around a security issue in jQuery 3.0 */
+        if (!ALLOW_SELF_CLOSE_IN_ATTR && regExpTest(/\/>/i, value)) {
+          _removeAttribute(name, currentNode);
           continue;
         }
-        if (SAFE_FOR_TEMPLATES) value = _stripTemplateExpressions(value);
-        if (!_isValidAttribute(lcTag, lcName, value)) {
-          _removeAttribute(name, currentNode, attr);
-          continue;
-        }
-        value = _applyTrustedTypesToAttribute(lcTag, lcName, namespaceURI, value);
-        if (value !== initValue) {
-          if (_setAttributeValue(currentNode, name, namespaceURI, value) && recreatedNamedProp) arrayPop(DOMPurify.removed);
-        }
-      }
-      _executeHooks(hooks.afterSanitizeAttributes, currentNode, null);
-      _handleHookDetachedNode(currentNode, root);
-    };
-    /**
-    * Sanitizes one node: the node itself, its attributes and, for a
-    * template, its content.
-    *
-    * @param node the node to sanitize
-    * @param root the current walk root
-    */
-    const _sanitizeNode = function _sanitizeNode(node, root) {
-      _sanitizeElements(node, root);
-      _sanitizeAttributes(node, root);
-      if (_isDocumentFragment(node.content)) _sanitizeShadowDOM2(node.content);
-    };
-    /**
-    * _sanitizeShadowDOM
-    *
-    * @param fragment to iterate over recursively
-    */
-    const _sanitizeShadowDOM2 = function _sanitizeShadowDOM(fragment) {
-      let shadowNode = null;
-      const shadowIterator = _createNodeIterator(fragment);
-      _executeHooks(hooks.beforeSanitizeShadowDOM, fragment, null);
-      while (shadowNode = shadowIterator.nextNode()) {
-        _executeHooks(hooks.uponSanitizeShadowNode, shadowNode, null);
-        _sanitizeNode(shadowNode, fragment);
-        if (_readNodeType(shadowNode) === NODE_TYPE.element) {
-          const innerSr = getShadowRoot(shadowNode);
-          if (_isDocumentFragment(innerSr)) {
-            _sanitizeAttachedShadowRoots(innerSr);
-            _sanitizeShadowDOM2(innerSr);
-          }
-        }
-      }
-      if (SAFE_FOR_TEMPLATES) _scrubOwnCharacterData(fragment);
-      _executeHooks(hooks.afterSanitizeShadowDOM, fragment, null);
-    };
-    /**
-    * Sanitizes every attached shadow root under `root`, since the node
-    * iterator does not enter shadow trees. Needed for IN_PLACE input and for
-    * DOM input whose clonable shadow roots were copied by importNode().
-    *
-    * @param root the subtree root to walk for attached shadow roots
-    */
-    const _sanitizeAttachedShadowRoots = function _sanitizeAttachedShadowRoots(root) {
-      const stack = [{
-        node: root,
-        shadow: null
-      }];
-      while (stack.length > 0) {
-        const item = stack.pop();
-        if (item.shadow) {
-          _sanitizeShadowDOM2(item.shadow);
-          continue;
-        }
-        const node = item.node;
-        const isElement = _readNodeType(node) === NODE_TYPE.element;
-        const childNodes = getChildNodes(node);
-        if (childNodes) for (let i = childNodes.length - 1; i >= 0; --i) stack.push({
-          node: childNodes[i],
-          shadow: null
-        });
-        if (isElement) {
-          const rootName = getNodeName ? getNodeName(node) : null;
-          if (typeof rootName === "string" && transformCaseFunc(rootName) === "template") {
-            const content = node.content;
-            if (_isDocumentFragment(content)) stack.push({
-              node: content,
-              shadow: null
-            });
-          }
-        }
-        if (isElement) {
-          const sr = getShadowRoot(node);
-          if (_isDocumentFragment(sr)) stack.push({
-            node: null,
-            shadow: sr
-          }, {
-            node: sr,
-            shadow: null
+        /* Sanitize attribute content to be template-safe */
+        if (SAFE_FOR_TEMPLATES) {
+          arrayForEach([MUSTACHE_EXPR, ERB_EXPR, TMPLIT_EXPR], expr => {
+            value = stringReplace(value, expr, ' ');
           });
         }
+        /* Is `value` valid for this attribute? */
+        const lcTag = transformCaseFunc(currentNode.nodeName);
+        if (!_isValidAttribute(lcTag, lcName, value)) {
+          _removeAttribute(name, currentNode);
+          continue;
+        }
+        /* Handle attributes that require Trusted Types */
+        if (trustedTypesPolicy && typeof trustedTypes === 'object' && typeof trustedTypes.getAttributeType === 'function') {
+          if (namespaceURI) ;else {
+            switch (trustedTypes.getAttributeType(lcTag, lcName)) {
+              case 'TrustedHTML':
+                {
+                  value = trustedTypesPolicy.createHTML(value);
+                  break;
+                }
+              case 'TrustedScriptURL':
+                {
+                  value = trustedTypesPolicy.createScriptURL(value);
+                  break;
+                }
+            }
+          }
+        }
+        /* Handle invalid data-* attribute set by try-catching it */
+        if (value !== initValue) {
+          try {
+            if (namespaceURI) {
+              currentNode.setAttributeNS(namespaceURI, name, value);
+            } else {
+              /* Fallback to setAttribute() for browser-unrecognized namespaces e.g. "x-schema". */
+              currentNode.setAttribute(name, value);
+            }
+            if (_isClobbered(currentNode)) {
+              _forceRemove(currentNode);
+            } else {
+              arrayPop(DOMPurify.removed);
+            }
+          } catch (_) {
+            _removeAttribute(name, currentNode);
+          }
+        }
       }
+      /* Execute a hook if present */
+      _executeHooks(hooks.afterSanitizeAttributes, currentNode, null);
     };
-    const _sanitize = function _sanitize(dirty) {
-      let cfg = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+    /**
+     * _sanitizeShadowDOM
+     *
+     * @param fragment to iterate over recursively
+     */
+    const _sanitizeShadowDOM = function _sanitizeShadowDOM(fragment) {
+      let shadowNode = null;
+      const shadowIterator = _createNodeIterator(fragment);
+      /* Execute a hook if present */
+      _executeHooks(hooks.beforeSanitizeShadowDOM, fragment, null);
+      while (shadowNode = shadowIterator.nextNode()) {
+        /* Execute a hook if present */
+        _executeHooks(hooks.uponSanitizeShadowNode, shadowNode, null);
+        /* Sanitize tags and elements */
+        _sanitizeElements(shadowNode);
+        /* Check attributes next */
+        _sanitizeAttributes(shadowNode);
+        /* Deep shadow DOM detected */
+        if (shadowNode.content instanceof DocumentFragment) {
+          _sanitizeShadowDOM(shadowNode.content);
+        }
+      }
+      /* Execute a hook if present */
+      _executeHooks(hooks.afterSanitizeShadowDOM, fragment, null);
+    };
+    // eslint-disable-next-line complexity
+    DOMPurify.sanitize = function (dirty) {
+      let cfg = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
       let body = null;
       let importedNode = null;
       let currentNode = null;
       let returnNode = null;
+      /* Make sure we have a string to sanitize.
+        DO NOT return early, as this will return the wrong type if
+        the user has requested a DOM object rather than a string */
       IS_EMPTY_INPUT = !dirty;
-      if (IS_EMPTY_INPUT) dirty = "<!-->";
-      if (typeof dirty !== "string" && !_isNode(dirty)) {
-        dirty = stringifyValue(dirty);
-        if (typeof dirty !== "string") throw typeErrorCreate("dirty is not a string, aborting");
+      if (IS_EMPTY_INPUT) {
+        dirty = '<!-->';
       }
-      if (!DOMPurify.isSupported) return dirty;
-      if (SET_CONFIG) {
-        ALLOWED_TAGS = SET_CONFIG_ALLOWED_TAGS;
-        ALLOWED_ATTR = SET_CONFIG_ALLOWED_ATTR;
-      } else _parseConfig(cfg);
-      ACTIVE_CONFIG = CONFIG;
-      DOMPurify.removed = [];
-      const inPlace = IN_PLACE && typeof dirty !== "string" && _isNode(dirty);
-      let inPlaceNodes = [];
-      const outerVisited = IN_PLACE_VISITED;
-      const outerReturns = IN_PLACE_RETURNS;
-      if (inPlace) {
-        _neutralizePatchLinkage(dirty);
-        inPlaceNodes = _collectLiveNodes(dirty);
-        const nn = _readNodeName(dirty);
-        if (typeof nn === "string") {
-          const tagName = transformCaseFunc(nn);
-          if (!ALLOWED_TAGS[tagName] || FORBID_TAGS[tagName]) {
-            _failClosed(dirty, inPlaceNodes);
-            throw typeErrorCreate("root node is forbidden and cannot be sanitized in-place");
+      /* Stringify, in case dirty is an object */
+      if (typeof dirty !== 'string' && !_isNode(dirty)) {
+        if (typeof dirty.toString === 'function') {
+          dirty = dirty.toString();
+          if (typeof dirty !== 'string') {
+            throw typeErrorCreate('dirty is not a string, aborting');
           }
+        } else {
+          throw typeErrorCreate('toString is not a function');
         }
-        if (_isClobbered(dirty)) {
-          _failClosed(dirty, inPlaceNodes);
-          throw typeErrorCreate("root node is clobbered and cannot be sanitized in-place");
-        }
-        IN_PLACE_VISITED = setCreate();
-        IN_PLACE_RETURNS = mapCreate();
-      } else if (_isNode(dirty)) {
-        body = _initDocument("<!---->");
-        const scratchDocument = body.ownerDocument;
-        importedNode = scratchDocument.importNode(dirty, true);
-        const isHtmlElement = importedNode.nodeType === NODE_TYPE.element && _readNamespaceURI(importedNode) === HTML_NAMESPACE;
-        if (isHtmlElement && scratchDocument.body && importedNode.nodeName === "BODY") {
-          scratchDocument.documentElement.replaceChild(importedNode, scratchDocument.body);
-          body = importedNode;
-        } else if (isHtmlElement && importedNode.nodeName === "HTML") {
-          scratchDocument.replaceChild(importedNode, scratchDocument.documentElement);
-          body = importedNode;
-        } else body.appendChild(importedNode);
-        _sanitizeAttachedShadowRoots(body);
-      } else {
-        if (!RETURN_DOM && !SAFE_FOR_TEMPLATES && !WHOLE_DOCUMENT && dirty.indexOf("<") === -1) return _signOutput(dirty);
-        body = _initDocument(dirty);
-        if (!body) return RETURN_DOM ? null : RETURN_TRUSTED_TYPE ? emptyHTML : "";
       }
-      if (body && FORCE_BODY) _forceRemove(body.firstChild);
-      const walkRoot = inPlace ? dirty : body;
-      let mirrorObserver = null;
-      try {
-        if (inPlace) {
-          mirrorObserver = _observeMirrorTargets(inPlaceNodes);
-          _sanitizeAttachedShadowRoots(dirty);
-        }
-        const nodeIterator = _createNodeIterator(walkRoot);
-        while (currentNode = nodeIterator.nextNode()) _sanitizeNode(currentNode, walkRoot);
-        if (inPlace) _sanitizeUnvisitedNodes(dirty, inPlaceNodes);
-      } catch (error) {
-        if (inPlace) _failClosed(dirty, inPlaceNodes);
-        throw error;
-      } finally {
-        if (mirrorObserver) _neutralizeMirrorCopies(mirrorObserver);
-        IN_PLACE_VISITED = outerVisited;
-        IN_PLACE_RETURNS = outerReturns;
-      }
-      if (inPlace) {
-        if (_neutralizeDiscarded(dirty, inPlaceNodes)) throw typeErrorCreate("a node selected for removal could not be safely returned; refusing to sanitize in place");
-        if (SAFE_FOR_TEMPLATES) _scrubTemplateExpressions2(dirty);
+      /* Return dirty HTML if DOMPurify cannot run */
+      if (!DOMPurify.isSupported) {
         return dirty;
       }
-      if (RETURN_DOM) {
-        if (SAFE_FOR_TEMPLATES) _scrubTemplateExpressions2(body);
-        if (RETURN_DOM_FRAGMENT) {
-          returnNode = createDocumentFragment.call(body.ownerDocument);
-          while (body.firstChild) returnNode.appendChild(body.firstChild);
-        } else returnNode = body;
-        if (ALLOWED_ATTR.shadowroot || ALLOWED_ATTR.shadowrootmode) returnNode = importNode.call(originalDocument, returnNode, true);
-        return returnNode;
+      /* Assign config vars */
+      if (!SET_CONFIG) {
+        _parseConfig(cfg);
       }
-      if (SAFE_FOR_TEMPLATES) _scrubOwnCharacterData(body);
-      let serializedHTML = WHOLE_DOCUMENT ? body.outerHTML : body.innerHTML;
-      if (WHOLE_DOCUMENT && ALLOWED_TAGS["!doctype"] && body.ownerDocument && body.ownerDocument.doctype && body.ownerDocument.doctype.name && regExpTest(DOCTYPE_NAME, body.ownerDocument.doctype.name)) serializedHTML = "<!DOCTYPE " + body.ownerDocument.doctype.name + ">\n" + serializedHTML;
-      return _signOutput(serializedHTML);
-    };
-    DOMPurify.sanitize = function (dirty) {
-      let cfg = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
-      const outerConfig = ACTIVE_CONFIG;
-      const outerTags = ALLOWED_TAGS;
-      const outerAttr = ALLOWED_ATTR;
-      const outerRemoved = DOMPurify.removed;
-      ACTIVE_CONFIG = null;
-      try {
-        return _sanitize(dirty, cfg);
-      } finally {
-        ACTIVE_CONFIG = outerConfig;
-        if (outerConfig) {
-          if (!SET_CONFIG) _parseConfig(outerConfig);
-          ALLOWED_TAGS = outerTags;
-          ALLOWED_ATTR = outerAttr;
-          DOMPurify.removed = outerRemoved;
+      /* Clean up removed elements */
+      DOMPurify.removed = [];
+      /* Check if dirty is correctly typed for IN_PLACE */
+      if (typeof dirty === 'string') {
+        IN_PLACE = false;
+      }
+      if (IN_PLACE) {
+        /* Do some early pre-sanitization to avoid unsafe root nodes */
+        if (dirty.nodeName) {
+          const tagName = transformCaseFunc(dirty.nodeName);
+          if (!ALLOWED_TAGS[tagName] || FORBID_TAGS[tagName]) {
+            throw typeErrorCreate('root node is forbidden and cannot be sanitized in-place');
+          }
+        }
+      } else if (dirty instanceof Node) {
+        /* If dirty is a DOM element, append to an empty document to avoid
+           elements being stripped by the parser */
+        body = _initDocument('<!---->');
+        importedNode = body.ownerDocument.importNode(dirty, true);
+        if (importedNode.nodeType === NODE_TYPE.element && importedNode.nodeName === 'BODY') {
+          /* Node is already a body, use as is */
+          body = importedNode;
+        } else if (importedNode.nodeName === 'HTML') {
+          body = importedNode;
+        } else {
+          // eslint-disable-next-line unicorn/prefer-dom-node-append
+          body.appendChild(importedNode);
+        }
+      } else {
+        /* Exit directly if we have nothing to do */
+        if (!RETURN_DOM && !SAFE_FOR_TEMPLATES && !WHOLE_DOCUMENT &&
+        // eslint-disable-next-line unicorn/prefer-includes
+        dirty.indexOf('<') === -1) {
+          return trustedTypesPolicy && RETURN_TRUSTED_TYPE ? trustedTypesPolicy.createHTML(dirty) : dirty;
+        }
+        /* Initialize the document to work on */
+        body = _initDocument(dirty);
+        /* Check we have a DOM node from the data */
+        if (!body) {
+          return RETURN_DOM ? null : RETURN_TRUSTED_TYPE ? emptyHTML : '';
         }
       }
+      /* Remove first element node (ours) if FORCE_BODY is set */
+      if (body && FORCE_BODY) {
+        _forceRemove(body.firstChild);
+      }
+      /* Get node iterator */
+      const nodeIterator = _createNodeIterator(IN_PLACE ? dirty : body);
+      /* Now start iterating over the created document */
+      while (currentNode = nodeIterator.nextNode()) {
+        /* Sanitize tags and elements */
+        _sanitizeElements(currentNode);
+        /* Check attributes next */
+        _sanitizeAttributes(currentNode);
+        /* Shadow DOM detected, sanitize it */
+        if (currentNode.content instanceof DocumentFragment) {
+          _sanitizeShadowDOM(currentNode.content);
+        }
+      }
+      /* If we sanitized `dirty` in-place, return it. */
+      if (IN_PLACE) {
+        return dirty;
+      }
+      /* Return sanitized string or DOM */
+      if (RETURN_DOM) {
+        if (RETURN_DOM_FRAGMENT) {
+          returnNode = createDocumentFragment.call(body.ownerDocument);
+          while (body.firstChild) {
+            // eslint-disable-next-line unicorn/prefer-dom-node-append
+            returnNode.appendChild(body.firstChild);
+          }
+        } else {
+          returnNode = body;
+        }
+        if (ALLOWED_ATTR.shadowroot || ALLOWED_ATTR.shadowrootmode) {
+          /*
+            AdoptNode() is not used because internal state is not reset
+            (e.g. the past names map of a HTMLFormElement), this is safe
+            in theory but we would rather not risk another attack vector.
+            The state that is cloned by importNode() is explicitly defined
+            by the specs.
+          */
+          returnNode = importNode.call(originalDocument, returnNode, true);
+        }
+        return returnNode;
+      }
+      let serializedHTML = WHOLE_DOCUMENT ? body.outerHTML : body.innerHTML;
+      /* Serialize doctype if allowed */
+      if (WHOLE_DOCUMENT && ALLOWED_TAGS['!doctype'] && body.ownerDocument && body.ownerDocument.doctype && body.ownerDocument.doctype.name && regExpTest(DOCTYPE_NAME, body.ownerDocument.doctype.name)) {
+        serializedHTML = '<!DOCTYPE ' + body.ownerDocument.doctype.name + '>\n' + serializedHTML;
+      }
+      /* Sanitize final string template-safe */
+      if (SAFE_FOR_TEMPLATES) {
+        arrayForEach([MUSTACHE_EXPR, ERB_EXPR, TMPLIT_EXPR], expr => {
+          serializedHTML = stringReplace(serializedHTML, expr, ' ');
+        });
+      }
+      return trustedTypesPolicy && RETURN_TRUSTED_TYPE ? trustedTypesPolicy.createHTML(serializedHTML) : serializedHTML;
     };
     DOMPurify.setConfig = function () {
-      let cfg = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
+      let cfg = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
       _parseConfig(cfg);
       SET_CONFIG = true;
-      SET_CONFIG_ALLOWED_TAGS = ALLOWED_TAGS;
-      SET_CONFIG_ALLOWED_ATTR = ALLOWED_ATTR;
     };
     DOMPurify.clearConfig = function () {
       CONFIG = null;
       SET_CONFIG = false;
-      SET_CONFIG_ALLOWED_TAGS = null;
-      SET_CONFIG_ALLOWED_ATTR = null;
-      trustedTypesPolicy = defaultTrustedTypesPolicy;
-      emptyHTML = "";
     };
     DOMPurify.isValidAttribute = function (tag, attr, value) {
-      if (!CONFIG) _parseConfig({});
+      /* Initialize shared config vars if necessary. */
+      if (!CONFIG) {
+        _parseConfig({});
+      }
       const lcTag = transformCaseFunc(tag);
       const lcName = transformCaseFunc(attr);
-      if (typeof value === "string" && (_isUnsafeAttributeValue(attr, value) || !ALLOW_SELF_CLOSE_IN_ATTR && regExpTest(SELF_CLOSING_TAG, value))) return false;
       return _isValidAttribute(lcTag, lcName, value);
     };
     DOMPurify.addHook = function (entryPoint, hookFunction) {
-      if (typeof hookFunction !== "function") return;
-      if (!objectHasOwnProperty(hooks, entryPoint)) return;
+      if (typeof hookFunction !== 'function') {
+        return;
+      }
       arrayPush(hooks[entryPoint], hookFunction);
     };
     DOMPurify.removeHook = function (entryPoint, hookFunction) {
-      if (!objectHasOwnProperty(hooks, entryPoint)) return;
-      if (hookFunction !== void 0) {
+      if (hookFunction !== undefined) {
         const index = arrayLastIndexOf(hooks[entryPoint], hookFunction);
-        return index === -1 ? void 0 : arraySplice(hooks[entryPoint], index, 1)[0];
+        return index === -1 ? undefined : arraySplice(hooks[entryPoint], index, 1)[0];
       }
       return arrayPop(hooks[entryPoint]);
     };
     DOMPurify.removeHooks = function (entryPoint) {
-      if (!objectHasOwnProperty(hooks, entryPoint)) return;
       hooks[entryPoint] = [];
     };
     DOMPurify.removeAllHooks = function () {
@@ -3750,7 +3188,7 @@ $\
     };
     return DOMPurify;
   }
-  var purify_default = createDOMPurify();
+  var purify = createDOMPurify();
 
   const ALLOWED_ATTRIBUTE_PATTERN = /^data-trix-/;
   const EVENT_HANDLER_ATTRIBUTE_PATTERN = /^on/i;
@@ -3759,8 +3197,8 @@ $\
   // set on it, so attributes are validated with an instance of their own. It produces no HTML,
   // so it needs no Trusted Types policy, and a second "dompurify" policy would violate a CSP
   // that allows only one.
-  const attributePurifier = purify_default();
-  purify_default.addHook("uponSanitizeAttribute", function (node, data) {
+  const attributePurifier = purify();
+  purify.addHook("uponSanitizeAttribute", function (node, data) {
     if (data.attrName === "data-trix-serialized-attributes") {
       data.keepAttr = false;
       return;
@@ -3827,8 +3265,8 @@ $\
       this.sanitizeElements();
       this.normalizeListElementNesting();
       const purifyConfig = Object.assign({}, dompurify, this.purifyOptions);
-      purify_default.setConfig(purifyConfig);
-      this.body = purify_default.sanitize(this.body);
+      purify.setConfig(purifyConfig);
+      this.body = purify.sanitize(this.body);
       return this.body;
     }
     getHTML() {
@@ -4095,7 +3533,7 @@ $\
     getHref() {
       if (!htmlContainsTagName(this.attachment.getContent(), "a")) {
         const href = this.attachment.getHref();
-        if (href && purify_default.isValidAttribute("a", "href", href)) {
+        if (href && purify.isValidAttribute("a", "href", href)) {
           return href;
         }
       }
@@ -4536,1416 +3974,70 @@ $\
   const elementsHaveEqualHTML = (element, otherElement) => ignoreSpaces(element.innerHTML) === ignoreSpaces(otherElement.innerHTML);
   const ignoreSpaces = html => html.replace(/&nbsp;/g, " ");
 
-  function _OverloadYield(e, d) {
-    this.v = e, this.k = d;
-  }
-  function _applyDecoratedDescriptor(i, e, r, n, l) {
-    var a = {};
-    return Object.keys(n).forEach(function (i) {
-      a[i] = n[i];
-    }), a.enumerable = !!a.enumerable, a.configurable = !!a.configurable, ("value" in a || a.initializer) && (a.writable = !0), a = r.slice().reverse().reduce(function (r, n) {
-      return n(i, e, r) || r;
-    }, a), l && void 0 !== a.initializer && (a.value = a.initializer ? a.initializer.call(l) : void 0, a.initializer = void 0), void 0 === a.initializer ? (Object.defineProperty(i, e, a), null) : a;
-  }
-  function _applyDecs2311(e, t, n, r, o, i) {
-    var a,
-      c,
-      u,
-      s,
-      f,
-      l,
-      p,
-      d = Symbol.metadata || Symbol.for("Symbol.metadata"),
-      m = Object.defineProperty,
-      h = Object.create,
-      y = [h(null), h(null)],
-      v = t.length;
-    function g(t, n, r) {
-      return function (o, i) {
-        n && (i = o, o = e);
-        for (var a = 0; a < t.length; a++) i = t[a].apply(o, r ? [i] : []);
-        return r ? i : o;
-      };
-    }
-    function b(e, t, n, r) {
-      if ("function" != typeof e && (r || void 0 !== e)) throw new TypeError(t + " must " + (n || "be") + " a function" + (r ? "" : " or undefined"));
-      return e;
-    }
-    function applyDec(e, t, n, r, o, i, u, s, f, l, p) {
-      function d(e) {
-        if (!p(e)) throw new TypeError("Attempted to access private element on non-instance");
-      }
-      var h = [].concat(t[0]),
-        v = t[3],
-        w = !u,
-        D = 1 === o,
-        S = 3 === o,
-        j = 4 === o,
-        E = 2 === o;
-      function I(t, n, r) {
-        return function (o, i) {
-          return n && (i = o, o = e), r && r(o), P[t].call(o, i);
-        };
-      }
-      if (!w) {
-        var P = {},
-          k = [],
-          F = S ? "get" : j || D ? "set" : "value";
-        if (f ? (l || D ? P = {
-          get: _setFunctionName(function () {
-            return v(this);
-          }, r, "get"),
-          set: function (e) {
-            t[4](this, e);
-          }
-        } : P[F] = v, l || _setFunctionName(P[F], r, E ? "" : F)) : l || (P = Object.getOwnPropertyDescriptor(e, r)), !l && !f) {
-          if ((c = y[+s][r]) && 7 !== (c ^ o)) throw Error("Decorating two elements with the same name (" + P[F].name + ") is not supported yet");
-          y[+s][r] = o < 3 ? 1 : o;
-        }
-      }
-      for (var N = e, O = h.length - 1; O >= 0; O -= n ? 2 : 1) {
-        var T = b(h[O], "A decorator", "be", !0),
-          z = n ? h[O - 1] : void 0,
-          A = {},
-          H = {
-            kind: ["field", "accessor", "method", "getter", "setter", "class"][o],
-            name: r,
-            metadata: a,
-            addInitializer: function (e, t) {
-              if (e.v) throw new TypeError("attempted to call addInitializer after decoration was finished");
-              b(t, "An initializer", "be", !0), i.push(t);
-            }.bind(null, A)
-          };
-        if (w) c = T.call(z, N, H), A.v = 1, b(c, "class decorators", "return") && (N = c);else if (H.static = s, H.private = f, c = H.access = {
-          has: f ? p.bind() : function (e) {
-            return r in e;
-          }
-        }, j || (c.get = f ? E ? function (e) {
-          return d(e), P.value;
-        } : I("get", 0, d) : function (e) {
-          return e[r];
-        }), E || S || (c.set = f ? I("set", 0, d) : function (e, t) {
-          e[r] = t;
-        }), N = T.call(z, D ? {
-          get: P.get,
-          set: P.set
-        } : P[F], H), A.v = 1, D) {
-          if ("object" == typeof N && N) (c = b(N.get, "accessor.get")) && (P.get = c), (c = b(N.set, "accessor.set")) && (P.set = c), (c = b(N.init, "accessor.init")) && k.unshift(c);else if (void 0 !== N) throw new TypeError("accessor decorators must return an object with get, set, or init properties or undefined");
-        } else b(N, (l ? "field" : "method") + " decorators", "return") && (l ? k.unshift(N) : P[F] = N);
-      }
-      return o < 2 && u.push(g(k, s, 1), g(i, s, 0)), l || w || (f ? D ? u.splice(-1, 0, I("get", s), I("set", s)) : u.push(E ? P[F] : b.call.bind(P[F])) : m(e, r, P)), N;
-    }
-    function w(e) {
-      return m(e, d, {
-        configurable: !0,
-        enumerable: !0,
-        value: a
-      });
-    }
-    return void 0 !== i && (a = i[d]), a = h(null == a ? null : a), f = [], l = function (e) {
-      e && f.push(g(e));
-    }, p = function (t, r) {
-      for (var i = 0; i < n.length; i++) {
-        var a = n[i],
-          c = a[1],
-          l = 7 & c;
-        if ((8 & c) == t && !l == r) {
-          var p = a[2],
-            d = !!a[3],
-            m = 16 & c;
-          applyDec(t ? e : e.prototype, a, m, d ? "#" + p : _toPropertyKey(p), l, l < 2 ? [] : t ? s = s || [] : u = u || [], f, !!t, d, r, t && d ? function (t) {
-            return _checkInRHS(t) === e;
-          } : o);
-        }
-      }
-    }, p(8, 0), p(0, 0), p(8, 1), p(0, 1), l(u), l(s), c = f, v || w(e), {
-      e: c,
-      get c() {
-        var n = [];
-        return v && [w(e = applyDec(e, [t], r, e.name, 5, n)), g(n, 1)];
-      }
-    };
-  }
-  function _arrayLikeToArray(r, a) {
-    (null == a || a > r.length) && (a = r.length);
-    for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e];
-    return n;
-  }
-  function _arrayWithHoles(r) {
-    var t;
-    if (Array.isArray(r) && ("undefined" == typeof Symbol || (t = r[Symbol.iterator]) === [][Symbol.iterator]) && (t || !(t = r["@@iterator"]) || t === []["@@iterator"])) return r;
-  }
-  function _arrayWithoutHoles(r) {
-    if (Array.isArray(r)) return _arrayLikeToArray(r);
-  }
-  function _assertClassBrand(e, t, n) {
-    if ("function" == typeof e ? e === t : e.has(t)) return arguments.length < 3 ? t : n;
-    throw new TypeError("Private element is not present on this object");
-  }
-  function _assertThisInitialized(e) {
-    if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
-    return e;
-  }
-  function _asyncGeneratorDelegate(t) {
-    var e = {},
-      n = !1;
-    function pump(e, r) {
-      return n = !0, r = new Promise(function (n) {
-        n(t[e](r));
-      }), {
-        done: !1,
-        value: new _OverloadYield(r, 1)
-      };
-    }
-    return e["undefined" != typeof Symbol && Symbol.iterator || "@@iterator"] = function () {
-      return this;
-    }, e.next = function (t) {
-      return n ? (n = !1, t) : pump("next", t);
-    }, "function" == typeof t.throw && (e.throw = function (t) {
-      if (n) throw n = !1, t;
-      return pump("throw", t);
-    }), "function" == typeof t.return && (e.return = function (t) {
-      return n ? (n = !1, t) : pump("return", t);
-    }), e;
-  }
-  function _asyncIterator(r) {
-    var t,
-      n,
-      o,
-      e = 2;
-    for ("undefined" != typeof Symbol && (n = Symbol.asyncIterator, o = Symbol.iterator); e--;) {
-      if (n && null != (t = r[n])) return t.call(r);
-      if (o && null != (t = r[o])) return new AsyncFromSyncIterator(t.call(r));
-      n = "@@asyncIterator", o = "@@iterator";
-    }
-    throw new TypeError("Object is not async iterable");
-  }
-  function AsyncFromSyncIterator(r) {
-    function AsyncFromSyncIteratorContinuation(r, t) {
-      if (Object(r) !== r) return Promise.reject(new TypeError(r + " is not an object."));
-      var n,
-        o = r.done,
-        e = r.value;
+  function _AsyncGenerator(e) {
+    var r, t;
+    function resume(r, t) {
       try {
-        n = Promise.resolve(e);
-      } catch (r) {
-        if (t && !o) try {
-          closeSyncIterator(t);
-        } catch (r) {}
-        return Promise.reject(r);
-      }
-      return n.then(function (r) {
-        return {
-          value: r,
-          done: o
-        };
-      }, t && !o ? function (r) {
-        try {
-          closeSyncIterator(t);
-        } catch (r) {}
-        throw r;
-      } : void 0);
-    }
-    function closeSyncIterator(r) {
-      var t = r.return;
-      null != t && t.call(r);
-    }
-    return AsyncFromSyncIterator = function (r) {
-      this.s = r, this.n = r.next;
-    }, AsyncFromSyncIterator.prototype = {
-      s: null,
-      n: null,
-      next: function () {
-        return AsyncFromSyncIteratorContinuation(this.n.apply(this.s, arguments), this.s);
-      },
-      return: function (r) {
-        var t = this.s.return;
-        return void 0 === t ? Promise.resolve({
-          value: r,
-          done: !0
-        }) : AsyncFromSyncIteratorContinuation(t.apply(this.s, arguments));
-      },
-      throw: function () {
-        var r = this.s,
-          t = r.throw;
-        return void 0 === t ? new Promise(function (t, n) {
-          closeSyncIterator(r), n(new TypeError("The iterator does not provide a 'throw' method"));
-        }) : AsyncFromSyncIteratorContinuation(t.apply(r, arguments), r);
-      }
-    }, new AsyncFromSyncIterator(r);
-  }
-  function asyncGeneratorStep(n, t, e, r, o, a, c) {
-    try {
-      var i = n[a](c),
-        u = i.value;
-    } catch (n) {
-      return void e(n);
-    }
-    i.done ? t(u) : Promise.resolve(u).then(r, o);
-  }
-  function _asyncToGenerator(n) {
-    return function () {
-      var t = this,
-        e = arguments;
-      return new Promise(function (r, o) {
-        var a = n.apply(t, e);
-        function _next(n) {
-          asyncGeneratorStep(a, r, o, _next, _throw, "next", n);
-        }
-        function _throw(n) {
-          asyncGeneratorStep(a, r, o, _next, _throw, "throw", n);
-        }
-        _next(void 0);
-      });
-    };
-  }
-  function _awaitAsyncGenerator(e) {
-    return new _OverloadYield(e, 0);
-  }
-  function _callSpread(a, e, l) {
-    return a.apply(e, l);
-  }
-  function _callSuper(t, o, e) {
-    return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e));
-  }
-  function _checkInRHS(e) {
-    if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (null !== e ? typeof e : "null"));
-    return e;
-  }
-  function _checkPrivateRedeclaration(e, t) {
-    if (t.has(e)) throw new TypeError("Cannot initialize the same private elements twice on an object");
-  }
-  function _classCallCheck(a, n) {
-    if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function");
-  }
-  function _classNameTDZError(e) {
-    throw new ReferenceError('Class "' + e + '" cannot be referenced in computed property keys.');
-  }
-  function _classPrivateFieldGet2(s, a) {
-    return s.get(_assertClassBrand(s, a));
-  }
-  function _classPrivateFieldInitSpec(e, t, a) {
-    _checkPrivateRedeclaration(e, t), t.set(e, a);
-  }
-  function _classPrivateFieldLooseBase(e, t) {
-    if (!{}.hasOwnProperty.call(e, t)) throw new TypeError("attempted to use private field on non-instance");
-    return e;
-  }
-  var id$1 = 0;
-  function _classPrivateFieldLooseKey(e) {
-    return "__private_" + id$1++ + "_" + e;
-  }
-  function _classPrivateFieldSet2(s, a, r) {
-    return s.set(_assertClassBrand(s, a), r), r;
-  }
-  function _classPrivateGetter(s, r, a) {
-    return a(_assertClassBrand(s, r));
-  }
-  function _classPrivateMethodInitSpec(e, a) {
-    _checkPrivateRedeclaration(e, a), a.add(e);
-  }
-  function _classPrivateSetter(s, r, a, t) {
-    return r(_assertClassBrand(s, a), t), t;
-  }
-  function _classStaticPrivateMethodGet(s, a, t) {
-    return _assertClassBrand(a, s), t;
-  }
-  function _construct(t, e, r) {
-    if (_isNativeReflectConstruct()) return Reflect.construct.apply(null, arguments);
-    var o = [null];
-    o.push.apply(o, e);
-    var p = new (t.bind.apply(t, o))();
-    return r && _setPrototypeOf(p, r.prototype), p;
-  }
-  function _defineProperties(e, r) {
-    for (var t = 0; t < r.length; t++) {
-      var o = r[t];
-      o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o);
-    }
-  }
-  function _createClass(e, r, t) {
-    return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", {
-      writable: !1
-    }), e;
-  }
-  function _createForOfIteratorHelper(r, e) {
-    var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-    if (!t) {
-      if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-        t && (r = t);
-        var n = 0,
-          F = function () {};
-        return {
-          s: F,
-          n: function () {
-            return n >= r.length ? {
-              done: !0
-            } : {
-              done: !1,
-              value: r[n++]
-            };
-          },
-          e: function (r) {
-            throw r;
-          },
-          f: F
-        };
-      }
-      throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-    }
-    var o,
-      a = !0,
-      u = !1;
-    return {
-      s: function () {
-        t = t.call(r);
-      },
-      n: function () {
-        var r = t.next();
-        return a = r.done, r;
-      },
-      e: function (r) {
-        u = !0, o = r;
-      },
-      f: function () {
-        try {
-          a || null == t.return || t.return();
-        } finally {
-          if (u) throw o;
-        }
-      }
-    };
-  }
-  function _createForOfIteratorHelperLoose(r, e) {
-    var t = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-    if (t) return (t = t.call(r)).next.bind(t);
-    if (Array.isArray(r) || (t = _unsupportedIterableToArray(r)) || e && r && "number" == typeof r.length) {
-      t && (r = t);
-      var o = 0;
-      return function () {
-        return o >= r.length ? {
-          done: !0
-        } : {
-          done: !1,
-          value: r[o++]
-        };
-      };
-    }
-    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  function _createSuper(t) {
-    var r = _isNativeReflectConstruct();
-    return function () {
-      var e,
-        o = _getPrototypeOf(t);
-      if (r) {
-        var s = _getPrototypeOf(this).constructor;
-        e = Reflect.construct(o, arguments, s);
-      } else e = o.apply(this, arguments);
-      return _possibleConstructorReturn(this, e);
-    };
-  }
-  function _decorate(e, r, t, i) {
-    var o = _getDecoratorsApi();
-    if (i) for (var n = 0; n < i.length; n++) o = i[n](o);
-    var s = r(function (e) {
-        o.initializeInstanceElements(e, a.elements);
-      }, t),
-      a = o.decorateClass(_coalesceClassElements(s.d.map(_createElementDescriptor)), e);
-    return o.initializeClassElements(s.F, a.elements), o.runClassFinishers(s.F, a.finishers);
-  }
-  function _getDecoratorsApi() {
-    _getDecoratorsApi = function () {
-      return e;
-    };
-    var e = {
-      elementsDefinitionOrder: [["method"], ["field"]],
-      initializeInstanceElements: function (e, r) {
-        ["method", "field"].forEach(function (t) {
-          r.forEach(function (r) {
-            r.kind === t && "own" === r.placement && this.defineClassElement(e, r);
-          }, this);
-        }, this);
-      },
-      initializeClassElements: function (e, r) {
-        var t = e.prototype;
-        ["method", "field"].forEach(function (i) {
-          r.forEach(function (r) {
-            var o = r.placement;
-            if (r.kind === i && ("static" === o || "prototype" === o)) {
-              var n = "static" === o ? e : t;
-              this.defineClassElement(n, r);
-            }
-          }, this);
-        }, this);
-      },
-      defineClassElement: function (e, r) {
-        var t = r.descriptor;
-        if ("field" === r.kind) {
-          var i = r.initializer;
-          t = {
-            enumerable: t.enumerable,
-            writable: t.writable,
-            configurable: t.configurable,
-            value: void 0 === i ? void 0 : i.call(e)
-          };
-        }
-        Object.defineProperty(e, r.key, t);
-      },
-      decorateClass: function (e, r) {
-        var t = [],
-          i = [],
-          o = {
-            static: [],
-            prototype: [],
-            own: []
-          };
-        if (e.forEach(function (e) {
-          this.addElementPlacement(e, o);
-        }, this), e.forEach(function (e) {
-          if (!_hasDecorators(e)) return t.push(e);
-          var r = this.decorateElement(e, o);
-          t.push(r.element), t.push.apply(t, r.extras), i.push.apply(i, r.finishers);
-        }, this), !r) return {
-          elements: t,
-          finishers: i
-        };
-        var n = this.decorateConstructor(t, r);
-        return i.push.apply(i, n.finishers), n.finishers = i, n;
-      },
-      addElementPlacement: function (e, r, t) {
-        var i = r[e.placement];
-        if (!t && -1 !== i.indexOf(e.key)) throw new TypeError("Duplicated element (" + e.key + ")");
-        i.push(e.key);
-      },
-      decorateElement: function (e, r) {
-        for (var t = [], i = [], o = e.decorators, n = o.length - 1; n >= 0; n--) {
-          var s = r[e.placement];
-          s.splice(s.indexOf(e.key), 1);
-          var a = this.fromElementDescriptor(e),
-            l = this.toElementFinisherExtras((0, o[n])(a) || a);
-          e = l.element, this.addElementPlacement(e, r), l.finisher && i.push(l.finisher);
-          var c = l.extras;
-          if (c) {
-            for (var p = 0; p < c.length; p++) this.addElementPlacement(c[p], r);
-            t.push.apply(t, c);
-          }
-        }
-        return {
-          element: e,
-          finishers: i,
-          extras: t
-        };
-      },
-      decorateConstructor: function (e, r) {
-        for (var t = [], i = r.length - 1; i >= 0; i--) {
-          var o = this.fromClassDescriptor(e),
-            n = this.toClassDescriptor((0, r[i])(o) || o);
-          if (void 0 !== n.finisher && t.push(n.finisher), void 0 !== n.elements) {
-            e = n.elements;
-            for (var s = 0; s < e.length - 1; s++) for (var a = s + 1; a < e.length; a++) if (e[s].key === e[a].key && e[s].placement === e[a].placement) throw new TypeError("Duplicated element (" + e[s].key + ")");
-          }
-        }
-        return {
-          elements: e,
-          finishers: t
-        };
-      },
-      fromElementDescriptor: function (e) {
-        var r = {
-          kind: e.kind,
-          key: e.key,
-          placement: e.placement,
-          descriptor: e.descriptor
-        };
-        return Object.defineProperty(r, Symbol.toStringTag, {
-          value: "Descriptor",
-          configurable: !0
-        }), "field" === e.kind && (r.initializer = e.initializer), r;
-      },
-      toElementDescriptors: function (e) {
-        if (void 0 !== e) return _toArray(e).map(function (e) {
-          var r = this.toElementDescriptor(e);
-          return this.disallowProperty(e, "finisher", "An element descriptor"), this.disallowProperty(e, "extras", "An element descriptor"), r;
-        }, this);
-      },
-      toElementDescriptor: function (e) {
-        var r = e.kind + "";
-        if ("method" !== r && "field" !== r) throw new TypeError('An element descriptor\'s .kind property must be either "method" or "field", but a decorator created an element descriptor with .kind "' + r + '"');
-        var t = _toPropertyKey(e.key),
-          i = e.placement + "";
-        if ("static" !== i && "prototype" !== i && "own" !== i) throw new TypeError('An element descriptor\'s .placement property must be one of "static", "prototype" or "own", but a decorator created an element descriptor with .placement "' + i + '"');
-        var o = e.descriptor;
-        this.disallowProperty(e, "elements", "An element descriptor");
-        var n = {
-          kind: r,
-          key: t,
-          placement: i,
-          descriptor: Object.assign({}, o)
-        };
-        return "field" !== r ? this.disallowProperty(e, "initializer", "A method descriptor") : (this.disallowProperty(o, "get", "The property descriptor of a field descriptor"), this.disallowProperty(o, "set", "The property descriptor of a field descriptor"), this.disallowProperty(o, "value", "The property descriptor of a field descriptor"), n.initializer = e.initializer), n;
-      },
-      toElementFinisherExtras: function (e) {
-        return {
-          element: this.toElementDescriptor(e),
-          finisher: _optionalCallableProperty(e, "finisher"),
-          extras: this.toElementDescriptors(e.extras)
-        };
-      },
-      fromClassDescriptor: function (e) {
-        var r = {
-          kind: "class",
-          elements: e.map(this.fromElementDescriptor, this)
-        };
-        return Object.defineProperty(r, Symbol.toStringTag, {
-          value: "Descriptor",
-          configurable: !0
-        }), r;
-      },
-      toClassDescriptor: function (e) {
-        var r = e.kind + "";
-        if ("class" !== r) throw new TypeError('A class descriptor\'s .kind property must be "class", but a decorator created a class descriptor with .kind "' + r + '"');
-        this.disallowProperty(e, "key", "A class descriptor"), this.disallowProperty(e, "placement", "A class descriptor"), this.disallowProperty(e, "descriptor", "A class descriptor"), this.disallowProperty(e, "initializer", "A class descriptor"), this.disallowProperty(e, "extras", "A class descriptor");
-        var t = _optionalCallableProperty(e, "finisher");
-        return {
-          elements: this.toElementDescriptors(e.elements),
-          finisher: t
-        };
-      },
-      runClassFinishers: function (e, r) {
-        for (var t = 0; t < r.length; t++) {
-          var i = (0, r[t])(e);
-          if (void 0 !== i) {
-            if ("function" != typeof i) throw new TypeError("Finishers must return a constructor.");
-            e = i;
-          }
-        }
-        return e;
-      },
-      disallowProperty: function (e, r, t) {
-        if (void 0 !== e[r]) throw new TypeError(t + " can't have a ." + r + " property.");
-      }
-    };
-    return e;
-  }
-  function _createElementDescriptor(e) {
-    var r,
-      t = _toPropertyKey(e.key);
-    "method" === e.kind ? r = {
-      value: e.value,
-      writable: !0,
-      configurable: !0,
-      enumerable: !1
-    } : "get" === e.kind ? r = {
-      get: e.value,
-      configurable: !0,
-      enumerable: !1
-    } : "set" === e.kind ? r = {
-      set: e.value,
-      configurable: !0,
-      enumerable: !1
-    } : "field" === e.kind && (r = {
-      configurable: !0,
-      writable: !0,
-      enumerable: !0
-    });
-    var i = {
-      kind: "field" === e.kind ? "field" : "method",
-      key: t,
-      placement: e.static ? "static" : "field" === e.kind ? "own" : "prototype",
-      descriptor: r
-    };
-    return e.decorators && (i.decorators = e.decorators), "field" === e.kind && (i.initializer = e.value), i;
-  }
-  function _coalesceGetterSetter(e, r) {
-    void 0 !== e.descriptor.get ? r.descriptor.get = e.descriptor.get : r.descriptor.set = e.descriptor.set;
-  }
-  function _coalesceClassElements(e) {
-    for (var r = [], isSameElement = function (e) {
-        return "method" === e.kind && e.key === o.key && e.placement === o.placement;
-      }, t = 0; t < e.length; t++) {
-      var i,
-        o = e[t];
-      if ("method" === o.kind && (i = r.find(isSameElement))) {
-        if (_isDataDescriptor(o.descriptor) || _isDataDescriptor(i.descriptor)) {
-          if (_hasDecorators(o) || _hasDecorators(i)) throw new ReferenceError("Duplicated methods (" + o.key + ") can't be decorated.");
-          i.descriptor = o.descriptor;
-        } else {
-          if (_hasDecorators(o)) {
-            if (_hasDecorators(i)) throw new ReferenceError("Decorators can't be placed on different accessors with for the same property (" + o.key + ").");
-            i.decorators = o.decorators;
-          }
-          _coalesceGetterSetter(o, i);
-        }
-      } else r.push(o);
-    }
-    return r;
-  }
-  function _hasDecorators(e) {
-    return e.decorators && e.decorators.length;
-  }
-  function _isDataDescriptor(e) {
-    return void 0 !== e && !(void 0 === e.value && void 0 === e.writable);
-  }
-  function _optionalCallableProperty(e, r) {
-    var t = e[r];
-    if (void 0 !== t && "function" != typeof t) throw new TypeError("Expected '" + r + "' to be a function");
-    return t;
-  }
-  function _defaults(e, r) {
-    for (var t = Object.getOwnPropertyNames(r), o = 0; o < t.length; o++) {
-      var n = t[o],
-        a = Object.getOwnPropertyDescriptor(r, n);
-      a && a.configurable && void 0 === e[n] && Object.defineProperty(e, n, a);
-    }
-    return e;
-  }
-  function _defineAccessor(e, r, n, t) {
-    var c = {
-      configurable: !0,
-      enumerable: !0
-    };
-    return c[e] = t, Object.defineProperty(r, n, c);
-  }
-  function _defineProperty(e, r, t) {
-    return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
-      value: t,
-      enumerable: !0,
-      configurable: !0,
-      writable: !0
-    }) : e[r] = t, e;
-  }
-  function _extends() {
-    return _extends = Object.assign ? Object.assign.bind() : function (n) {
-      for (var e = 1; e < arguments.length; e++) {
-        var t = arguments[e];
-        for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]);
-      }
-      return n;
-    }, _extends.apply(null, arguments);
-  }
-  function _get() {
-    return _get = "undefined" != typeof Reflect && Reflect.get ? Reflect.get.bind() : function (e, t, r) {
-      var p = _superPropBase(e, t);
-      if (p) {
-        var n = Object.getOwnPropertyDescriptor(p, t);
-        return n.get ? n.get.call(arguments.length < 3 ? e : r) : n.value;
-      }
-    }, _get.apply(null, arguments);
-  }
-  function _getPrototypeOf(t) {
-    return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) {
-      return t.__proto__ || Object.getPrototypeOf(t);
-    }, _getPrototypeOf(t);
-  }
-  function _identity(t) {
-    return t;
-  }
-  function _importDeferProxy(e) {
-    var t = null,
-      constValue = function (e) {
-        return function () {
-          return e;
-        };
-      },
-      proxy = function (r) {
-        return function (n, o, f) {
-          return "then" === o || o && "string" != typeof o ? r(n, o, f) : (null === t && (t = e()), r(t, o, f));
-        };
-      };
-    return new Proxy({}, {
-      defineProperty: constValue(!1),
-      deleteProperty: constValue(!1),
-      get: proxy(Reflect.get),
-      getOwnPropertyDescriptor: proxy(Reflect.getOwnPropertyDescriptor),
-      getPrototypeOf: constValue(null),
-      isExtensible: constValue(!1),
-      has: proxy(Reflect.has),
-      ownKeys: proxy(Reflect.ownKeys),
-      preventExtensions: constValue(!0),
-      set: constValue(!1),
-      setPrototypeOf: constValue(!1)
-    });
-  }
-  function _inherits(t, e) {
-    if ("function" != typeof e && null !== e) throw new TypeError("Super expression must either be null or a function");
-    t.prototype = Object.create(e && e.prototype, {
-      constructor: {
-        value: t,
-        writable: !0,
-        configurable: !0
-      }
-    }), Object.defineProperty(t, "prototype", {
-      writable: !1
-    }), e && _setPrototypeOf(t, e);
-  }
-  function _inheritsLoose(t, o) {
-    t.prototype = Object.create(o.prototype), t.prototype.constructor = t, _setPrototypeOf(t, o);
-  }
-  function _initializerDefineProperty(e, i, r, l) {
-    r && Object.defineProperty(e, i, {
-      enumerable: r.enumerable,
-      configurable: r.configurable,
-      writable: r.writable,
-      value: r.initializer ? r.initializer.call(l) : void 0
-    });
-  }
-  function _initializerWarningHelper(r, e) {
-    throw Error("Decorating class property failed. Please ensure that transform-class-properties is enabled and runs after the decorators transform.");
-  }
-  function _instanceof(n, e) {
-    return null != e && "undefined" != typeof Symbol && e[Symbol.hasInstance] ? !!e[Symbol.hasInstance](n) : n instanceof e;
-  }
-  function _interopRequireDefault(e) {
-    return e && e.__esModule ? e : {
-      default: e
-    };
-  }
-  var cache;
-  function _interopRequireWildcard(e, t) {
-    if (!t && e && e.__esModule) return e;
-    var r,
-      c,
-      a = Object.defineProperty,
-      n = {
-        __proto__: null,
-        default: e
-      };
-    if (Object(e) !== e) return n;
-    if (cache || "function" != typeof WeakMap || (cache = new WeakMap()), cache) {
-      if (cache.has(e)) return cache.get(e);
-      cache.set(e, n);
-    }
-    for (c in e) "default" !== c && {}.hasOwnProperty.call(e, c) && ((r = a && Object.getOwnPropertyDescriptor(e, c)) && (r.get || r.set) ? a(n, c, r) : n[c] = e[c]);
-    return n;
-  }
-  function _isNativeFunction(t) {
-    try {
-      return -1 !== Function.toString.call(t).indexOf("[native code]");
-    } catch (n) {
-      return "function" == typeof t;
-    }
-  }
-  function _isNativeReflectConstruct() {
-    try {
-      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
-    } catch (t) {}
-    return (_isNativeReflectConstruct = function () {
-      return !!t;
-    })();
-  }
-  function _iterableToArray(r) {
-    var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-    if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
-    if (null != e) {
-      for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value);
-      return o;
-    }
-  }
-  function _iterableToArrayLimit(r, t) {
-    var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
-    if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r;
-    if (null != e) {
-      var l,
-        n,
-        i,
-        a,
-        u = [],
-        o = !0,
-        f = !1;
-      try {
-        if (i = (e = e.call(r)).next, 0 === t) {
-          if (Object(e) !== e) return;
-          o = !1;
-        } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0);
-      } catch (r) {
-        f = !0, n = r;
-      } finally {
-        try {
-          if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return;
-        } finally {
-          if (f) throw n;
-        }
-      }
-      return u;
-    }
-  }
-  var REACT_ELEMENT_TYPE;
-  function _jsx(e, r, E, l) {
-    REACT_ELEMENT_TYPE || (REACT_ELEMENT_TYPE = "function" == typeof Symbol && Symbol.for && Symbol.for("react.element") || 60103);
-    var o = e && e.defaultProps,
-      n = arguments.length - 3;
-    if (r || 0 === n || (r = {
-      children: void 0
-    }), 1 === n) r.children = l;else if (n > 1) {
-      for (var t = Array(n), f = 0; f < n; f++) t[f] = arguments[f + 3];
-      r.children = t;
-    }
-    if (r && o) for (var i in o) void 0 === r[i] && (r[i] = o[i]);else r || (r = o || {});
-    return {
-      $$typeof: REACT_ELEMENT_TYPE,
-      type: e,
-      key: void 0 === E ? null : "" + E,
-      ref: null,
-      props: r,
-      _owner: null
-    };
-  }
-  function _maybeArrayLike(r, a, e) {
-    if (a && !Array.isArray(a) && "number" == typeof a.length) {
-      var y = a.length;
-      return _arrayLikeToArray(a, void 0 !== e && e < y ? e : y);
-    }
-    return r(a, e);
-  }
-  function _newArrowCheck(n, r) {
-    if (n !== r) throw new TypeError("Cannot instantiate an arrow function");
-  }
-  function _nonIterableRest() {
-    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  function _nonIterableSpread() {
-    throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
-  }
-  function _nullishReceiverError(r) {
-    throw new TypeError("Cannot set property of null or undefined.");
-  }
-  function _objectDestructuringEmpty(t) {
-    if (null == t) throw new TypeError("Cannot destructure " + t);
-  }
-  function ownKeys(e, r) {
-    var t = Object.keys(e);
-    if (Object.getOwnPropertySymbols) {
-      var o = Object.getOwnPropertySymbols(e);
-      r && (o = o.filter(function (r) {
-        return Object.getOwnPropertyDescriptor(e, r).enumerable;
-      })), t.push.apply(t, o);
-    }
-    return t;
-  }
-  function _objectSpread2(e) {
-    for (var r = 1; r < arguments.length; r++) {
-      var t = null != arguments[r] ? arguments[r] : {};
-      r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
-        _defineProperty(e, r, t[r]);
-      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
-        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
-      });
-    }
-    return e;
-  }
-  function _objectWithoutProperties(e, t) {
-    if (null == e) return {};
-    var o,
-      r,
-      i = _objectWithoutPropertiesLoose(e, t);
-    if (Object.getOwnPropertySymbols) {
-      var n = Object.getOwnPropertySymbols(e);
-      for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
-    }
-    return i;
-  }
-  function _objectWithoutPropertiesLoose(r, e) {
-    if (null == r) return {};
-    var t = {};
-    for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
-      if (-1 !== e.indexOf(n)) continue;
-      t[n] = r[n];
-    }
-    return t;
-  }
-  function _possibleConstructorReturn(t, e) {
-    if (e && ("object" == typeof e || "function" == typeof e)) return e;
-    if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined");
-    return _assertThisInitialized(t);
-  }
-  function _readOnlyError(r) {
-    throw new TypeError('"' + r + '" is read-only');
-  }
-  function _regenerator() {
-    /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */
-    var e,
-      t,
-      r = "function" == typeof Symbol ? Symbol : {},
-      n = r.iterator || "@@iterator",
-      o = r.toStringTag || "@@toStringTag";
-    function i(r, n, o, i) {
-      var c = n && n.prototype instanceof Generator ? n : Generator,
-        u = Object.create(c.prototype);
-      return _regeneratorDefine(u, "_invoke", function (r, n, o) {
-        var i,
-          c,
-          u,
-          f = 0,
-          p = o || [],
-          y = !1,
-          G = {
-            p: 0,
-            n: 0,
-            v: e,
-            a: d,
-            f: d.bind(e, 4),
-            d: function (t, r) {
-              return i = t, c = 0, u = e, G.n = r, a;
-            }
-          };
-        function d(r, n) {
-          for (c = r, u = n, t = 0; !y && f && !o && t < p.length; t++) {
-            var o,
-              i = p[t],
-              d = G.p,
-              l = i[2];
-            r > 3 ? (o = l === n) && (u = i[(c = i[4]) ? 5 : (c = 3, 3)], i[4] = i[5] = e) : i[0] <= d && ((o = r < 2 && d < i[1]) ? (c = 0, G.v = n, G.n = i[1]) : d < l && (o = r < 3 || i[0] > n || n > l) && (i[4] = r, i[5] = n, G.n = l, c = 0));
-          }
-          if (o || r > 1) return a;
-          throw y = !0, n;
-        }
-        return function (o, p, l) {
-          if (f > 1) throw TypeError("Generator is already running");
-          for (y && 1 === p && d(p, l), c = p, u = l; (t = c < 2 ? e : u) || !y;) {
-            i || (c ? (c > 1 && (G.n = c < 3 ? -1 : u), d(c, u)) : G.v = u);
-            try {
-              if (f = 2, i) {
-                if (c || (o = "next"), t = i[o]) {
-                  if (!(t = t.call(i, u))) throw TypeError("iterator result is not an object");
-                  if (!t.done) return t;
-                  u = t.value, c < 2 && (c = 0);
-                } else 1 === c && (t = i.return) && t.call(i), c < 2 && (u = TypeError("The iterator does not provide a '" + o + "' method"), c = 1);
-                i = e;
-              } else if ((t = (y = G.n < 0) ? u : r.call(n, G)) !== a) break;
-            } catch (t) {
-              i = e, c = 1, u = t;
-            } finally {
-              f = 1;
-            }
-          }
-          return {
-            value: t,
-            done: y
-          };
-        };
-      }(r, o, i), !0), u;
-    }
-    var a = {};
-    function Generator() {}
-    function GeneratorFunction() {}
-    function GeneratorFunctionPrototype() {}
-    t = Object.getPrototypeOf;
-    var c = [][n] ? t(t([][n]())) : (_regeneratorDefine(t = {}, n, function () {
-        return this;
-      }), t),
-      u = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(c);
-    function f(e) {
-      return Object.setPrototypeOf ? Object.setPrototypeOf(e, GeneratorFunctionPrototype) : (e.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine(e, o, "GeneratorFunction")), e.prototype = Object.create(u), e;
-    }
-    return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine(u, "constructor", GeneratorFunctionPrototype), _regeneratorDefine(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine(GeneratorFunctionPrototype, o, "GeneratorFunction"), _regeneratorDefine(u), _regeneratorDefine(u, o, "Generator"), _regeneratorDefine(u, n, function () {
-      return this;
-    }), _regeneratorDefine(u, "toString", function () {
-      return "[object Generator]";
-    }), (_regenerator = function () {
-      return {
-        w: i,
-        m: f
-      };
-    })();
-  }
-  function _regeneratorAsync(n, e, r, t, o) {
-    var a = _regeneratorAsyncGen(n, e, r, t, o);
-    return a.next().then(function (n) {
-      return n.done ? n.value : a.next();
-    });
-  }
-  function _regeneratorAsyncGen(r, e, t, o, n) {
-    return new _regeneratorAsyncIterator(_regenerator().w(r, e, t, o), n || Promise);
-  }
-  function _regeneratorAsyncIterator(t, e) {
-    function n(r, o, i, f) {
-      try {
-        var c = t[r](o),
-          u = c.value;
-        return u instanceof _OverloadYield ? e.resolve(u.v).then(function (t) {
-          n("next", t, i, f);
-        }, function (t) {
-          n("throw", t, i, f);
-        }) : e.resolve(u).then(function (t) {
-          c.value = t, i(c);
-        }, function (t) {
-          return n("throw", t, i, f);
-        });
-      } catch (t) {
-        f(t);
-      }
-    }
-    var r;
-    this.next || (_regeneratorDefine(_regeneratorAsyncIterator.prototype), _regeneratorDefine(_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () {
-      return this;
-    })), _regeneratorDefine(this, "_invoke", function (t, o, i) {
-      function f() {
-        return new e(function (e, r) {
-          n(t, i, e, r);
-        });
-      }
-      return r = r ? r.then(f, f) : f();
-    }, !0);
-  }
-  function _regeneratorDefine(e, r, n, t) {
-    var i = Object.defineProperty;
-    try {
-      i({}, "", {});
-    } catch (e) {
-      i = 0;
-    }
-    _regeneratorDefine = function (e, r, n, t) {
-      function o(r, n) {
-        _regeneratorDefine(e, r, function (e) {
-          return this._invoke(r, n, e);
-        });
-      }
-      r ? i ? i(e, r, {
-        value: n,
-        enumerable: !t,
-        configurable: !t,
-        writable: !t
-      }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2));
-    }, _regeneratorDefine(e, r, n, t);
-  }
-  function _regeneratorKeys(e) {
-    var n = Object(e),
-      r = [];
-    for (var t in n) r.unshift(t);
-    return function e() {
-      for (; r.length;) if ((t = r.pop()) in n) return e.value = t, e.done = !1, e;
-      return e.done = !0, e;
-    };
-  }
-  function _regeneratorValues(e) {
-    if (null != e) {
-      var t = e["function" == typeof Symbol && Symbol.iterator || "@@iterator"],
-        r = 0;
-      if (t) return t.call(e);
-      if ("function" == typeof e.next) return e;
-      if (!isNaN(e.length)) return {
-        next: function () {
-          return e && r >= e.length && (e = void 0), {
-            value: e && e[r++],
-            done: !e
-          };
-        }
-      };
-    }
-    throw new TypeError(typeof e + " is not iterable");
-  }
-  function set(e, r, t, o) {
-    return set = "undefined" != typeof Reflect && Reflect.set ? Reflect.set : function (e, r, t, o) {
-      var f,
-        i = _superPropBase(e, r);
-      if (i) {
-        if ((f = Object.getOwnPropertyDescriptor(i, r)).set) return f.set.call(o, t), !0;
-        if (!f.writable) return !1;
-      }
-      if (f = Object.getOwnPropertyDescriptor(o, r)) {
-        if (!f.writable) return !1;
-        f.value = t, Object.defineProperty(o, r, f);
-      } else _defineProperty(o, r, t);
-      return !0;
-    }, set(e, r, t, o);
-  }
-  function _set(e, r, t, o, f) {
-    if (!set(e, r, t, o || e) && f) throw new TypeError("failed to set property");
-    return t;
-  }
-  function _setFunctionName(e, t, n) {
-    "symbol" == typeof t && (t = void 0 !== (t = t.description) ? "[" + t + "]" : "");
-    try {
-      Object.defineProperty(e, "name", {
-        configurable: !0,
-        value: n ? n + " " + t : t
-      });
-    } catch (e) {}
-    return e;
-  }
-  function _setPrototypeOf(t, e) {
-    return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) {
-      return t.__proto__ = e, t;
-    }, _setPrototypeOf(t, e);
-  }
-  function _skipFirstGeneratorNext(t) {
-    return function () {
-      var r = t.apply(this, arguments);
-      return r.next(), r;
-    };
-  }
-  function _slicedToArray(r, e) {
-    return _iterableToArrayLimit(r, e) || _unsupportedIterableToArray(r, e) || _nonIterableRest();
-  }
-  function _superPropBase(t, o) {
-    for (; !{}.hasOwnProperty.call(t, o) && null !== (t = _getPrototypeOf(t)););
-    return t;
-  }
-  function _superPropGet(t, o, e, r) {
-    var p = _get(_getPrototypeOf(1 & r ? t.prototype : t), o, e);
-    return 2 & r && "function" == typeof p ? function (t) {
-      return p.apply(e, t);
-    } : p;
-  }
-  function _superPropSet(t, e, o, r, p, f) {
-    return _set(_getPrototypeOf(f ? t.prototype : t), e, o, r, p);
-  }
-  function _taggedTemplateLiteral(e, t) {
-    return t || (t = e.slice(0)), Object.freeze(Object.defineProperties(e, {
-      raw: {
-        value: Object.freeze(t)
-      }
-    }));
-  }
-  function _taggedTemplateLiteralLoose(e, t) {
-    return t || (t = e.slice(0)), e.raw = t, e;
-  }
-  function _tdz(e) {
-    throw new ReferenceError(e + " is not defined - temporal dead zone");
-  }
-  function _temporalRef(r, e) {
-    return r === _temporalUndefined ? _tdz(e) : r;
-  }
-  function _temporalUndefined() {}
-  function _toArray(r) {
-    return _iterableToArray(r) || _unsupportedIterableToArray(r) || _nonIterableRest();
-  }
-  function _toConsumableArray(r) {
-    var a = _iterableToArray(r);
-    return a === r ? _arrayLikeToArray(r) : a || _unsupportedIterableToArray(r) || _nonIterableSpread();
-  }
-  function _toPrimitive(t, e) {
-    if ("object" != typeof t || !t) return t;
-    var r;
-    if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
-      var i = r.call(t, e || "default");
-      if ("object" != typeof i) return i;
-      throw new TypeError("@@toPrimitive must return a primitive value.");
-    }
-    return ("string" === e ? String : Number)(t);
-  }
-  function _toPropertyKey(t) {
-    var i = _toPrimitive(t, "string");
-    return "symbol" == typeof i ? i : i + "";
-  }
-  function _toSetter(t, e, n) {
-    e || (e = []);
-    var r = e.length++;
-    return Object.defineProperty({}, "_", {
-      set: function (o) {
-        e[r] = o, t.apply(n, e);
-      }
-    });
-  }
-  function _tsRewriteRelativeImportExtensions(t, e) {
-    return "string" == typeof t && /^\.\.?\//.test(t) ? t.replace(/\.(tsx)$|((?:\.d)?)((?:\.[^./]+)?)\.([cm]?)ts$/i, function (t, s, r, n, o) {
-      return s ? e ? ".jsx" : ".js" : !r || n && o ? r + n + "." + o.toLowerCase() + "js" : t;
-    }) : t;
-  }
-  function _typeof(o) {
-    "@babel/helpers - typeof";
-
-    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
-      return typeof o;
-    } : function (o) {
-      return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
-    }, _typeof(o);
-  }
-  function _unsupportedIterableToArray(r, a) {
-    if (r) {
-      if ("string" == typeof r) return _arrayLikeToArray(r, a);
-      var t = {}.toString.call(r).slice(8, -1);
-      return "Object" === t && r.constructor && (t = r.constructor.name), "Map" === t || "Set" === t ? Array.from(r) : "Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t) ? _arrayLikeToArray(r, a) : void 0;
-    }
-  }
-  function _usingCtx() {
-    var r = "function" == typeof SuppressedError ? SuppressedError : function (r, e) {
-        var n = Error();
-        return n.name = "SuppressedError", n.error = r, n.suppressed = e, n;
-      },
-      e = {},
-      n = [];
-    function using(r, e) {
-      if (null != e) {
-        if (Object(e) !== e) throw new TypeError("using declarations can only be used with objects, functions, null, or undefined.");
-        if (r) var o = e[Symbol.asyncDispose || Symbol.for("Symbol.asyncDispose")];
-        if (void 0 === o && (o = e[Symbol.dispose || Symbol.for("Symbol.dispose")], r)) var t = o;
-        if ("function" != typeof o) throw new TypeError("Object is not disposable.");
-        t && (o = function () {
-          try {
-            t.call(e);
-          } catch (r) {
-            return Promise.reject(r);
-          }
-        }), n.push({
-          v: e,
-          d: o,
-          a: r
-        });
-      } else r && n.push({
-        d: e,
-        a: r
-      });
-      return e;
-    }
-    return {
-      e: e,
-      u: using.bind(null, !1),
-      a: using.bind(null, !0),
-      d: function () {
-        var o,
-          t = this.e,
-          s = 0;
-        function next() {
-          for (; o = n.pop();) try {
-            if (!o.a && 1 === s) return s = 0, n.push(o), Promise.resolve().then(next);
-            if (o.d) {
-              var r = o.d.call(o.v);
-              if (o.a) return s |= 2, Promise.resolve(r).then(next, err);
-            } else s |= 1;
-          } catch (r) {
-            return err(r);
-          }
-          if (1 === s) return t !== e ? Promise.reject(t) : Promise.resolve();
-          if (t !== e) throw t;
-        }
-        function err(n) {
-          return t = t !== e ? new r(n, t) : n, next();
-        }
-        return next();
-      }
-    };
-  }
-  function _wrapAsyncGenerator(e) {
-    return function () {
-      return new AsyncGenerator(e.apply(this, arguments));
-    };
-  }
-  function AsyncGenerator(e) {
-    var t, n;
-    function resume(t, n) {
-      try {
-        var r = e[t](n),
-          o = r.value,
+        var n = e[r](t),
+          o = n.value,
           u = o instanceof _OverloadYield;
-        Promise.resolve(u ? o.v : o).then(function (n) {
+        Promise.resolve(u ? o.v : o).then(function (t) {
           if (u) {
-            var i = "return" === t && o.k ? t : "next";
-            if (!o.k || n.done) return resume(i, n);
-            n = e[i](n).value;
+            var i = "return" === r ? "return" : "next";
+            if (!o.k || t.done) return resume(i, t);
+            t = e[i](t).value;
           }
-          settle(!!r.done, n);
+          settle(n.done ? "return" : "normal", t);
         }, function (e) {
           resume("throw", e);
         });
       } catch (e) {
-        settle(2, e);
+        settle("throw", e);
       }
     }
-    function settle(e, r) {
-      2 === e ? t.reject(r) : t.resolve({
-        value: r,
-        done: e
-      }), (t = t.next) ? resume(t.key, t.arg) : n = null;
+    function settle(e, n) {
+      switch (e) {
+        case "return":
+          r.resolve({
+            value: n,
+            done: !0
+          });
+          break;
+        case "throw":
+          r.reject(n);
+          break;
+        default:
+          r.resolve({
+            value: n,
+            done: !1
+          });
+      }
+      (r = r.next) ? resume(r.key, r.arg) : t = null;
     }
-    this._invoke = function (e, r) {
+    this._invoke = function (e, n) {
       return new Promise(function (o, u) {
         var i = {
           key: e,
-          arg: r,
+          arg: n,
           resolve: o,
           reject: u,
           next: null
         };
-        n ? n = n.next = i : (t = n = i, resume(e, r));
+        t ? t = t.next = i : (r = t = i, resume(e, n));
       });
     }, "function" != typeof e.return && (this.return = void 0);
   }
-  AsyncGenerator.prototype["function" == typeof Symbol && Symbol.asyncIterator || "@@asyncIterator"] = function () {
+  _AsyncGenerator.prototype["function" == typeof Symbol && Symbol.asyncIterator || "@@asyncIterator"] = function () {
     return this;
-  }, AsyncGenerator.prototype.next = function (e) {
+  }, _AsyncGenerator.prototype.next = function (e) {
     return this._invoke("next", e);
-  }, AsyncGenerator.prototype.throw = function (e) {
+  }, _AsyncGenerator.prototype.throw = function (e) {
     return this._invoke("throw", e);
-  }, AsyncGenerator.prototype.return = function (e) {
+  }, _AsyncGenerator.prototype.return = function (e) {
     return this._invoke("return", e);
   };
-  function _wrapNativeSuper(t) {
-    var r = "function" == typeof Map ? new Map() : void 0;
-    return _wrapNativeSuper = function (t) {
-      if (null === t || !_isNativeFunction(t)) return t;
-      if ("function" != typeof t) throw new TypeError("Super expression must either be null or a function");
-      if (void 0 !== r) {
-        if (r.has(t)) return r.get(t);
-        r.set(t, Wrapper);
-      }
-      function Wrapper() {
-        return _construct(t, arguments, _getPrototypeOf(this).constructor);
-      }
-      return Wrapper.prototype = Object.create(t.prototype, {
-        constructor: {
-          value: Wrapper,
-          enumerable: !1,
-          writable: !0,
-          configurable: !0
-        }
-      }), _setPrototypeOf(Wrapper, t);
-    }, _wrapNativeSuper(t);
-  }
-  function _wrapRegExp() {
-    _wrapRegExp = function (e, r) {
-      return new BabelRegExp(e, void 0, r);
-    };
-    var e = RegExp.prototype,
-      r = new WeakMap();
-    function BabelRegExp(e, t, p) {
-      var o = RegExp(e, t);
-      return r.set(o, p || r.get(e)), _setPrototypeOf(o, BabelRegExp.prototype);
-    }
-    function buildGroups(e, t) {
-      var p = r.get(t);
-      return Object.keys(p).reduce(function (r, t) {
-        var o = p[t];
-        if ("number" == typeof o) r[t] = e[o];else {
-          for (var i = 0; void 0 === e[o[i]] && i + 1 < o.length;) i++;
-          r[t] = e[o[i]];
-        }
-        return r;
-      }, Object.create(null));
-    }
-    return _inherits(BabelRegExp, RegExp), BabelRegExp.prototype.exec = function (r) {
-      var t = e.exec.call(this, r);
-      if (t) {
-        t.groups = buildGroups(t, this);
-        var p = t.indices;
-        p && (p.groups = buildGroups(p, this));
-      }
-      return t;
-    }, BabelRegExp.prototype[Symbol.replace] = function (t, p) {
-      if ("string" == typeof p) {
-        var o = r.get(this);
-        return e[Symbol.replace].call(this, t, p.replace(/\$<([^>]+)(>|$)/g, function (e, r, t) {
-          if ("" === t) return e;
-          var p = o[r];
-          return Array.isArray(p) ? "$" + p.join("$") : "number" == typeof p ? "$" + p : "";
-        }));
-      }
-      if ("function" == typeof p) {
-        var i = this;
-        return e[Symbol.replace].call(this, t, function () {
-          var e = arguments;
-          return "object" != typeof e[e.length - 1] && (e = [].slice.call(e)).push(buildGroups(e, i)), p.apply(this, e);
-        });
-      }
-      return e[Symbol.replace].call(this, t, p);
-    }, _wrapRegExp.apply(this, arguments);
-  }
-  function _writeOnlyError(r) {
-    throw new TypeError('"' + r + '" is write-only');
-  }
-  function _AwaitValue(t) {
-    this.wrapped = t;
+  function _OverloadYield(t, e) {
+    this.v = t, this.k = e;
   }
   function old_createMetadataMethodsForProperty(e, t, a, r) {
     return {
@@ -6047,7 +4139,7 @@ $\
     }
   }
   function old_assertNotFinished(e, t) {
-    if (e.v) throw Error("attempted to call " + t + " after decoration was finished");
+    if (e.v) throw new Error("attempted to call " + t + " after decoration was finished");
   }
   function old_assertMetadataKey(e) {
     if ("symbol" != typeof e) throw new TypeError("Metadata keys must be symbols, received: " + e);
@@ -6064,7 +4156,7 @@ $\
   }
   function old_getInit(e) {
     var t;
-    return null == (t = e.init) && (t = e.initializer) && void 0 !== console && console.warn(".initializer has been renamed to .init as of March 2022"), t;
+    return null == (t = e.init) && (t = e.initializer) && "undefined" != typeof console && console.warn(".initializer has been renamed to .init as of March 2022"), t;
   }
   function old_applyMemberDec(e, t, a, r, o, i, n, l, s) {
     var c,
@@ -6136,7 +4228,7 @@ $\
         if (m ? (u = t, f = r, 0 != (v -= 5) && (p = n = n || [])) : (u = t.prototype, f = a, 0 !== v && (p = i = i || [])), 0 !== v && !h) {
           var b = m ? s : l,
             g = b.get(y) || 0;
-          if (!0 === g || 3 === g && 4 !== v || 4 === g && 3 !== v) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + y);
+          if (!0 === g || 3 === g && 4 !== v || 4 === g && 3 !== v) throw new Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + y);
           !g && v > 2 ? b.set(y, v) : b.set(y, !0);
         }
         old_applyMemberDec(e, u, d, y, v, m, h, f, p);
@@ -6182,8 +4274,8 @@ $\
   function applyDecs2203Factory() {
     function createAddInitializerMethod(e, t) {
       return function (r) {
-        !function (e) {
-          if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
+        !function (e, t) {
+          if (e.v) throw new Error("attempted to call addInitializer after decoration was finished");
         }(t), assertCallable(r, "An initializer"), e.push(r);
       };
     }
@@ -6326,7 +4418,7 @@ $\
             if (h ? (l = t, 0 != (f -= 5) && (u = n = n || [])) : (l = t.prototype, 0 !== f && (u = a = a || [])), 0 !== f && !d) {
               var v = h ? s : i,
                 g = v.get(p) || 0;
-              if (!0 === g || 3 === g && 4 !== f || 4 === g && 3 !== f) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + p);
+              if (!0 === g || 3 === g && 4 !== f || 4 === g && 3 !== f) throw new Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + p);
               !g && f > 2 ? v.set(p, f) : v.set(p, !0);
             }
             applyMemberDec(e, l, c, p, f, h, d, u);
@@ -6364,8 +4456,8 @@ $\
   function applyDecs2203RFactory() {
     function createAddInitializerMethod(e, t) {
       return function (r) {
-        !function (e) {
-          if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
+        !function (e, t) {
+          if (e.v) throw new Error("attempted to call addInitializer after decoration was finished");
         }(t), assertCallable(r, "An initializer"), e.push(r);
       };
     }
@@ -6501,7 +4593,7 @@ $\
           if (h ? (l = e, 0 != (f -= 5) && (u = n = n || [])) : (l = e.prototype, 0 !== f && (u = r = r || [])), 0 !== f && !d) {
             var v = h ? o : i,
               g = v.get(p) || 0;
-            if (!0 === g || 3 === g && 4 !== f || 4 === g && 3 !== f) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + p);
+            if (!0 === g || 3 === g && 4 !== f || 4 === g && 3 !== f) throw new Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + p);
             !g && f > 2 ? v.set(p, f) : v.set(p, !0);
           }
           applyMemberDec(a, l, c, p, f, h, d, u);
@@ -6551,8 +4643,8 @@ $\
   function applyDecs2301Factory() {
     function createAddInitializerMethod(e, t) {
       return function (r) {
-        !function (e) {
-          if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
+        !function (e, t) {
+          if (e.v) throw new Error("attempted to call addInitializer after decoration was finished");
         }(t), assertCallable(r, "An initializer"), e.push(r);
       };
     }
@@ -6718,7 +4810,7 @@ $\
           }), g = i) : (f = e.prototype, 0 !== d && (p = n = n || [])), 0 !== d && !v) {
             var m = y ? c : o,
               b = m.get(h) || 0;
-            if (!0 === b || 3 === b && 4 !== d || 4 === b && 3 !== d) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
+            if (!0 === b || 3 === b && 4 !== d || 4 === b && 3 !== d) throw new Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
             !b && d > 2 ? m.set(h, d) : m.set(h, !0);
           }
           applyMemberDec(s, f, l, h, d, y, v, p, g);
@@ -6810,7 +4902,7 @@ $\
             name: n,
             metadata: a,
             addInitializer: function (e, t) {
-              if (e.v) throw Error("attempted to call addInitializer after decoration was finished");
+              if (e.v) throw new Error("attempted to call addInitializer after decoration was finished");
               s(t, "An initializer", "be", !0), c.push(t);
             }.bind(null, I)
           };
@@ -6877,7 +4969,7 @@ $\
               b = h + "/" + v;
             if (!g && !m) {
               var w = u.get(b);
-              if (!0 === w || 3 === w && 4 !== d || 4 === w && 3 !== d) throw Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
+              if (!0 === w || 3 === w && 4 !== d || 4 === w && 3 !== d) throw new Error("Attempted to decorate a public method/accessor that has the same name as a previously decorated public method/accessor. This is not currently supported by the decorators plugin. Property name was: " + h);
               u.set(b, !(d > 2) || d);
             }
             applyDec(v ? e : e.prototype, p, y, m ? "#" + h : _toPropertyKey(h), d, n, v ? a = a || [] : o = o || [], i, v, m, g, 1 === d, v && m ? s : r);
@@ -6893,77 +4985,99 @@ $\
       }
     };
   }
-  function _classApplyDescriptorDestructureSet(e, t) {
-    if (t.set) return "__destrObj" in t || (t.__destrObj = {
-      set value(r) {
-        t.set.call(e, r);
+  function _asyncGeneratorDelegate(t) {
+    var e = {},
+      n = !1;
+    function pump(e, r) {
+      return n = !0, r = new Promise(function (n) {
+        n(t[e](r));
+      }), {
+        done: !1,
+        value: new _OverloadYield(r, 1)
+      };
+    }
+    return e["undefined" != typeof Symbol && Symbol.iterator || "@@iterator"] = function () {
+      return this;
+    }, e.next = function (t) {
+      return n ? (n = !1, t) : pump("next", t);
+    }, "function" == typeof t.throw && (e.throw = function (t) {
+      if (n) throw n = !1, t;
+      return pump("throw", t);
+    }), "function" == typeof t.return && (e.return = function (t) {
+      return n ? (n = !1, t) : pump("return", t);
+    }), e;
+  }
+  function _asyncIterator(r) {
+    var n,
+      t,
+      o,
+      e = 2;
+    for ("undefined" != typeof Symbol && (t = Symbol.asyncIterator, o = Symbol.iterator); e--;) {
+      if (t && null != (n = r[t])) return n.call(r);
+      if (o && null != (n = r[o])) return new AsyncFromSyncIterator(n.call(r));
+      t = "@@asyncIterator", o = "@@iterator";
+    }
+    throw new TypeError("Object is not async iterable");
+  }
+  function AsyncFromSyncIterator(r) {
+    function AsyncFromSyncIteratorContinuation(r) {
+      if (Object(r) !== r) return Promise.reject(new TypeError(r + " is not an object."));
+      var n = r.done;
+      return Promise.resolve(r.value).then(function (r) {
+        return {
+          value: r,
+          done: n
+        };
+      });
+    }
+    return AsyncFromSyncIterator = function (r) {
+      this.s = r, this.n = r.next;
+    }, AsyncFromSyncIterator.prototype = {
+      s: null,
+      n: null,
+      next: function () {
+        return AsyncFromSyncIteratorContinuation(this.n.apply(this.s, arguments));
+      },
+      return: function (r) {
+        var n = this.s.return;
+        return void 0 === n ? Promise.resolve({
+          value: r,
+          done: !0
+        }) : AsyncFromSyncIteratorContinuation(n.apply(this.s, arguments));
+      },
+      throw: function (r) {
+        var n = this.s.return;
+        return void 0 === n ? Promise.reject(r) : AsyncFromSyncIteratorContinuation(n.apply(this.s, arguments));
       }
-    }), t.__destrObj;
-    if (!t.writable) throw new TypeError("attempted to set read only private field");
-    return t;
+    }, new AsyncFromSyncIterator(r);
   }
-  function _classApplyDescriptorGet(e, t) {
-    return t.get ? t.get.call(e) : t.value;
+  function _awaitAsyncGenerator(e) {
+    return new _OverloadYield(e, 0);
   }
-  function _classApplyDescriptorSet(e, t, l) {
-    if (t.set) t.set.call(e, l);else {
-      if (!t.writable) throw new TypeError("attempted to set read only private field");
-      t.value = l;
-    }
+  function _callSuper(t, o, e) {
+    return o = _getPrototypeOf(o), _possibleConstructorReturn(t, _isNativeReflectConstruct() ? Reflect.construct(o, e || [], _getPrototypeOf(t).constructor) : o.apply(t, e));
   }
-  function _classCheckPrivateStaticAccess(s, a, r) {
-    return _assertClassBrand(a, s, r);
-  }
-  function _classCheckPrivateStaticFieldDescriptor(t, e) {
-    if (void 0 === t) throw new TypeError("attempted to " + e + " private static field before its declaration");
-  }
-  function _classExtractFieldDescriptor(e, t) {
-    return _classPrivateFieldGet2(t, e);
-  }
-  function _classPrivateFieldDestructureSet(e, t) {
-    var r = _classPrivateFieldGet2(t, e);
-    return _classApplyDescriptorDestructureSet(e, r);
-  }
-  function _classPrivateFieldGet(e, t) {
-    var r = _classPrivateFieldGet2(t, e);
-    return _classApplyDescriptorGet(e, r);
-  }
-  function _classPrivateFieldSet(e, t, r) {
-    var s = _classPrivateFieldGet2(t, e);
-    return _classApplyDescriptorSet(e, s, r), r;
-  }
-  function _classPrivateMethodGet(s, a, r) {
-    return _assertClassBrand(a, s), r;
-  }
-  function _classPrivateMethodSet() {
-    throw new TypeError("attempted to reassign private method");
-  }
-  function _classStaticPrivateFieldDestructureSet(t, r, s) {
-    return _assertClassBrand(r, t), _classCheckPrivateStaticFieldDescriptor(s, "set"), _classApplyDescriptorDestructureSet(t, s);
-  }
-  function _classStaticPrivateFieldSpecGet(t, s, r) {
-    return _assertClassBrand(s, t), _classCheckPrivateStaticFieldDescriptor(r, "get"), _classApplyDescriptorGet(t, r);
-  }
-  function _classStaticPrivateFieldSpecSet(s, t, r, e) {
-    return _assertClassBrand(t, s), _classCheckPrivateStaticFieldDescriptor(r, "set"), _classApplyDescriptorSet(s, r, e), e;
-  }
-  function _classStaticPrivateMethodSet() {
-    throw new TypeError("attempted to set read only static private field");
-  }
-  function _defineEnumerableProperties(e, r) {
-    for (var t in r) {
-      var n = r[t];
-      n.configurable = n.enumerable = !0, "value" in n && (n.writable = !0), Object.defineProperty(e, t, n);
-    }
-    if (Object.getOwnPropertySymbols) for (var a = Object.getOwnPropertySymbols(r), b = 0; b < a.length; b++) {
-      var i = a[b];
-      (n = r[i]).configurable = n.enumerable = !0, "value" in n && (n.writable = !0), Object.defineProperty(e, i, n);
-    }
+  function _checkInRHS(e) {
+    if (Object(e) !== e) throw TypeError("right-hand side of 'in' should be an object, got " + (null !== e ? typeof e : "null"));
     return e;
+  }
+  function _construct(t, e, r) {
+    if (_isNativeReflectConstruct()) return Reflect.construct.apply(null, arguments);
+    var o = [null];
+    o.push.apply(o, e);
+    var p = new (t.bind.apply(t, o))();
+    return r && _setPrototypeOf(p, r.prototype), p;
+  }
+  function _defineAccessor(e, r, n, t) {
+    var c = {
+      configurable: !0,
+      enumerable: !0
+    };
+    return c[e] = t, Object.defineProperty(r, n, c);
   }
   function dispose_SuppressedError(r, e) {
     return "undefined" != typeof SuppressedError ? dispose_SuppressedError = SuppressedError : (dispose_SuppressedError = function (r, e) {
-      this.suppressed = e, this.error = r, this.stack = Error().stack;
+      this.suppressed = e, this.error = r, this.stack = new Error().stack;
     }, dispose_SuppressedError.prototype = Object.create(Error.prototype, {
       constructor: {
         value: dispose_SuppressedError,
@@ -6988,86 +5102,477 @@ $\
     }
     return next();
   }
-  function _objectSpread(e) {
+  function _importDeferProxy(e) {
+    var t = null,
+      constValue = function (e) {
+        return function () {
+          return e;
+        };
+      },
+      proxy = function (r) {
+        return function (n, o, f) {
+          return null === t && (t = e()), r(t, o, f);
+        };
+      };
+    return new Proxy({}, {
+      defineProperty: constValue(!1),
+      deleteProperty: constValue(!1),
+      get: proxy(Reflect.get),
+      getOwnPropertyDescriptor: proxy(Reflect.getOwnPropertyDescriptor),
+      getPrototypeOf: constValue(null),
+      isExtensible: constValue(!1),
+      has: proxy(Reflect.has),
+      ownKeys: proxy(Reflect.ownKeys),
+      preventExtensions: constValue(!0),
+      set: constValue(!1),
+      setPrototypeOf: constValue(!1)
+    });
+  }
+  function _getRequireWildcardCache(e) {
+    if ("function" != typeof WeakMap) return null;
+    var r = new WeakMap(),
+      t = new WeakMap();
+    return (_getRequireWildcardCache = function (e) {
+      return e ? t : r;
+    })(e);
+  }
+  function _interopRequireWildcard(e, r) {
+    if (!r && e && e.__esModule) return e;
+    if (null === e || "object" != typeof e && "function" != typeof e) return {
+      default: e
+    };
+    var t = _getRequireWildcardCache(r);
+    if (t && t.has(e)) return t.get(e);
+    var n = {
+        __proto__: null
+      },
+      a = Object.defineProperty && Object.getOwnPropertyDescriptor;
+    for (var u in e) if ("default" !== u && Object.prototype.hasOwnProperty.call(e, u)) {
+      var i = a ? Object.getOwnPropertyDescriptor(e, u) : null;
+      i && (i.get || i.set) ? Object.defineProperty(n, u, i) : n[u] = e[u];
+    }
+    return n.default = e, t && t.set(e, n), n;
+  }
+  function _isNativeReflectConstruct() {
+    try {
+      var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {}));
+    } catch (t) {}
+    return (_isNativeReflectConstruct = function () {
+      return !!t;
+    })();
+  }
+  function _iterableToArrayLimit(r, l) {
+    var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"];
+    if (null != t) {
+      var e,
+        n,
+        i,
+        u,
+        a = [],
+        f = !0,
+        o = !1;
+      try {
+        if (i = (t = t.call(r)).next, 0 === l) {
+          if (Object(t) !== t) return;
+          f = !1;
+        } else for (; !(f = (e = i.call(t)).done) && (a.push(e.value), a.length !== l); f = !0);
+      } catch (r) {
+        o = !0, n = r;
+      } finally {
+        try {
+          if (!f && null != t.return && (u = t.return(), Object(u) !== u)) return;
+        } finally {
+          if (o) throw n;
+        }
+      }
+      return a;
+    }
+  }
+  function _iterableToArrayLimitLoose(e, r) {
+    var t = e && ("undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]);
+    if (null != t) {
+      var o,
+        l = [];
+      for (t = t.call(e); e.length < r && !(o = t.next()).done;) l.push(o.value);
+      return l;
+    }
+  }
+  var REACT_ELEMENT_TYPE;
+  function _jsx(e, r, E, l) {
+    REACT_ELEMENT_TYPE || (REACT_ELEMENT_TYPE = "function" == typeof Symbol && Symbol.for && Symbol.for("react.element") || 60103);
+    var o = e && e.defaultProps,
+      n = arguments.length - 3;
+    if (r || 0 === n || (r = {
+      children: void 0
+    }), 1 === n) r.children = l;else if (n > 1) {
+      for (var t = new Array(n), f = 0; f < n; f++) t[f] = arguments[f + 3];
+      r.children = t;
+    }
+    if (r && o) for (var i in o) void 0 === r[i] && (r[i] = o[i]);else r || (r = o || {});
+    return {
+      $$typeof: REACT_ELEMENT_TYPE,
+      type: e,
+      key: void 0 === E ? null : "" + E,
+      ref: null,
+      props: r,
+      _owner: null
+    };
+  }
+  function ownKeys(e, r) {
+    var t = Object.keys(e);
+    if (Object.getOwnPropertySymbols) {
+      var o = Object.getOwnPropertySymbols(e);
+      r && (o = o.filter(function (r) {
+        return Object.getOwnPropertyDescriptor(e, r).enumerable;
+      })), t.push.apply(t, o);
+    }
+    return t;
+  }
+  function _objectSpread2(e) {
     for (var r = 1; r < arguments.length; r++) {
-      var t = null != arguments[r] ? Object(arguments[r]) : {},
-        o = Object.keys(t);
-      "function" == typeof Object.getOwnPropertySymbols && o.push.apply(o, Object.getOwnPropertySymbols(t).filter(function (e) {
-        return Object.getOwnPropertyDescriptor(t, e).enumerable;
-      })), o.forEach(function (r) {
+      var t = null != arguments[r] ? arguments[r] : {};
+      r % 2 ? ownKeys(Object(t), !0).forEach(function (r) {
         _defineProperty(e, r, t[r]);
+      }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) {
+        Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r));
       });
     }
     return e;
   }
   function _regeneratorRuntime() {
-    "use strict";
-
-    var r = _regenerator(),
-      e = r.m(_regeneratorRuntime),
-      t = (Object.getPrototypeOf ? Object.getPrototypeOf(e) : e.__proto__).constructor;
-    function n(r) {
-      var e = "function" == typeof r && r.constructor;
-      return !!e && (e === t || "GeneratorFunction" === (e.displayName || e.name));
-    }
-    var o = {
-      throw: 1,
-      return: 2,
-      break: 3,
-      continue: 3
+    "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */
+    _regeneratorRuntime = function () {
+      return e;
     };
-    function a(r) {
-      var e, t;
-      return function (n) {
-        e || (e = {
-          stop: function () {
-            return t(n.a, 2);
-          },
-          catch: function () {
-            return n.v;
-          },
-          abrupt: function (r, e) {
-            return t(n.a, o[r], e);
-          },
-          delegateYield: function (r, o, a) {
-            return e.resultName = o, t(n.d, _regeneratorValues(r), a);
-          },
-          finish: function (r) {
-            return t(n.f, r);
+    var t,
+      e = {},
+      r = Object.prototype,
+      n = r.hasOwnProperty,
+      o = Object.defineProperty || function (t, e, r) {
+        t[e] = r.value;
+      },
+      i = "function" == typeof Symbol ? Symbol : {},
+      a = i.iterator || "@@iterator",
+      c = i.asyncIterator || "@@asyncIterator",
+      u = i.toStringTag || "@@toStringTag";
+    function define(t, e, r) {
+      return Object.defineProperty(t, e, {
+        value: r,
+        enumerable: !0,
+        configurable: !0,
+        writable: !0
+      }), t[e];
+    }
+    try {
+      define({}, "");
+    } catch (t) {
+      define = function (t, e, r) {
+        return t[e] = r;
+      };
+    }
+    function wrap(t, e, r, n) {
+      var i = e && e.prototype instanceof Generator ? e : Generator,
+        a = Object.create(i.prototype),
+        c = new Context(n || []);
+      return o(a, "_invoke", {
+        value: makeInvokeMethod(t, r, c)
+      }), a;
+    }
+    function tryCatch(t, e, r) {
+      try {
+        return {
+          type: "normal",
+          arg: t.call(e, r)
+        };
+      } catch (t) {
+        return {
+          type: "throw",
+          arg: t
+        };
+      }
+    }
+    e.wrap = wrap;
+    var h = "suspendedStart",
+      l = "suspendedYield",
+      f = "executing",
+      s = "completed",
+      y = {};
+    function Generator() {}
+    function GeneratorFunction() {}
+    function GeneratorFunctionPrototype() {}
+    var p = {};
+    define(p, a, function () {
+      return this;
+    });
+    var d = Object.getPrototypeOf,
+      v = d && d(d(values([])));
+    v && v !== r && n.call(v, a) && (p = v);
+    var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p);
+    function defineIteratorMethods(t) {
+      ["next", "throw", "return"].forEach(function (e) {
+        define(t, e, function (t) {
+          return this._invoke(e, t);
+        });
+      });
+    }
+    function AsyncIterator(t, e) {
+      function invoke(r, o, i, a) {
+        var c = tryCatch(t[r], t, o);
+        if ("throw" !== c.type) {
+          var u = c.arg,
+            h = u.value;
+          return h && "object" == typeof h && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) {
+            invoke("next", t, i, a);
+          }, function (t) {
+            invoke("throw", t, i, a);
+          }) : e.resolve(h).then(function (t) {
+            u.value = t, i(u);
+          }, function (t) {
+            return invoke("throw", t, i, a);
+          });
+        }
+        a(c.arg);
+      }
+      var r;
+      o(this, "_invoke", {
+        value: function (t, n) {
+          function callInvokeWithMethodAndArg() {
+            return new e(function (e, r) {
+              invoke(t, n, e, r);
+            });
           }
-        }, t = function (r, t, o) {
-          n.p = e.prev, n.n = e.next;
-          try {
-            return r(t, o);
-          } finally {
-            e.next = n.n;
+          return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg();
+        }
+      });
+    }
+    function makeInvokeMethod(e, r, n) {
+      var o = h;
+      return function (i, a) {
+        if (o === f) throw new Error("Generator is already running");
+        if (o === s) {
+          if ("throw" === i) throw a;
+          return {
+            value: t,
+            done: !0
+          };
+        }
+        for (n.method = i, n.arg = a;;) {
+          var c = n.delegate;
+          if (c) {
+            var u = maybeInvokeDelegate(c, n);
+            if (u) {
+              if (u === y) continue;
+              return u;
+            }
           }
-        }), e.resultName && (e[e.resultName] = n.v, e.resultName = void 0), e.sent = n.v, e.next = n.n;
-        try {
-          return r.call(this, e);
-        } finally {
-          n.p = e.prev, n.n = e.next;
+          if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) {
+            if (o === h) throw o = s, n.arg;
+            n.dispatchException(n.arg);
+          } else "return" === n.method && n.abrupt("return", n.arg);
+          o = f;
+          var p = tryCatch(e, r, n);
+          if ("normal" === p.type) {
+            if (o = n.done ? s : l, p.arg === y) continue;
+            return {
+              value: p.arg,
+              done: n.done
+            };
+          }
+          "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg);
         }
       };
     }
-    return (_regeneratorRuntime = function () {
-      return {
-        wrap: function (e, t, n, o) {
-          return r.w(a(e), t, n, o && o.reverse());
-        },
-        isGeneratorFunction: n,
-        mark: r.m,
-        awrap: function (r, e) {
-          return new _OverloadYield(r, e);
-        },
-        AsyncIterator: _regeneratorAsyncIterator,
-        async: function (r, e, t, o, u) {
-          return (n(e) ? _regeneratorAsyncGen : _regeneratorAsync)(a(r), e, t, o, u);
-        },
-        keys: _regeneratorKeys,
-        values: _regeneratorValues
+    function maybeInvokeDelegate(e, r) {
+      var n = r.method,
+        o = e.iterator[n];
+      if (o === t) return r.delegate = null, "throw" === n && e.iterator.return && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y;
+      var i = tryCatch(o, e.iterator, r.arg);
+      if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y;
+      var a = i.arg;
+      return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y);
+    }
+    function pushTryEntry(t) {
+      var e = {
+        tryLoc: t[0]
       };
-    })();
+      1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e);
+    }
+    function resetTryEntry(t) {
+      var e = t.completion || {};
+      e.type = "normal", delete e.arg, t.completion = e;
+    }
+    function Context(t) {
+      this.tryEntries = [{
+        tryLoc: "root"
+      }], t.forEach(pushTryEntry, this), this.reset(!0);
+    }
+    function values(e) {
+      if (e || "" === e) {
+        var r = e[a];
+        if (r) return r.call(e);
+        if ("function" == typeof e.next) return e;
+        if (!isNaN(e.length)) {
+          var o = -1,
+            i = function next() {
+              for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next;
+              return next.value = t, next.done = !0, next;
+            };
+          return i.next = i;
+        }
+      }
+      throw new TypeError(typeof e + " is not iterable");
+    }
+    return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", {
+      value: GeneratorFunctionPrototype,
+      configurable: !0
+    }), o(GeneratorFunctionPrototype, "constructor", {
+      value: GeneratorFunction,
+      configurable: !0
+    }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) {
+      var e = "function" == typeof t && t.constructor;
+      return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name));
+    }, e.mark = function (t) {
+      return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t;
+    }, e.awrap = function (t) {
+      return {
+        __await: t
+      };
+    }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () {
+      return this;
+    }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) {
+      void 0 === i && (i = Promise);
+      var a = new AsyncIterator(wrap(t, r, n, o), i);
+      return e.isGeneratorFunction(r) ? a : a.next().then(function (t) {
+        return t.done ? t.value : a.next();
+      });
+    }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () {
+      return this;
+    }), define(g, "toString", function () {
+      return "[object Generator]";
+    }), e.keys = function (t) {
+      var e = Object(t),
+        r = [];
+      for (var n in e) r.push(n);
+      return r.reverse(), function next() {
+        for (; r.length;) {
+          var t = r.pop();
+          if (t in e) return next.value = t, next.done = !1, next;
+        }
+        return next.done = !0, next;
+      };
+    }, e.values = values, Context.prototype = {
+      constructor: Context,
+      reset: function (e) {
+        if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t);
+      },
+      stop: function () {
+        this.done = !0;
+        var t = this.tryEntries[0].completion;
+        if ("throw" === t.type) throw t.arg;
+        return this.rval;
+      },
+      dispatchException: function (e) {
+        if (this.done) throw e;
+        var r = this;
+        function handle(n, o) {
+          return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o;
+        }
+        for (var o = this.tryEntries.length - 1; o >= 0; --o) {
+          var i = this.tryEntries[o],
+            a = i.completion;
+          if ("root" === i.tryLoc) return handle("end");
+          if (i.tryLoc <= this.prev) {
+            var c = n.call(i, "catchLoc"),
+              u = n.call(i, "finallyLoc");
+            if (c && u) {
+              if (this.prev < i.catchLoc) return handle(i.catchLoc, !0);
+              if (this.prev < i.finallyLoc) return handle(i.finallyLoc);
+            } else if (c) {
+              if (this.prev < i.catchLoc) return handle(i.catchLoc, !0);
+            } else {
+              if (!u) throw new Error("try statement without catch or finally");
+              if (this.prev < i.finallyLoc) return handle(i.finallyLoc);
+            }
+          }
+        }
+      },
+      abrupt: function (t, e) {
+        for (var r = this.tryEntries.length - 1; r >= 0; --r) {
+          var o = this.tryEntries[r];
+          if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) {
+            var i = o;
+            break;
+          }
+        }
+        i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null);
+        var a = i ? i.completion : {};
+        return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a);
+      },
+      complete: function (t, e) {
+        if ("throw" === t.type) throw t.arg;
+        return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y;
+      },
+      finish: function (t) {
+        for (var e = this.tryEntries.length - 1; e >= 0; --e) {
+          var r = this.tryEntries[e];
+          if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y;
+        }
+      },
+      catch: function (t) {
+        for (var e = this.tryEntries.length - 1; e >= 0; --e) {
+          var r = this.tryEntries[e];
+          if (r.tryLoc === t) {
+            var n = r.completion;
+            if ("throw" === n.type) {
+              var o = n.arg;
+              resetTryEntry(r);
+            }
+            return o;
+          }
+        }
+        throw new Error("illegal catch attempt");
+      },
+      delegateYield: function (e, r, n) {
+        return this.delegate = {
+          iterator: values(e),
+          resultName: r,
+          nextLoc: n
+        }, "next" === this.method && (this.arg = t), y;
+      }
+    }, e;
+  }
+  function _setFunctionName(e, t, n) {
+    "symbol" == typeof t && (t = (t = t.description) ? "[" + t + "]" : "");
+    try {
+      Object.defineProperty(e, "name", {
+        configurable: !0,
+        value: n ? n + " " + t : t
+      });
+    } catch (e) {}
+    return e;
+  }
+  function _toPrimitive(t, r) {
+    if ("object" != typeof t || !t) return t;
+    var e = t[Symbol.toPrimitive];
+    if (void 0 !== e) {
+      var i = e.call(t, r || "default");
+      if ("object" != typeof i) return i;
+      throw new TypeError("@@toPrimitive must return a primitive value.");
+    }
+    return ("string" === r ? String : Number)(t);
+  }
+  function _toPropertyKey(t) {
+    var i = _toPrimitive(t, "string");
+    return "symbol" == typeof i ? i : String(i);
+  }
+  function _typeof(o) {
+    "@babel/helpers - typeof";
+
+    return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) {
+      return typeof o;
+    } : function (o) {
+      return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
+    }, _typeof(o);
   }
   function _using(o, n, e) {
     if (null == n) return n;
@@ -7079,6 +5584,1086 @@ $\
       d: r,
       a: e
     }), n;
+  }
+  function _usingCtx() {
+    var r = "function" == typeof SuppressedError ? SuppressedError : function (r, n) {
+        var e = new Error();
+        return e.name = "SuppressedError", e.suppressed = n, e.error = r, e;
+      },
+      n = {},
+      e = [];
+    function using(r, n) {
+      if (null != n) {
+        if (Object(n) !== n) throw new TypeError("using declarations can only be used with objects, functions, null, or undefined.");
+        if (r) var o = n[Symbol.asyncDispose || Symbol.for("Symbol.asyncDispose")];
+        if (null == o && (o = n[Symbol.dispose || Symbol.for("Symbol.dispose")]), "function" != typeof o) throw new TypeError("Property [Symbol.dispose] is not a function.");
+        e.push({
+          v: n,
+          d: o,
+          a: r
+        });
+      }
+      return n;
+    }
+    return {
+      e: n,
+      u: using.bind(null, !1),
+      a: using.bind(null, !0),
+      d: function () {
+        var o = this.e;
+        function next() {
+          for (; r = e.pop();) try {
+            var r,
+              t = r.d.call(r.v);
+            if (r.a) return Promise.resolve(t).then(next, err);
+          } catch (r) {
+            return err(r);
+          }
+          if (o !== n) throw o;
+        }
+        function err(e) {
+          return o = o !== n ? new r(o, e) : e, next();
+        }
+        return next();
+      }
+    };
+  }
+  function _wrapRegExp() {
+    _wrapRegExp = function (e, r) {
+      return new BabelRegExp(e, void 0, r);
+    };
+    var e = RegExp.prototype,
+      r = new WeakMap();
+    function BabelRegExp(e, t, p) {
+      var o = new RegExp(e, t);
+      return r.set(o, p || r.get(e)), _setPrototypeOf(o, BabelRegExp.prototype);
+    }
+    function buildGroups(e, t) {
+      var p = r.get(t);
+      return Object.keys(p).reduce(function (r, t) {
+        var o = p[t];
+        if ("number" == typeof o) r[t] = e[o];else {
+          for (var i = 0; void 0 === e[o[i]] && i + 1 < o.length;) i++;
+          r[t] = e[o[i]];
+        }
+        return r;
+      }, Object.create(null));
+    }
+    return _inherits(BabelRegExp, RegExp), BabelRegExp.prototype.exec = function (r) {
+      var t = e.exec.call(this, r);
+      if (t) {
+        t.groups = buildGroups(t, this);
+        var p = t.indices;
+        p && (p.groups = buildGroups(p, this));
+      }
+      return t;
+    }, BabelRegExp.prototype[Symbol.replace] = function (t, p) {
+      if ("string" == typeof p) {
+        var o = r.get(this);
+        return e[Symbol.replace].call(this, t, p.replace(/\$<([^>]+)>/g, function (e, r) {
+          var t = o[r];
+          return "$" + (Array.isArray(t) ? t.join("$") : t);
+        }));
+      }
+      if ("function" == typeof p) {
+        var i = this;
+        return e[Symbol.replace].call(this, t, function () {
+          var e = arguments;
+          return "object" != typeof e[e.length - 1] && (e = [].slice.call(e)).push(buildGroups(e, i)), p.apply(this, e);
+        });
+      }
+      return e[Symbol.replace].call(this, t, p);
+    }, _wrapRegExp.apply(this, arguments);
+  }
+  function _AwaitValue(value) {
+    this.wrapped = value;
+  }
+  function _wrapAsyncGenerator(fn) {
+    return function () {
+      return new _AsyncGenerator(fn.apply(this, arguments));
+    };
+  }
+  function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) {
+    try {
+      var info = gen[key](arg);
+      var value = info.value;
+    } catch (error) {
+      reject(error);
+      return;
+    }
+    if (info.done) {
+      resolve(value);
+    } else {
+      Promise.resolve(value).then(_next, _throw);
+    }
+  }
+  function _asyncToGenerator(fn) {
+    return function () {
+      var self = this,
+        args = arguments;
+      return new Promise(function (resolve, reject) {
+        var gen = fn.apply(self, args);
+        function _next(value) {
+          asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value);
+        }
+        function _throw(err) {
+          asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err);
+        }
+        _next(undefined);
+      });
+    };
+  }
+  function _classCallCheck(instance, Constructor) {
+    if (!(instance instanceof Constructor)) {
+      throw new TypeError("Cannot call a class as a function");
+    }
+  }
+  function _defineProperties(target, props) {
+    for (var i = 0; i < props.length; i++) {
+      var descriptor = props[i];
+      descriptor.enumerable = descriptor.enumerable || false;
+      descriptor.configurable = true;
+      if ("value" in descriptor) descriptor.writable = true;
+      Object.defineProperty(target, _toPropertyKey(descriptor.key), descriptor);
+    }
+  }
+  function _createClass(Constructor, protoProps, staticProps) {
+    if (protoProps) _defineProperties(Constructor.prototype, protoProps);
+    if (staticProps) _defineProperties(Constructor, staticProps);
+    Object.defineProperty(Constructor, "prototype", {
+      writable: false
+    });
+    return Constructor;
+  }
+  function _defineEnumerableProperties(obj, descs) {
+    for (var key in descs) {
+      var desc = descs[key];
+      desc.configurable = desc.enumerable = true;
+      if ("value" in desc) desc.writable = true;
+      Object.defineProperty(obj, key, desc);
+    }
+    if (Object.getOwnPropertySymbols) {
+      var objectSymbols = Object.getOwnPropertySymbols(descs);
+      for (var i = 0; i < objectSymbols.length; i++) {
+        var sym = objectSymbols[i];
+        var desc = descs[sym];
+        desc.configurable = desc.enumerable = true;
+        if ("value" in desc) desc.writable = true;
+        Object.defineProperty(obj, sym, desc);
+      }
+    }
+    return obj;
+  }
+  function _defaults(obj, defaults) {
+    var keys = Object.getOwnPropertyNames(defaults);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      var value = Object.getOwnPropertyDescriptor(defaults, key);
+      if (value && value.configurable && obj[key] === undefined) {
+        Object.defineProperty(obj, key, value);
+      }
+    }
+    return obj;
+  }
+  function _defineProperty(obj, key, value) {
+    key = _toPropertyKey(key);
+    if (key in obj) {
+      Object.defineProperty(obj, key, {
+        value: value,
+        enumerable: true,
+        configurable: true,
+        writable: true
+      });
+    } else {
+      obj[key] = value;
+    }
+    return obj;
+  }
+  function _extends() {
+    _extends = Object.assign ? Object.assign.bind() : function (target) {
+      for (var i = 1; i < arguments.length; i++) {
+        var source = arguments[i];
+        for (var key in source) {
+          if (Object.prototype.hasOwnProperty.call(source, key)) {
+            target[key] = source[key];
+          }
+        }
+      }
+      return target;
+    };
+    return _extends.apply(this, arguments);
+  }
+  function _objectSpread(target) {
+    for (var i = 1; i < arguments.length; i++) {
+      var source = arguments[i] != null ? Object(arguments[i]) : {};
+      var ownKeys = Object.keys(source);
+      if (typeof Object.getOwnPropertySymbols === 'function') {
+        ownKeys.push.apply(ownKeys, Object.getOwnPropertySymbols(source).filter(function (sym) {
+          return Object.getOwnPropertyDescriptor(source, sym).enumerable;
+        }));
+      }
+      ownKeys.forEach(function (key) {
+        _defineProperty(target, key, source[key]);
+      });
+    }
+    return target;
+  }
+  function _inherits(subClass, superClass) {
+    if (typeof superClass !== "function" && superClass !== null) {
+      throw new TypeError("Super expression must either be null or a function");
+    }
+    subClass.prototype = Object.create(superClass && superClass.prototype, {
+      constructor: {
+        value: subClass,
+        writable: true,
+        configurable: true
+      }
+    });
+    Object.defineProperty(subClass, "prototype", {
+      writable: false
+    });
+    if (superClass) _setPrototypeOf(subClass, superClass);
+  }
+  function _inheritsLoose(subClass, superClass) {
+    subClass.prototype = Object.create(superClass.prototype);
+    subClass.prototype.constructor = subClass;
+    _setPrototypeOf(subClass, superClass);
+  }
+  function _getPrototypeOf(o) {
+    _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function _getPrototypeOf(o) {
+      return o.__proto__ || Object.getPrototypeOf(o);
+    };
+    return _getPrototypeOf(o);
+  }
+  function _setPrototypeOf(o, p) {
+    _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function _setPrototypeOf(o, p) {
+      o.__proto__ = p;
+      return o;
+    };
+    return _setPrototypeOf(o, p);
+  }
+  function _isNativeFunction(fn) {
+    try {
+      return Function.toString.call(fn).indexOf("[native code]") !== -1;
+    } catch (e) {
+      return typeof fn === "function";
+    }
+  }
+  function _wrapNativeSuper(Class) {
+    var _cache = typeof Map === "function" ? new Map() : undefined;
+    _wrapNativeSuper = function _wrapNativeSuper(Class) {
+      if (Class === null || !_isNativeFunction(Class)) return Class;
+      if (typeof Class !== "function") {
+        throw new TypeError("Super expression must either be null or a function");
+      }
+      if (typeof _cache !== "undefined") {
+        if (_cache.has(Class)) return _cache.get(Class);
+        _cache.set(Class, Wrapper);
+      }
+      function Wrapper() {
+        return _construct(Class, arguments, _getPrototypeOf(this).constructor);
+      }
+      Wrapper.prototype = Object.create(Class.prototype, {
+        constructor: {
+          value: Wrapper,
+          enumerable: false,
+          writable: true,
+          configurable: true
+        }
+      });
+      return _setPrototypeOf(Wrapper, Class);
+    };
+    return _wrapNativeSuper(Class);
+  }
+  function _instanceof(left, right) {
+    if (right != null && typeof Symbol !== "undefined" && right[Symbol.hasInstance]) {
+      return !!right[Symbol.hasInstance](left);
+    } else {
+      return left instanceof right;
+    }
+  }
+  function _interopRequireDefault(obj) {
+    return obj && obj.__esModule ? obj : {
+      default: obj
+    };
+  }
+  function _newArrowCheck(innerThis, boundThis) {
+    if (innerThis !== boundThis) {
+      throw new TypeError("Cannot instantiate an arrow function");
+    }
+  }
+  function _objectDestructuringEmpty(obj) {
+    if (obj == null) throw new TypeError("Cannot destructure " + obj);
+  }
+  function _objectWithoutPropertiesLoose(source, excluded) {
+    if (source == null) return {};
+    var target = {};
+    var sourceKeys = Object.keys(source);
+    var key, i;
+    for (i = 0; i < sourceKeys.length; i++) {
+      key = sourceKeys[i];
+      if (excluded.indexOf(key) >= 0) continue;
+      target[key] = source[key];
+    }
+    return target;
+  }
+  function _objectWithoutProperties(source, excluded) {
+    if (source == null) return {};
+    var target = _objectWithoutPropertiesLoose(source, excluded);
+    var key, i;
+    if (Object.getOwnPropertySymbols) {
+      var sourceSymbolKeys = Object.getOwnPropertySymbols(source);
+      for (i = 0; i < sourceSymbolKeys.length; i++) {
+        key = sourceSymbolKeys[i];
+        if (excluded.indexOf(key) >= 0) continue;
+        if (!Object.prototype.propertyIsEnumerable.call(source, key)) continue;
+        target[key] = source[key];
+      }
+    }
+    return target;
+  }
+  function _assertThisInitialized(self) {
+    if (self === void 0) {
+      throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+    }
+    return self;
+  }
+  function _possibleConstructorReturn(self, call) {
+    if (call && (typeof call === "object" || typeof call === "function")) {
+      return call;
+    } else if (call !== void 0) {
+      throw new TypeError("Derived constructors may only return object or undefined");
+    }
+    return _assertThisInitialized(self);
+  }
+  function _createSuper(Derived) {
+    var hasNativeReflectConstruct = _isNativeReflectConstruct();
+    return function _createSuperInternal() {
+      var Super = _getPrototypeOf(Derived),
+        result;
+      if (hasNativeReflectConstruct) {
+        var NewTarget = _getPrototypeOf(this).constructor;
+        result = Reflect.construct(Super, arguments, NewTarget);
+      } else {
+        result = Super.apply(this, arguments);
+      }
+      return _possibleConstructorReturn(this, result);
+    };
+  }
+  function _superPropBase(object, property) {
+    while (!Object.prototype.hasOwnProperty.call(object, property)) {
+      object = _getPrototypeOf(object);
+      if (object === null) break;
+    }
+    return object;
+  }
+  function _get() {
+    if (typeof Reflect !== "undefined" && Reflect.get) {
+      _get = Reflect.get.bind();
+    } else {
+      _get = function _get(target, property, receiver) {
+        var base = _superPropBase(target, property);
+        if (!base) return;
+        var desc = Object.getOwnPropertyDescriptor(base, property);
+        if (desc.get) {
+          return desc.get.call(arguments.length < 3 ? target : receiver);
+        }
+        return desc.value;
+      };
+    }
+    return _get.apply(this, arguments);
+  }
+  function set(target, property, value, receiver) {
+    if (typeof Reflect !== "undefined" && Reflect.set) {
+      set = Reflect.set;
+    } else {
+      set = function set(target, property, value, receiver) {
+        var base = _superPropBase(target, property);
+        var desc;
+        if (base) {
+          desc = Object.getOwnPropertyDescriptor(base, property);
+          if (desc.set) {
+            desc.set.call(receiver, value);
+            return true;
+          } else if (!desc.writable) {
+            return false;
+          }
+        }
+        desc = Object.getOwnPropertyDescriptor(receiver, property);
+        if (desc) {
+          if (!desc.writable) {
+            return false;
+          }
+          desc.value = value;
+          Object.defineProperty(receiver, property, desc);
+        } else {
+          _defineProperty(receiver, property, value);
+        }
+        return true;
+      };
+    }
+    return set(target, property, value, receiver);
+  }
+  function _set(target, property, value, receiver, isStrict) {
+    var s = set(target, property, value, receiver || target);
+    if (!s && isStrict) {
+      throw new TypeError('failed to set property');
+    }
+    return value;
+  }
+  function _taggedTemplateLiteral(strings, raw) {
+    if (!raw) {
+      raw = strings.slice(0);
+    }
+    return Object.freeze(Object.defineProperties(strings, {
+      raw: {
+        value: Object.freeze(raw)
+      }
+    }));
+  }
+  function _taggedTemplateLiteralLoose(strings, raw) {
+    if (!raw) {
+      raw = strings.slice(0);
+    }
+    strings.raw = raw;
+    return strings;
+  }
+  function _readOnlyError(name) {
+    throw new TypeError("\"" + name + "\" is read-only");
+  }
+  function _writeOnlyError(name) {
+    throw new TypeError("\"" + name + "\" is write-only");
+  }
+  function _classNameTDZError(name) {
+    throw new ReferenceError("Class \"" + name + "\" cannot be referenced in computed property keys.");
+  }
+  function _temporalUndefined() {}
+  function _tdz(name) {
+    throw new ReferenceError(name + " is not defined - temporal dead zone");
+  }
+  function _temporalRef(val, name) {
+    return val === _temporalUndefined ? _tdz(name) : val;
+  }
+  function _slicedToArray(arr, i) {
+    return _arrayWithHoles(arr) || _iterableToArrayLimit(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
+  }
+  function _slicedToArrayLoose(arr, i) {
+    return _arrayWithHoles(arr) || _iterableToArrayLimitLoose(arr, i) || _unsupportedIterableToArray(arr, i) || _nonIterableRest();
+  }
+  function _toArray(arr) {
+    return _arrayWithHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableRest();
+  }
+  function _toConsumableArray(arr) {
+    return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread();
+  }
+  function _arrayWithoutHoles(arr) {
+    if (Array.isArray(arr)) return _arrayLikeToArray(arr);
+  }
+  function _arrayWithHoles(arr) {
+    if (Array.isArray(arr)) return arr;
+  }
+  function _maybeArrayLike(next, arr, i) {
+    if (arr && !Array.isArray(arr) && typeof arr.length === "number") {
+      var len = arr.length;
+      return _arrayLikeToArray(arr, i !== void 0 && i < len ? i : len);
+    }
+    return next(arr, i);
+  }
+  function _iterableToArray(iter) {
+    if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter);
+  }
+  function _unsupportedIterableToArray(o, minLen) {
+    if (!o) return;
+    if (typeof o === "string") return _arrayLikeToArray(o, minLen);
+    var n = Object.prototype.toString.call(o).slice(8, -1);
+    if (n === "Object" && o.constructor) n = o.constructor.name;
+    if (n === "Map" || n === "Set") return Array.from(o);
+    if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
+  }
+  function _arrayLikeToArray(arr, len) {
+    if (len == null || len > arr.length) len = arr.length;
+    for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i];
+    return arr2;
+  }
+  function _nonIterableSpread() {
+    throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  function _nonIterableRest() {
+    throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  function _createForOfIteratorHelper(o, allowArrayLike) {
+    var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"];
+    if (!it) {
+      if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") {
+        if (it) o = it;
+        var i = 0;
+        var F = function () {};
+        return {
+          s: F,
+          n: function () {
+            if (i >= o.length) return {
+              done: true
+            };
+            return {
+              done: false,
+              value: o[i++]
+            };
+          },
+          e: function (e) {
+            throw e;
+          },
+          f: F
+        };
+      }
+      throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+    }
+    var normalCompletion = true,
+      didErr = false,
+      err;
+    return {
+      s: function () {
+        it = it.call(o);
+      },
+      n: function () {
+        var step = it.next();
+        normalCompletion = step.done;
+        return step;
+      },
+      e: function (e) {
+        didErr = true;
+        err = e;
+      },
+      f: function () {
+        try {
+          if (!normalCompletion && it.return != null) it.return();
+        } finally {
+          if (didErr) throw err;
+        }
+      }
+    };
+  }
+  function _createForOfIteratorHelperLoose(o, allowArrayLike) {
+    var it = typeof Symbol !== "undefined" && o[Symbol.iterator] || o["@@iterator"];
+    if (it) return (it = it.call(o)).next.bind(it);
+    if (Array.isArray(o) || (it = _unsupportedIterableToArray(o)) || allowArrayLike && o && typeof o.length === "number") {
+      if (it) o = it;
+      var i = 0;
+      return function () {
+        if (i >= o.length) return {
+          done: true
+        };
+        return {
+          done: false,
+          value: o[i++]
+        };
+      };
+    }
+    throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
+  }
+  function _skipFirstGeneratorNext(fn) {
+    return function () {
+      var it = fn.apply(this, arguments);
+      it.next();
+      return it;
+    };
+  }
+  function _initializerWarningHelper(descriptor, context) {
+    throw new Error('Decorating class property failed. Please ensure that ' + 'transform-class-properties is enabled and runs after the decorators transform.');
+  }
+  function _initializerDefineProperty(target, property, descriptor, context) {
+    if (!descriptor) return;
+    Object.defineProperty(target, property, {
+      enumerable: descriptor.enumerable,
+      configurable: descriptor.configurable,
+      writable: descriptor.writable,
+      value: descriptor.initializer ? descriptor.initializer.call(context) : void 0
+    });
+  }
+  function _applyDecoratedDescriptor(target, property, decorators, descriptor, context) {
+    var desc = {};
+    Object.keys(descriptor).forEach(function (key) {
+      desc[key] = descriptor[key];
+    });
+    desc.enumerable = !!desc.enumerable;
+    desc.configurable = !!desc.configurable;
+    if ('value' in desc || desc.initializer) {
+      desc.writable = true;
+    }
+    desc = decorators.slice().reverse().reduce(function (desc, decorator) {
+      return decorator(target, property, desc) || desc;
+    }, desc);
+    if (context && desc.initializer !== void 0) {
+      desc.value = desc.initializer ? desc.initializer.call(context) : void 0;
+      desc.initializer = undefined;
+    }
+    if (desc.initializer === void 0) {
+      Object.defineProperty(target, property, desc);
+      desc = null;
+    }
+    return desc;
+  }
+  var id$1 = 0;
+  function _classPrivateFieldLooseKey(name) {
+    return "__private_" + id$1++ + "_" + name;
+  }
+  function _classPrivateFieldLooseBase(receiver, privateKey) {
+    if (!Object.prototype.hasOwnProperty.call(receiver, privateKey)) {
+      throw new TypeError("attempted to use private field on non-instance");
+    }
+    return receiver;
+  }
+  function _classPrivateFieldGet(receiver, privateMap) {
+    var descriptor = _classExtractFieldDescriptor(receiver, privateMap, "get");
+    return _classApplyDescriptorGet(receiver, descriptor);
+  }
+  function _classPrivateFieldSet(receiver, privateMap, value) {
+    var descriptor = _classExtractFieldDescriptor(receiver, privateMap, "set");
+    _classApplyDescriptorSet(receiver, descriptor, value);
+    return value;
+  }
+  function _classPrivateFieldDestructureSet(receiver, privateMap) {
+    var descriptor = _classExtractFieldDescriptor(receiver, privateMap, "set");
+    return _classApplyDescriptorDestructureSet(receiver, descriptor);
+  }
+  function _classExtractFieldDescriptor(receiver, privateMap, action) {
+    if (!privateMap.has(receiver)) {
+      throw new TypeError("attempted to " + action + " private field on non-instance");
+    }
+    return privateMap.get(receiver);
+  }
+  function _classStaticPrivateFieldSpecGet(receiver, classConstructor, descriptor) {
+    _classCheckPrivateStaticAccess(receiver, classConstructor);
+    _classCheckPrivateStaticFieldDescriptor(descriptor, "get");
+    return _classApplyDescriptorGet(receiver, descriptor);
+  }
+  function _classStaticPrivateFieldSpecSet(receiver, classConstructor, descriptor, value) {
+    _classCheckPrivateStaticAccess(receiver, classConstructor);
+    _classCheckPrivateStaticFieldDescriptor(descriptor, "set");
+    _classApplyDescriptorSet(receiver, descriptor, value);
+    return value;
+  }
+  function _classStaticPrivateMethodGet(receiver, classConstructor, method) {
+    _classCheckPrivateStaticAccess(receiver, classConstructor);
+    return method;
+  }
+  function _classStaticPrivateMethodSet() {
+    throw new TypeError("attempted to set read only static private field");
+  }
+  function _classApplyDescriptorGet(receiver, descriptor) {
+    if (descriptor.get) {
+      return descriptor.get.call(receiver);
+    }
+    return descriptor.value;
+  }
+  function _classApplyDescriptorSet(receiver, descriptor, value) {
+    if (descriptor.set) {
+      descriptor.set.call(receiver, value);
+    } else {
+      if (!descriptor.writable) {
+        throw new TypeError("attempted to set read only private field");
+      }
+      descriptor.value = value;
+    }
+  }
+  function _classApplyDescriptorDestructureSet(receiver, descriptor) {
+    if (descriptor.set) {
+      if (!("__destrObj" in descriptor)) {
+        descriptor.__destrObj = {
+          set value(v) {
+            descriptor.set.call(receiver, v);
+          }
+        };
+      }
+      return descriptor.__destrObj;
+    } else {
+      if (!descriptor.writable) {
+        throw new TypeError("attempted to set read only private field");
+      }
+      return descriptor;
+    }
+  }
+  function _classStaticPrivateFieldDestructureSet(receiver, classConstructor, descriptor) {
+    _classCheckPrivateStaticAccess(receiver, classConstructor);
+    _classCheckPrivateStaticFieldDescriptor(descriptor, "set");
+    return _classApplyDescriptorDestructureSet(receiver, descriptor);
+  }
+  function _classCheckPrivateStaticAccess(receiver, classConstructor) {
+    if (receiver !== classConstructor) {
+      throw new TypeError("Private static access of wrong provenance");
+    }
+  }
+  function _classCheckPrivateStaticFieldDescriptor(descriptor, action) {
+    if (descriptor === undefined) {
+      throw new TypeError("attempted to " + action + " private static field before its declaration");
+    }
+  }
+  function _decorate(decorators, factory, superClass, mixins) {
+    var api = _getDecoratorsApi();
+    if (mixins) {
+      for (var i = 0; i < mixins.length; i++) {
+        api = mixins[i](api);
+      }
+    }
+    var r = factory(function initialize(O) {
+      api.initializeInstanceElements(O, decorated.elements);
+    }, superClass);
+    var decorated = api.decorateClass(_coalesceClassElements(r.d.map(_createElementDescriptor)), decorators);
+    api.initializeClassElements(r.F, decorated.elements);
+    return api.runClassFinishers(r.F, decorated.finishers);
+  }
+  function _getDecoratorsApi() {
+    _getDecoratorsApi = function () {
+      return api;
+    };
+    var api = {
+      elementsDefinitionOrder: [["method"], ["field"]],
+      initializeInstanceElements: function (O, elements) {
+        ["method", "field"].forEach(function (kind) {
+          elements.forEach(function (element) {
+            if (element.kind === kind && element.placement === "own") {
+              this.defineClassElement(O, element);
+            }
+          }, this);
+        }, this);
+      },
+      initializeClassElements: function (F, elements) {
+        var proto = F.prototype;
+        ["method", "field"].forEach(function (kind) {
+          elements.forEach(function (element) {
+            var placement = element.placement;
+            if (element.kind === kind && (placement === "static" || placement === "prototype")) {
+              var receiver = placement === "static" ? F : proto;
+              this.defineClassElement(receiver, element);
+            }
+          }, this);
+        }, this);
+      },
+      defineClassElement: function (receiver, element) {
+        var descriptor = element.descriptor;
+        if (element.kind === "field") {
+          var initializer = element.initializer;
+          descriptor = {
+            enumerable: descriptor.enumerable,
+            writable: descriptor.writable,
+            configurable: descriptor.configurable,
+            value: initializer === void 0 ? void 0 : initializer.call(receiver)
+          };
+        }
+        Object.defineProperty(receiver, element.key, descriptor);
+      },
+      decorateClass: function (elements, decorators) {
+        var newElements = [];
+        var finishers = [];
+        var placements = {
+          static: [],
+          prototype: [],
+          own: []
+        };
+        elements.forEach(function (element) {
+          this.addElementPlacement(element, placements);
+        }, this);
+        elements.forEach(function (element) {
+          if (!_hasDecorators(element)) return newElements.push(element);
+          var elementFinishersExtras = this.decorateElement(element, placements);
+          newElements.push(elementFinishersExtras.element);
+          newElements.push.apply(newElements, elementFinishersExtras.extras);
+          finishers.push.apply(finishers, elementFinishersExtras.finishers);
+        }, this);
+        if (!decorators) {
+          return {
+            elements: newElements,
+            finishers: finishers
+          };
+        }
+        var result = this.decorateConstructor(newElements, decorators);
+        finishers.push.apply(finishers, result.finishers);
+        result.finishers = finishers;
+        return result;
+      },
+      addElementPlacement: function (element, placements, silent) {
+        var keys = placements[element.placement];
+        if (!silent && keys.indexOf(element.key) !== -1) {
+          throw new TypeError("Duplicated element (" + element.key + ")");
+        }
+        keys.push(element.key);
+      },
+      decorateElement: function (element, placements) {
+        var extras = [];
+        var finishers = [];
+        for (var decorators = element.decorators, i = decorators.length - 1; i >= 0; i--) {
+          var keys = placements[element.placement];
+          keys.splice(keys.indexOf(element.key), 1);
+          var elementObject = this.fromElementDescriptor(element);
+          var elementFinisherExtras = this.toElementFinisherExtras((0, decorators[i])(elementObject) || elementObject);
+          element = elementFinisherExtras.element;
+          this.addElementPlacement(element, placements);
+          if (elementFinisherExtras.finisher) {
+            finishers.push(elementFinisherExtras.finisher);
+          }
+          var newExtras = elementFinisherExtras.extras;
+          if (newExtras) {
+            for (var j = 0; j < newExtras.length; j++) {
+              this.addElementPlacement(newExtras[j], placements);
+            }
+            extras.push.apply(extras, newExtras);
+          }
+        }
+        return {
+          element: element,
+          finishers: finishers,
+          extras: extras
+        };
+      },
+      decorateConstructor: function (elements, decorators) {
+        var finishers = [];
+        for (var i = decorators.length - 1; i >= 0; i--) {
+          var obj = this.fromClassDescriptor(elements);
+          var elementsAndFinisher = this.toClassDescriptor((0, decorators[i])(obj) || obj);
+          if (elementsAndFinisher.finisher !== undefined) {
+            finishers.push(elementsAndFinisher.finisher);
+          }
+          if (elementsAndFinisher.elements !== undefined) {
+            elements = elementsAndFinisher.elements;
+            for (var j = 0; j < elements.length - 1; j++) {
+              for (var k = j + 1; k < elements.length; k++) {
+                if (elements[j].key === elements[k].key && elements[j].placement === elements[k].placement) {
+                  throw new TypeError("Duplicated element (" + elements[j].key + ")");
+                }
+              }
+            }
+          }
+        }
+        return {
+          elements: elements,
+          finishers: finishers
+        };
+      },
+      fromElementDescriptor: function (element) {
+        var obj = {
+          kind: element.kind,
+          key: element.key,
+          placement: element.placement,
+          descriptor: element.descriptor
+        };
+        var desc = {
+          value: "Descriptor",
+          configurable: true
+        };
+        Object.defineProperty(obj, Symbol.toStringTag, desc);
+        if (element.kind === "field") obj.initializer = element.initializer;
+        return obj;
+      },
+      toElementDescriptors: function (elementObjects) {
+        if (elementObjects === undefined) return;
+        return _toArray(elementObjects).map(function (elementObject) {
+          var element = this.toElementDescriptor(elementObject);
+          this.disallowProperty(elementObject, "finisher", "An element descriptor");
+          this.disallowProperty(elementObject, "extras", "An element descriptor");
+          return element;
+        }, this);
+      },
+      toElementDescriptor: function (elementObject) {
+        var kind = String(elementObject.kind);
+        if (kind !== "method" && kind !== "field") {
+          throw new TypeError('An element descriptor\'s .kind property must be either "method" or' + ' "field", but a decorator created an element descriptor with' + ' .kind "' + kind + '"');
+        }
+        var key = _toPropertyKey(elementObject.key);
+        var placement = String(elementObject.placement);
+        if (placement !== "static" && placement !== "prototype" && placement !== "own") {
+          throw new TypeError('An element descriptor\'s .placement property must be one of "static",' + ' "prototype" or "own", but a decorator created an element descriptor' + ' with .placement "' + placement + '"');
+        }
+        var descriptor = elementObject.descriptor;
+        this.disallowProperty(elementObject, "elements", "An element descriptor");
+        var element = {
+          kind: kind,
+          key: key,
+          placement: placement,
+          descriptor: Object.assign({}, descriptor)
+        };
+        if (kind !== "field") {
+          this.disallowProperty(elementObject, "initializer", "A method descriptor");
+        } else {
+          this.disallowProperty(descriptor, "get", "The property descriptor of a field descriptor");
+          this.disallowProperty(descriptor, "set", "The property descriptor of a field descriptor");
+          this.disallowProperty(descriptor, "value", "The property descriptor of a field descriptor");
+          element.initializer = elementObject.initializer;
+        }
+        return element;
+      },
+      toElementFinisherExtras: function (elementObject) {
+        var element = this.toElementDescriptor(elementObject);
+        var finisher = _optionalCallableProperty(elementObject, "finisher");
+        var extras = this.toElementDescriptors(elementObject.extras);
+        return {
+          element: element,
+          finisher: finisher,
+          extras: extras
+        };
+      },
+      fromClassDescriptor: function (elements) {
+        var obj = {
+          kind: "class",
+          elements: elements.map(this.fromElementDescriptor, this)
+        };
+        var desc = {
+          value: "Descriptor",
+          configurable: true
+        };
+        Object.defineProperty(obj, Symbol.toStringTag, desc);
+        return obj;
+      },
+      toClassDescriptor: function (obj) {
+        var kind = String(obj.kind);
+        if (kind !== "class") {
+          throw new TypeError('A class descriptor\'s .kind property must be "class", but a decorator' + ' created a class descriptor with .kind "' + kind + '"');
+        }
+        this.disallowProperty(obj, "key", "A class descriptor");
+        this.disallowProperty(obj, "placement", "A class descriptor");
+        this.disallowProperty(obj, "descriptor", "A class descriptor");
+        this.disallowProperty(obj, "initializer", "A class descriptor");
+        this.disallowProperty(obj, "extras", "A class descriptor");
+        var finisher = _optionalCallableProperty(obj, "finisher");
+        var elements = this.toElementDescriptors(obj.elements);
+        return {
+          elements: elements,
+          finisher: finisher
+        };
+      },
+      runClassFinishers: function (constructor, finishers) {
+        for (var i = 0; i < finishers.length; i++) {
+          var newConstructor = (0, finishers[i])(constructor);
+          if (newConstructor !== undefined) {
+            if (typeof newConstructor !== "function") {
+              throw new TypeError("Finishers must return a constructor.");
+            }
+            constructor = newConstructor;
+          }
+        }
+        return constructor;
+      },
+      disallowProperty: function (obj, name, objectType) {
+        if (obj[name] !== undefined) {
+          throw new TypeError(objectType + " can't have a ." + name + " property.");
+        }
+      }
+    };
+    return api;
+  }
+  function _createElementDescriptor(def) {
+    var key = _toPropertyKey(def.key);
+    var descriptor;
+    if (def.kind === "method") {
+      descriptor = {
+        value: def.value,
+        writable: true,
+        configurable: true,
+        enumerable: false
+      };
+    } else if (def.kind === "get") {
+      descriptor = {
+        get: def.value,
+        configurable: true,
+        enumerable: false
+      };
+    } else if (def.kind === "set") {
+      descriptor = {
+        set: def.value,
+        configurable: true,
+        enumerable: false
+      };
+    } else if (def.kind === "field") {
+      descriptor = {
+        configurable: true,
+        writable: true,
+        enumerable: true
+      };
+    }
+    var element = {
+      kind: def.kind === "field" ? "field" : "method",
+      key: key,
+      placement: def.static ? "static" : def.kind === "field" ? "own" : "prototype",
+      descriptor: descriptor
+    };
+    if (def.decorators) element.decorators = def.decorators;
+    if (def.kind === "field") element.initializer = def.value;
+    return element;
+  }
+  function _coalesceGetterSetter(element, other) {
+    if (element.descriptor.get !== undefined) {
+      other.descriptor.get = element.descriptor.get;
+    } else {
+      other.descriptor.set = element.descriptor.set;
+    }
+  }
+  function _coalesceClassElements(elements) {
+    var newElements = [];
+    var isSameElement = function (other) {
+      return other.kind === "method" && other.key === element.key && other.placement === element.placement;
+    };
+    for (var i = 0; i < elements.length; i++) {
+      var element = elements[i];
+      var other;
+      if (element.kind === "method" && (other = newElements.find(isSameElement))) {
+        if (_isDataDescriptor(element.descriptor) || _isDataDescriptor(other.descriptor)) {
+          if (_hasDecorators(element) || _hasDecorators(other)) {
+            throw new ReferenceError("Duplicated methods (" + element.key + ") can't be decorated.");
+          }
+          other.descriptor = element.descriptor;
+        } else {
+          if (_hasDecorators(element)) {
+            if (_hasDecorators(other)) {
+              throw new ReferenceError("Decorators can't be placed on different accessors with for " + "the same property (" + element.key + ").");
+            }
+            other.decorators = element.decorators;
+          }
+          _coalesceGetterSetter(element, other);
+        }
+      } else {
+        newElements.push(element);
+      }
+    }
+    return newElements;
+  }
+  function _hasDecorators(element) {
+    return element.decorators && element.decorators.length;
+  }
+  function _isDataDescriptor(desc) {
+    return desc !== undefined && !(desc.value === undefined && desc.writable === undefined);
+  }
+  function _optionalCallableProperty(obj, name) {
+    var value = obj[name];
+    if (value !== undefined && typeof value !== "function") {
+      throw new TypeError("Expected '" + name + "' to be a function");
+    }
+    return value;
+  }
+  function _classPrivateMethodGet(receiver, privateSet, fn) {
+    if (!privateSet.has(receiver)) {
+      throw new TypeError("attempted to get private field on non-instance");
+    }
+    return fn;
+  }
+  function _checkPrivateRedeclaration(obj, privateCollection) {
+    if (privateCollection.has(obj)) {
+      throw new TypeError("Cannot initialize the same private elements twice on an object");
+    }
+  }
+  function _classPrivateFieldInitSpec(obj, privateMap, value) {
+    _checkPrivateRedeclaration(obj, privateMap);
+    privateMap.set(obj, value);
+  }
+  function _classPrivateMethodInitSpec(obj, privateSet) {
+    _checkPrivateRedeclaration(obj, privateSet);
+    privateSet.add(obj);
+  }
+  function _classPrivateMethodSet() {
+    throw new TypeError("attempted to reassign private method");
+  }
+  function _identity(x) {
+    return x;
+  }
+  function _nullishReceiverError(r) {
+    throw new TypeError("Cannot set property of null or undefined.");
   }
 
   class Piece extends TrixObject {
@@ -7449,7 +7034,7 @@ $\
       const attributes = {
         ...pieceJSON.attributes
       };
-      if (attributes.href && !purify_default.isValidAttribute("a", "href", attributes.href)) {
+      if (attributes.href && !purify.isValidAttribute("a", "href", attributes.href)) {
         delete attributes.href;
       }
       return new this(pieceJSON.string, attributes);
@@ -10212,16 +9797,16 @@ $\
     // Attachment editing
 
     editAttachment(attachment, options) {
-      var _this$delegate0, _this$delegate0$compo;
+      var _this$delegate10, _this$delegate10$comp;
       if (attachment === this.editingAttachment) return;
       this.stopEditingAttachment();
       this.editingAttachment = attachment;
-      return (_this$delegate0 = this.delegate) === null || _this$delegate0 === void 0 || (_this$delegate0$compo = _this$delegate0.compositionDidStartEditingAttachment) === null || _this$delegate0$compo === void 0 ? void 0 : _this$delegate0$compo.call(_this$delegate0, this.editingAttachment, options);
+      return (_this$delegate10 = this.delegate) === null || _this$delegate10 === void 0 || (_this$delegate10$comp = _this$delegate10.compositionDidStartEditingAttachment) === null || _this$delegate10$comp === void 0 ? void 0 : _this$delegate10$comp.call(_this$delegate10, this.editingAttachment, options);
     }
     stopEditingAttachment() {
-      var _this$delegate1, _this$delegate1$compo;
+      var _this$delegate11, _this$delegate11$comp;
       if (!this.editingAttachment) return;
-      (_this$delegate1 = this.delegate) === null || _this$delegate1 === void 0 || (_this$delegate1$compo = _this$delegate1.compositionDidStopEditingAttachment) === null || _this$delegate1$compo === void 0 || _this$delegate1$compo.call(_this$delegate1, this.editingAttachment);
+      (_this$delegate11 = this.delegate) === null || _this$delegate11 === void 0 || (_this$delegate11$comp = _this$delegate11.compositionDidStopEditingAttachment) === null || _this$delegate11$comp === void 0 || _this$delegate11$comp.call(_this$delegate11, this.editingAttachment);
       this.editingAttachment = null;
     }
     updateAttributesForAttachment(attributes, attachment) {
@@ -10287,12 +9872,12 @@ $\
       }
     }
     notifyDelegateOfCurrentAttributesChange() {
-      var _this$delegate10, _this$delegate10$comp;
-      return (_this$delegate10 = this.delegate) === null || _this$delegate10 === void 0 || (_this$delegate10$comp = _this$delegate10.compositionDidChangeCurrentAttributes) === null || _this$delegate10$comp === void 0 ? void 0 : _this$delegate10$comp.call(_this$delegate10, this.currentAttributes);
+      var _this$delegate12, _this$delegate12$comp;
+      return (_this$delegate12 = this.delegate) === null || _this$delegate12 === void 0 || (_this$delegate12$comp = _this$delegate12.compositionDidChangeCurrentAttributes) === null || _this$delegate12$comp === void 0 ? void 0 : _this$delegate12$comp.call(_this$delegate12, this.currentAttributes);
     }
     notifyDelegateOfInsertionAtRange(range) {
-      var _this$delegate11, _this$delegate11$comp;
-      return (_this$delegate11 = this.delegate) === null || _this$delegate11 === void 0 || (_this$delegate11$comp = _this$delegate11.compositionDidPerformInsertionAtRange) === null || _this$delegate11$comp === void 0 ? void 0 : _this$delegate11$comp.call(_this$delegate11, range);
+      var _this$delegate13, _this$delegate13$comp;
+      return (_this$delegate13 = this.delegate) === null || _this$delegate13 === void 0 || (_this$delegate13$comp = _this$delegate13.compositionDidPerformInsertionAtRange) === null || _this$delegate13$comp === void 0 ? void 0 : _this$delegate13$comp.call(_this$delegate13, range);
     }
     translateUTF16PositionFromOffset(position, offset) {
       const utf16string = this.document.toUTF16String();
@@ -11470,8 +11055,8 @@ $\
       return (_this$delegate9 = this.delegate) === null || _this$delegate9 === void 0 || (_this$delegate9$compo = _this$delegate9.compositionControllerDidRequestRemovalOfAttachment) === null || _this$delegate9$compo === void 0 ? void 0 : _this$delegate9$compo.call(_this$delegate9, attachment);
     }
     attachmentEditorDidRequestDeselectingAttachment(attachment) {
-      var _this$delegate0, _this$delegate0$compo;
-      return (_this$delegate0 = this.delegate) === null || _this$delegate0 === void 0 || (_this$delegate0$compo = _this$delegate0.compositionControllerDidRequestDeselectingAttachment) === null || _this$delegate0$compo === void 0 ? void 0 : _this$delegate0$compo.call(_this$delegate0, attachment);
+      var _this$delegate10, _this$delegate10$comp;
+      return (_this$delegate10 = this.delegate) === null || _this$delegate10 === void 0 || (_this$delegate10$comp = _this$delegate10.compositionControllerDidRequestDeselectingAttachment) === null || _this$delegate10$comp === void 0 ? void 0 : _this$delegate10$comp.call(_this$delegate10, attachment);
     }
 
     // Private
@@ -12018,10 +11603,10 @@ $\
         textAdded
       } = this.inputSummary;
       if (textAdded && textAdded !== data && textAdded.toUpperCase() === data) {
-        var _this$responder0;
+        var _this$responder10;
         const range = this.getSelectedRange();
         this.setSelectedRange([range[0], range[1] + textAdded.length]);
-        (_this$responder0 = this.responder) === null || _this$responder0 === void 0 || _this$responder0.insertString(data);
+        (_this$responder10 = this.responder) === null || _this$responder10 === void 0 || _this$responder10.insertString(data);
         this.setInputSummary({
           textAdded: data
         });
@@ -12058,7 +11643,7 @@ $\
       this.draggingPoint = null;
     },
     drop(event) {
-      var _event$dataTransfer, _this$responder1;
+      var _event$dataTransfer, _this$responder11;
       event.preventDefault();
       const files = (_event$dataTransfer = event.dataTransfer) === null || _event$dataTransfer === void 0 ? void 0 : _event$dataTransfer.files;
       const documentJSON = event.dataTransfer.getData("application/x-trix-document");
@@ -12066,27 +11651,27 @@ $\
         x: event.clientX,
         y: event.clientY
       };
-      (_this$responder1 = this.responder) === null || _this$responder1 === void 0 || _this$responder1.setLocationRangeFromPointRange(point);
+      (_this$responder11 = this.responder) === null || _this$responder11 === void 0 || _this$responder11.setLocationRangeFromPointRange(point);
       if (files !== null && files !== void 0 && files.length) {
         this.attachFiles(files);
       } else if (this.draggedRange) {
-        var _this$delegate8, _this$responder10;
+        var _this$delegate8, _this$responder12;
         (_this$delegate8 = this.delegate) === null || _this$delegate8 === void 0 || _this$delegate8.inputControllerWillMoveText();
-        (_this$responder10 = this.responder) === null || _this$responder10 === void 0 || _this$responder10.moveTextFromRange(this.draggedRange);
+        (_this$responder12 = this.responder) === null || _this$responder12 === void 0 || _this$responder12.moveTextFromRange(this.draggedRange);
         this.draggedRange = null;
         this.requestRender();
       } else if (documentJSON) {
-        var _this$responder11;
+        var _this$responder13;
         const document = Document.fromJSONString(documentJSON);
-        (_this$responder11 = this.responder) === null || _this$responder11 === void 0 || _this$responder11.insertDocument(document);
+        (_this$responder13 = this.responder) === null || _this$responder13 === void 0 || _this$responder13.insertDocument(document);
         this.requestRender();
       }
       this.draggedRange = null;
       this.draggingPoint = null;
     },
     cut(event) {
-      var _this$responder12;
-      if ((_this$responder12 = this.responder) !== null && _this$responder12 !== void 0 && _this$responder12.selectionIsExpanded()) {
+      var _this$responder14;
+      if ((_this$responder14 = this.responder) !== null && _this$responder14 !== void 0 && _this$responder14.selectionIsExpanded()) {
         var _this$delegate9;
         if (this.serializeSelectionToDataTransfer(event.clipboardData)) {
           event.preventDefault();
@@ -12099,8 +11684,8 @@ $\
       }
     },
     copy(event) {
-      var _this$responder13;
-      if ((_this$responder13 = this.responder) !== null && _this$responder13 !== void 0 && _this$responder13.selectionIsExpanded()) {
+      var _this$responder15;
+      if ((_this$responder15 = this.responder) !== null && _this$responder15 !== void 0 && _this$responder15.selectionIsExpanded()) {
         if (this.serializeSelectionToDataTransfer(event.clipboardData)) {
           event.preventDefault();
         }
@@ -12113,13 +11698,13 @@ $\
       };
       if (!clipboard || pasteEventIsCrippledSafariHTMLPaste(event)) {
         this.getPastedHTMLUsingHiddenElement(html => {
-          var _this$delegate0, _this$responder14, _this$delegate1;
+          var _this$delegate10, _this$responder16, _this$delegate11;
           paste.type = "text/html";
           paste.html = html;
-          (_this$delegate0 = this.delegate) === null || _this$delegate0 === void 0 || _this$delegate0.inputControllerWillPaste(paste);
-          (_this$responder14 = this.responder) === null || _this$responder14 === void 0 || _this$responder14.insertHTML(paste.html);
+          (_this$delegate10 = this.delegate) === null || _this$delegate10 === void 0 || _this$delegate10.inputControllerWillPaste(paste);
+          (_this$responder16 = this.responder) === null || _this$responder16 === void 0 || _this$responder16.insertHTML(paste.html);
           this.requestRender();
-          return (_this$delegate1 = this.delegate) === null || _this$delegate1 === void 0 ? void 0 : _this$delegate1.inputControllerDidPaste(paste);
+          return (_this$delegate11 = this.delegate) === null || _this$delegate11 === void 0 ? void 0 : _this$delegate11.inputControllerDidPaste(paste);
         });
         return;
       }
@@ -12127,7 +11712,7 @@ $\
       const html = clipboard.getData("text/html");
       const name = clipboard.getData("public.url-name");
       if (href) {
-        var _this$delegate10, _this$responder15, _this$delegate11;
+        var _this$delegate12, _this$responder17, _this$delegate13;
         let string;
         paste.type = "text/html";
         if (name) {
@@ -12136,49 +11721,49 @@ $\
           string = href;
         }
         paste.html = this.createLinkHTML(href, string);
-        (_this$delegate10 = this.delegate) === null || _this$delegate10 === void 0 || _this$delegate10.inputControllerWillPaste(paste);
+        (_this$delegate12 = this.delegate) === null || _this$delegate12 === void 0 || _this$delegate12.inputControllerWillPaste(paste);
         this.setInputSummary({
           textAdded: string,
           didDelete: this.selectionIsExpanded()
         });
-        (_this$responder15 = this.responder) === null || _this$responder15 === void 0 || _this$responder15.insertHTML(paste.html);
+        (_this$responder17 = this.responder) === null || _this$responder17 === void 0 || _this$responder17.insertHTML(paste.html);
         this.requestRender();
-        (_this$delegate11 = this.delegate) === null || _this$delegate11 === void 0 || _this$delegate11.inputControllerDidPaste(paste);
+        (_this$delegate13 = this.delegate) === null || _this$delegate13 === void 0 || _this$delegate13.inputControllerDidPaste(paste);
       } else if (dataTransferIsPlainText(clipboard)) {
-        var _this$delegate12, _this$responder16, _this$delegate13;
+        var _this$delegate14, _this$responder18, _this$delegate15;
         paste.type = "text/plain";
         paste.string = clipboard.getData("text/plain");
-        (_this$delegate12 = this.delegate) === null || _this$delegate12 === void 0 || _this$delegate12.inputControllerWillPaste(paste);
+        (_this$delegate14 = this.delegate) === null || _this$delegate14 === void 0 || _this$delegate14.inputControllerWillPaste(paste);
         this.setInputSummary({
           textAdded: paste.string,
           didDelete: this.selectionIsExpanded()
         });
-        (_this$responder16 = this.responder) === null || _this$responder16 === void 0 || _this$responder16.insertString(paste.string);
-        this.requestRender();
-        (_this$delegate13 = this.delegate) === null || _this$delegate13 === void 0 || _this$delegate13.inputControllerDidPaste(paste);
-      } else if (html) {
-        var _this$delegate14, _this$responder17, _this$delegate15;
-        paste.type = "text/html";
-        paste.html = html;
-        (_this$delegate14 = this.delegate) === null || _this$delegate14 === void 0 || _this$delegate14.inputControllerWillPaste(paste);
-        (_this$responder17 = this.responder) === null || _this$responder17 === void 0 || _this$responder17.insertHTML(paste.html);
+        (_this$responder18 = this.responder) === null || _this$responder18 === void 0 || _this$responder18.insertString(paste.string);
         this.requestRender();
         (_this$delegate15 = this.delegate) === null || _this$delegate15 === void 0 || _this$delegate15.inputControllerDidPaste(paste);
+      } else if (html) {
+        var _this$delegate16, _this$responder19, _this$delegate17;
+        paste.type = "text/html";
+        paste.html = html;
+        (_this$delegate16 = this.delegate) === null || _this$delegate16 === void 0 || _this$delegate16.inputControllerWillPaste(paste);
+        (_this$responder19 = this.responder) === null || _this$responder19 === void 0 || _this$responder19.insertHTML(paste.html);
+        this.requestRender();
+        (_this$delegate17 = this.delegate) === null || _this$delegate17 === void 0 || _this$delegate17.inputControllerDidPaste(paste);
       } else if (Array.from(clipboard.types).includes("Files")) {
         var _clipboard$items, _clipboard$items$getA;
         const file = (_clipboard$items = clipboard.items) === null || _clipboard$items === void 0 || (_clipboard$items = _clipboard$items[0]) === null || _clipboard$items === void 0 || (_clipboard$items$getA = _clipboard$items.getAsFile) === null || _clipboard$items$getA === void 0 ? void 0 : _clipboard$items$getA.call(_clipboard$items);
         if (file) {
-          var _this$delegate16, _this$responder18, _this$delegate17;
+          var _this$delegate18, _this$responder20, _this$delegate19;
           const extension = extensionForFile(file);
           if (!file.name && extension) {
             file.name = "pasted-file-".concat(++pastedFileCount, ".").concat(extension);
           }
           paste.type = "File";
           paste.file = file;
-          (_this$delegate16 = this.delegate) === null || _this$delegate16 === void 0 || _this$delegate16.inputControllerWillAttachFiles();
-          (_this$responder18 = this.responder) === null || _this$responder18 === void 0 || _this$responder18.insertFile(paste.file);
+          (_this$delegate18 = this.delegate) === null || _this$delegate18 === void 0 || _this$delegate18.inputControllerWillAttachFiles();
+          (_this$responder20 = this.responder) === null || _this$responder20 === void 0 || _this$responder20.insertFile(paste.file);
           this.requestRender();
-          (_this$delegate17 = this.delegate) === null || _this$delegate17 === void 0 || _this$delegate17.inputControllerDidPaste(paste);
+          (_this$delegate19 = this.delegate) === null || _this$delegate19 === void 0 || _this$delegate19.inputControllerDidPaste(paste);
         }
       }
       event.preventDefault();
@@ -12202,62 +11787,62 @@ $\
   });
   _defineProperty(Level0InputController, "keys", {
     backspace(event) {
-      var _this$delegate18;
-      (_this$delegate18 = this.delegate) === null || _this$delegate18 === void 0 || _this$delegate18.inputControllerWillPerformTyping();
+      var _this$delegate20;
+      (_this$delegate20 = this.delegate) === null || _this$delegate20 === void 0 || _this$delegate20.inputControllerWillPerformTyping();
       return this.deleteInDirection("backward", event);
     },
     delete(event) {
-      var _this$delegate19;
-      (_this$delegate19 = this.delegate) === null || _this$delegate19 === void 0 || _this$delegate19.inputControllerWillPerformTyping();
+      var _this$delegate21;
+      (_this$delegate21 = this.delegate) === null || _this$delegate21 === void 0 || _this$delegate21.inputControllerWillPerformTyping();
       return this.deleteInDirection("forward", event);
     },
     return(event) {
-      var _this$delegate20, _this$responder19;
+      var _this$delegate22, _this$responder21;
       this.setInputSummary({
         preferDocument: true
       });
-      (_this$delegate20 = this.delegate) === null || _this$delegate20 === void 0 || _this$delegate20.inputControllerWillPerformTyping();
-      return (_this$responder19 = this.responder) === null || _this$responder19 === void 0 ? void 0 : _this$responder19.insertLineBreak();
+      (_this$delegate22 = this.delegate) === null || _this$delegate22 === void 0 || _this$delegate22.inputControllerWillPerformTyping();
+      return (_this$responder21 = this.responder) === null || _this$responder21 === void 0 ? void 0 : _this$responder21.insertLineBreak();
     },
     tab(event) {
-      var _this$responder20;
-      if ((_this$responder20 = this.responder) !== null && _this$responder20 !== void 0 && _this$responder20.canIncreaseNestingLevel()) {
-        var _this$responder21;
-        (_this$responder21 = this.responder) === null || _this$responder21 === void 0 || _this$responder21.increaseNestingLevel();
+      var _this$responder22;
+      if ((_this$responder22 = this.responder) !== null && _this$responder22 !== void 0 && _this$responder22.canIncreaseNestingLevel()) {
+        var _this$responder23;
+        (_this$responder23 = this.responder) === null || _this$responder23 === void 0 || _this$responder23.increaseNestingLevel();
         this.requestRender();
         event.preventDefault();
       }
     },
     left(event) {
       if (this.selectionIsInCursorTarget()) {
-        var _this$responder22;
+        var _this$responder24;
         event.preventDefault();
-        return (_this$responder22 = this.responder) === null || _this$responder22 === void 0 ? void 0 : _this$responder22.moveCursorInDirection("backward");
+        return (_this$responder24 = this.responder) === null || _this$responder24 === void 0 ? void 0 : _this$responder24.moveCursorInDirection("backward");
       }
     },
     right(event) {
       if (this.selectionIsInCursorTarget()) {
-        var _this$responder23;
+        var _this$responder25;
         event.preventDefault();
-        return (_this$responder23 = this.responder) === null || _this$responder23 === void 0 ? void 0 : _this$responder23.moveCursorInDirection("forward");
+        return (_this$responder25 = this.responder) === null || _this$responder25 === void 0 ? void 0 : _this$responder25.moveCursorInDirection("forward");
       }
     },
     control: {
       d(event) {
-        var _this$delegate21;
-        (_this$delegate21 = this.delegate) === null || _this$delegate21 === void 0 || _this$delegate21.inputControllerWillPerformTyping();
+        var _this$delegate23;
+        (_this$delegate23 = this.delegate) === null || _this$delegate23 === void 0 || _this$delegate23.inputControllerWillPerformTyping();
         return this.deleteInDirection("forward", event);
       },
       h(event) {
-        var _this$delegate22;
-        (_this$delegate22 = this.delegate) === null || _this$delegate22 === void 0 || _this$delegate22.inputControllerWillPerformTyping();
+        var _this$delegate24;
+        (_this$delegate24 = this.delegate) === null || _this$delegate24 === void 0 || _this$delegate24.inputControllerWillPerformTyping();
         return this.deleteInDirection("backward", event);
       },
       o(event) {
-        var _this$delegate23, _this$responder24;
+        var _this$delegate25, _this$responder26;
         event.preventDefault();
-        (_this$delegate23 = this.delegate) === null || _this$delegate23 === void 0 || _this$delegate23.inputControllerWillPerformTyping();
-        (_this$responder24 = this.responder) === null || _this$responder24 === void 0 || _this$responder24.insertString("\n", {
+        (_this$delegate25 = this.delegate) === null || _this$delegate25 === void 0 || _this$delegate25.inputControllerWillPerformTyping();
+        (_this$responder26 = this.responder) === null || _this$responder26 === void 0 || _this$responder26.insertString("\n", {
           updatePosition: false
         });
         return this.requestRender();
@@ -12265,17 +11850,17 @@ $\
     },
     shift: {
       return(event) {
-        var _this$delegate24, _this$responder25;
-        (_this$delegate24 = this.delegate) === null || _this$delegate24 === void 0 || _this$delegate24.inputControllerWillPerformTyping();
-        (_this$responder25 = this.responder) === null || _this$responder25 === void 0 || _this$responder25.insertString("\n");
+        var _this$delegate26, _this$responder27;
+        (_this$delegate26 = this.delegate) === null || _this$delegate26 === void 0 || _this$delegate26.inputControllerWillPerformTyping();
+        (_this$responder27 = this.responder) === null || _this$responder27 === void 0 || _this$responder27.insertString("\n");
         this.requestRender();
         event.preventDefault();
       },
       tab(event) {
-        var _this$responder26;
-        if ((_this$responder26 = this.responder) !== null && _this$responder26 !== void 0 && _this$responder26.canDecreaseNestingLevel()) {
-          var _this$responder27;
-          (_this$responder27 = this.responder) === null || _this$responder27 === void 0 || _this$responder27.decreaseNestingLevel();
+        var _this$responder28;
+        if ((_this$responder28 = this.responder) !== null && _this$responder28 !== void 0 && _this$responder28.canDecreaseNestingLevel()) {
+          var _this$responder29;
+          (_this$responder29 = this.responder) === null || _this$responder29 === void 0 || _this$responder29.decreaseNestingLevel();
           this.requestRender();
           event.preventDefault();
         }
@@ -12295,20 +11880,20 @@ $\
     },
     alt: {
       backspace(event) {
-        var _this$delegate25;
+        var _this$delegate27;
         this.setInputSummary({
           preferDocument: false
         });
-        return (_this$delegate25 = this.delegate) === null || _this$delegate25 === void 0 ? void 0 : _this$delegate25.inputControllerWillPerformTyping();
+        return (_this$delegate27 = this.delegate) === null || _this$delegate27 === void 0 ? void 0 : _this$delegate27.inputControllerWillPerformTyping();
       }
     },
     meta: {
       backspace(event) {
-        var _this$delegate26;
+        var _this$delegate28;
         this.setInputSummary({
           preferDocument: false
         });
-        return (_this$delegate26 = this.delegate) === null || _this$delegate26 === void 0 ? void 0 : _this$delegate26.inputControllerWillPerformTyping();
+        return (_this$delegate28 = this.delegate) === null || _this$delegate28 === void 0 ? void 0 : _this$delegate28.inputControllerWillPerformTyping();
       }
     }
   });
@@ -12612,7 +12197,7 @@ $\
 
         // https://bugs.chromium.org/p/chromium/issues/detail?id=934448
       } else if (pasteEventHasPlainTextOnly(event)) {
-        var _this$delegate9, _this$responder6, _this$delegate0;
+        var _this$delegate9, _this$responder6, _this$delegate10;
         event.preventDefault();
         paste = {
           type: "text/plain",
@@ -12621,20 +12206,20 @@ $\
         (_this$delegate9 = this.delegate) === null || _this$delegate9 === void 0 || _this$delegate9.inputControllerWillPaste(paste);
         (_this$responder6 = this.responder) === null || _this$responder6 === void 0 || _this$responder6.insertString(paste.string);
         this.render();
-        return (_this$delegate0 = this.delegate) === null || _this$delegate0 === void 0 ? void 0 : _this$delegate0.inputControllerDidPaste(paste);
+        return (_this$delegate10 = this.delegate) === null || _this$delegate10 === void 0 ? void 0 : _this$delegate10.inputControllerDidPaste(paste);
 
         // https://bugs.webkit.org/show_bug.cgi?id=196702
       } else if (href) {
-        var _this$delegate1, _this$responder7, _this$delegate10;
+        var _this$delegate11, _this$responder7, _this$delegate12;
         event.preventDefault();
         paste = {
           type: "text/html",
           html: this.createLinkHTML(href)
         };
-        (_this$delegate1 = this.delegate) === null || _this$delegate1 === void 0 || _this$delegate1.inputControllerWillPaste(paste);
+        (_this$delegate11 = this.delegate) === null || _this$delegate11 === void 0 || _this$delegate11.inputControllerWillPaste(paste);
         (_this$responder7 = this.responder) === null || _this$responder7 === void 0 || _this$responder7.insertHTML(paste.html);
         this.render();
-        return (_this$delegate10 = this.delegate) === null || _this$delegate10 === void 0 ? void 0 : _this$delegate10.inputControllerDidPaste(paste);
+        return (_this$delegate12 = this.delegate) === null || _this$delegate12 === void 0 ? void 0 : _this$delegate12.inputControllerDidPaste(paste);
       }
     },
     beforeinput(event) {
@@ -12674,9 +12259,9 @@ $\
         event.preventDefault();
         const point = pointFromEvent(event);
         if (!objectsAreEqual(point, this.dragging.point)) {
-          var _this$responder0;
+          var _this$responder10;
           this.dragging.point = point;
-          return (_this$responder0 = this.responder) === null || _this$responder0 === void 0 ? void 0 : _this$responder0.setLocationRangeFromPointRange(point);
+          return (_this$responder10 = this.responder) === null || _this$responder10 === void 0 ? void 0 : _this$responder10.setLocationRangeFromPointRange(point);
         }
       } else if (dragEventHasFiles(event)) {
         event.preventDefault();
@@ -12684,24 +12269,24 @@ $\
     },
     drop(event) {
       if (this.dragging) {
-        var _this$delegate11, _this$responder1;
+        var _this$delegate13, _this$responder11;
         event.preventDefault();
-        (_this$delegate11 = this.delegate) === null || _this$delegate11 === void 0 || _this$delegate11.inputControllerWillMoveText();
-        (_this$responder1 = this.responder) === null || _this$responder1 === void 0 || _this$responder1.moveTextFromRange(this.dragging.range);
+        (_this$delegate13 = this.delegate) === null || _this$delegate13 === void 0 || _this$delegate13.inputControllerWillMoveText();
+        (_this$responder11 = this.responder) === null || _this$responder11 === void 0 || _this$responder11.moveTextFromRange(this.dragging.range);
         this.dragging = null;
         return this.scheduleRender();
       } else if (dragEventHasFiles(event)) {
-        var _this$responder10;
+        var _this$responder12;
         event.preventDefault();
         const point = pointFromEvent(event);
-        (_this$responder10 = this.responder) === null || _this$responder10 === void 0 || _this$responder10.setLocationRangeFromPointRange(point);
+        (_this$responder12 = this.responder) === null || _this$responder12 === void 0 || _this$responder12.setLocationRangeFromPointRange(point);
         return this.attachFiles(event.dataTransfer.files);
       }
     },
     dragend() {
       if (this.dragging) {
-        var _this$responder11;
-        (_this$responder11 = this.responder) === null || _this$responder11 === void 0 || _this$responder11.setSelectedRange(this.dragging.range);
+        var _this$responder13;
+        (_this$responder13 = this.responder) === null || _this$responder13 === void 0 || _this$responder13.setSelectedRange(this.dragging.range);
         this.dragging = null;
       }
     },
@@ -12714,46 +12299,46 @@ $\
   });
   _defineProperty(Level2InputController, "keys", {
     ArrowLeft() {
-      var _this$responder12;
-      if ((_this$responder12 = this.responder) !== null && _this$responder12 !== void 0 && _this$responder12.shouldManageMovingCursorInDirection("backward")) {
-        var _this$responder13;
+      var _this$responder14;
+      if ((_this$responder14 = this.responder) !== null && _this$responder14 !== void 0 && _this$responder14.shouldManageMovingCursorInDirection("backward")) {
+        var _this$responder15;
         this.event.preventDefault();
-        return (_this$responder13 = this.responder) === null || _this$responder13 === void 0 ? void 0 : _this$responder13.moveCursorInDirection("backward");
+        return (_this$responder15 = this.responder) === null || _this$responder15 === void 0 ? void 0 : _this$responder15.moveCursorInDirection("backward");
       }
     },
     ArrowRight() {
-      var _this$responder14;
-      if ((_this$responder14 = this.responder) !== null && _this$responder14 !== void 0 && _this$responder14.shouldManageMovingCursorInDirection("forward")) {
-        var _this$responder15;
+      var _this$responder16;
+      if ((_this$responder16 = this.responder) !== null && _this$responder16 !== void 0 && _this$responder16.shouldManageMovingCursorInDirection("forward")) {
+        var _this$responder17;
         this.event.preventDefault();
-        return (_this$responder15 = this.responder) === null || _this$responder15 === void 0 ? void 0 : _this$responder15.moveCursorInDirection("forward");
+        return (_this$responder17 = this.responder) === null || _this$responder17 === void 0 ? void 0 : _this$responder17.moveCursorInDirection("forward");
       }
     },
     Backspace() {
-      var _this$responder16;
-      if ((_this$responder16 = this.responder) !== null && _this$responder16 !== void 0 && _this$responder16.shouldManageDeletingInDirection("backward")) {
-        var _this$delegate12, _this$responder17;
+      var _this$responder18;
+      if ((_this$responder18 = this.responder) !== null && _this$responder18 !== void 0 && _this$responder18.shouldManageDeletingInDirection("backward")) {
+        var _this$delegate14, _this$responder19;
         this.event.preventDefault();
-        (_this$delegate12 = this.delegate) === null || _this$delegate12 === void 0 || _this$delegate12.inputControllerWillPerformTyping();
-        (_this$responder17 = this.responder) === null || _this$responder17 === void 0 || _this$responder17.deleteInDirection("backward");
+        (_this$delegate14 = this.delegate) === null || _this$delegate14 === void 0 || _this$delegate14.inputControllerWillPerformTyping();
+        (_this$responder19 = this.responder) === null || _this$responder19 === void 0 || _this$responder19.deleteInDirection("backward");
         return this.render();
       }
     },
     Tab() {
-      var _this$responder18;
-      if ((_this$responder18 = this.responder) !== null && _this$responder18 !== void 0 && _this$responder18.canIncreaseNestingLevel()) {
-        var _this$responder19;
+      var _this$responder20;
+      if ((_this$responder20 = this.responder) !== null && _this$responder20 !== void 0 && _this$responder20.canIncreaseNestingLevel()) {
+        var _this$responder21;
         this.event.preventDefault();
-        (_this$responder19 = this.responder) === null || _this$responder19 === void 0 || _this$responder19.increaseNestingLevel();
+        (_this$responder21 = this.responder) === null || _this$responder21 === void 0 || _this$responder21.increaseNestingLevel();
         return this.render();
       }
     },
     "Tab+Shift"() {
-      var _this$responder20;
-      if ((_this$responder20 = this.responder) !== null && _this$responder20 !== void 0 && _this$responder20.canDecreaseNestingLevel()) {
-        var _this$responder21;
+      var _this$responder22;
+      if ((_this$responder22 = this.responder) !== null && _this$responder22 !== void 0 && _this$responder22.canDecreaseNestingLevel()) {
+        var _this$responder23;
         this.event.preventDefault();
-        (_this$responder21 = this.responder) === null || _this$responder21 === void 0 || _this$responder21.decreaseNestingLevel();
+        (_this$responder23 = this.responder) === null || _this$responder23 === void 0 || _this$responder23.decreaseNestingLevel();
         return this.render();
       }
     }
@@ -12770,8 +12355,8 @@ $\
     deleteByDrag() {
       this.event.preventDefault();
       return this.withTargetDOMRange(function () {
-        var _this$responder22;
-        this.deleteByDragRange = (_this$responder22 = this.responder) === null || _this$responder22 === void 0 ? void 0 : _this$responder22.getSelectedRange();
+        var _this$responder24;
+        this.deleteByDragRange = (_this$responder24 = this.responder) === null || _this$responder24 === void 0 ? void 0 : _this$responder24.getSelectedRange();
       });
     },
     deleteCompositionText() {
@@ -12822,11 +12407,11 @@ $\
       return this.activateAttributeIfSupported("font", this.event.data);
     },
     formatIndent() {
-      var _this$responder23;
-      if ((_this$responder23 = this.responder) !== null && _this$responder23 !== void 0 && _this$responder23.canIncreaseNestingLevel()) {
+      var _this$responder25;
+      if ((_this$responder25 = this.responder) !== null && _this$responder25 !== void 0 && _this$responder25.canIncreaseNestingLevel()) {
         return this.withTargetDOMRange(function () {
-          var _this$responder24;
-          return (_this$responder24 = this.responder) === null || _this$responder24 === void 0 ? void 0 : _this$responder24.increaseNestingLevel();
+          var _this$responder26;
+          return (_this$responder26 = this.responder) === null || _this$responder26 === void 0 ? void 0 : _this$responder26.increaseNestingLevel();
         });
       }
     },
@@ -12846,19 +12431,19 @@ $\
       return this.toggleAttributeIfSupported("justifyRight");
     },
     formatOutdent() {
-      var _this$responder25;
-      if ((_this$responder25 = this.responder) !== null && _this$responder25 !== void 0 && _this$responder25.canDecreaseNestingLevel()) {
+      var _this$responder27;
+      if ((_this$responder27 = this.responder) !== null && _this$responder27 !== void 0 && _this$responder27.canDecreaseNestingLevel()) {
         return this.withTargetDOMRange(function () {
-          var _this$responder26;
-          return (_this$responder26 = this.responder) === null || _this$responder26 === void 0 ? void 0 : _this$responder26.decreaseNestingLevel();
+          var _this$responder28;
+          return (_this$responder28 = this.responder) === null || _this$responder28 === void 0 ? void 0 : _this$responder28.decreaseNestingLevel();
         });
       }
     },
     formatRemove() {
       this.withTargetDOMRange(function () {
-        for (const attributeName in (_this$responder27 = this.responder) === null || _this$responder27 === void 0 ? void 0 : _this$responder27.getCurrentAttributes()) {
-          var _this$responder27, _this$responder28;
-          (_this$responder28 = this.responder) === null || _this$responder28 === void 0 || _this$responder28.removeCurrentAttribute(attributeName);
+        for (const attributeName in (_this$responder29 = this.responder) === null || _this$responder29 === void 0 ? void 0 : _this$responder29.getCurrentAttributes()) {
+          var _this$responder29, _this$responder30;
+          (_this$responder30 = this.responder) === null || _this$responder30 === void 0 || _this$responder30.removeCurrentAttribute(attributeName);
         }
       });
     },
@@ -12881,12 +12466,12 @@ $\
       return this.toggleAttributeIfSupported("underline");
     },
     historyRedo() {
-      var _this$delegate13;
-      return (_this$delegate13 = this.delegate) === null || _this$delegate13 === void 0 ? void 0 : _this$delegate13.inputControllerWillPerformRedo();
+      var _this$delegate15;
+      return (_this$delegate15 = this.delegate) === null || _this$delegate15 === void 0 ? void 0 : _this$delegate15.inputControllerWillPerformRedo();
     },
     historyUndo() {
-      var _this$delegate14;
-      return (_this$delegate14 = this.delegate) === null || _this$delegate14 === void 0 ? void 0 : _this$delegate14.inputControllerWillPerformUndo();
+      var _this$delegate16;
+      return (_this$delegate16 = this.delegate) === null || _this$delegate16 === void 0 ? void 0 : _this$delegate16.inputControllerWillPerformUndo();
     },
     insertCompositionText() {
       this.composing = true;
@@ -12899,12 +12484,12 @@ $\
     insertFromDrop() {
       const range = this.deleteByDragRange;
       if (range) {
-        var _this$delegate15;
+        var _this$delegate17;
         this.deleteByDragRange = null;
-        (_this$delegate15 = this.delegate) === null || _this$delegate15 === void 0 || _this$delegate15.inputControllerWillMoveText();
+        (_this$delegate17 = this.delegate) === null || _this$delegate17 === void 0 || _this$delegate17.inputControllerWillMoveText();
         return this.withTargetDOMRange(function () {
-          var _this$responder29;
-          return (_this$responder29 = this.responder) === null || _this$responder29 === void 0 ? void 0 : _this$responder29.moveTextFromRange(range);
+          var _this$responder31;
+          return (_this$responder31 = this.responder) === null || _this$responder31 === void 0 ? void 0 : _this$responder31.moveTextFromRange(range);
         });
       }
     },
@@ -12918,7 +12503,7 @@ $\
       const href = dataTransfer.getData("URL");
       const html = dataTransfer.getData("text/html");
       if (href) {
-        var _this$delegate16;
+        var _this$delegate18;
         let string;
         this.event.preventDefault();
         paste.type = "text/html";
@@ -12929,55 +12514,55 @@ $\
           string = href;
         }
         paste.html = this.createLinkHTML(href, string);
-        (_this$delegate16 = this.delegate) === null || _this$delegate16 === void 0 || _this$delegate16.inputControllerWillPaste(paste);
-        this.withTargetDOMRange(function () {
-          var _this$responder30;
-          return (_this$responder30 = this.responder) === null || _this$responder30 === void 0 ? void 0 : _this$responder30.insertHTML(paste.html);
-        });
-        this.afterRender = () => {
-          var _this$delegate17;
-          return (_this$delegate17 = this.delegate) === null || _this$delegate17 === void 0 ? void 0 : _this$delegate17.inputControllerDidPaste(paste);
-        };
-      } else if (dataTransferIsPlainText(dataTransfer)) {
-        var _this$delegate18;
-        paste.type = "text/plain";
-        paste.string = dataTransfer.getData("text/plain");
         (_this$delegate18 = this.delegate) === null || _this$delegate18 === void 0 || _this$delegate18.inputControllerWillPaste(paste);
         this.withTargetDOMRange(function () {
-          var _this$responder31;
-          return (_this$responder31 = this.responder) === null || _this$responder31 === void 0 ? void 0 : _this$responder31.insertString(paste.string);
+          var _this$responder32;
+          return (_this$responder32 = this.responder) === null || _this$responder32 === void 0 ? void 0 : _this$responder32.insertHTML(paste.html);
         });
         this.afterRender = () => {
           var _this$delegate19;
           return (_this$delegate19 = this.delegate) === null || _this$delegate19 === void 0 ? void 0 : _this$delegate19.inputControllerDidPaste(paste);
         };
-      } else if (processableFilePaste(this.event)) {
+      } else if (dataTransferIsPlainText(dataTransfer)) {
         var _this$delegate20;
-        this.event.preventDefault();
-        paste.type = "File";
-        paste.file = dataTransfer.files[0];
+        paste.type = "text/plain";
+        paste.string = dataTransfer.getData("text/plain");
         (_this$delegate20 = this.delegate) === null || _this$delegate20 === void 0 || _this$delegate20.inputControllerWillPaste(paste);
         this.withTargetDOMRange(function () {
-          var _this$responder32;
-          return (_this$responder32 = this.responder) === null || _this$responder32 === void 0 ? void 0 : _this$responder32.insertFile(paste.file);
+          var _this$responder33;
+          return (_this$responder33 = this.responder) === null || _this$responder33 === void 0 ? void 0 : _this$responder33.insertString(paste.string);
         });
         this.afterRender = () => {
           var _this$delegate21;
           return (_this$delegate21 = this.delegate) === null || _this$delegate21 === void 0 ? void 0 : _this$delegate21.inputControllerDidPaste(paste);
         };
-      } else if (html) {
+      } else if (processableFilePaste(this.event)) {
         var _this$delegate22;
         this.event.preventDefault();
-        paste.type = "text/html";
-        paste.html = html;
+        paste.type = "File";
+        paste.file = dataTransfer.files[0];
         (_this$delegate22 = this.delegate) === null || _this$delegate22 === void 0 || _this$delegate22.inputControllerWillPaste(paste);
         this.withTargetDOMRange(function () {
-          var _this$responder33;
-          return (_this$responder33 = this.responder) === null || _this$responder33 === void 0 ? void 0 : _this$responder33.insertHTML(paste.html);
+          var _this$responder34;
+          return (_this$responder34 = this.responder) === null || _this$responder34 === void 0 ? void 0 : _this$responder34.insertFile(paste.file);
         });
         this.afterRender = () => {
           var _this$delegate23;
           return (_this$delegate23 = this.delegate) === null || _this$delegate23 === void 0 ? void 0 : _this$delegate23.inputControllerDidPaste(paste);
+        };
+      } else if (html) {
+        var _this$delegate24;
+        this.event.preventDefault();
+        paste.type = "text/html";
+        paste.html = html;
+        (_this$delegate24 = this.delegate) === null || _this$delegate24 === void 0 || _this$delegate24.inputControllerWillPaste(paste);
+        this.withTargetDOMRange(function () {
+          var _this$responder35;
+          return (_this$responder35 = this.responder) === null || _this$responder35 === void 0 ? void 0 : _this$responder35.insertHTML(paste.html);
+        });
+        this.afterRender = () => {
+          var _this$delegate25;
+          return (_this$delegate25 = this.delegate) === null || _this$delegate25 === void 0 ? void 0 : _this$delegate25.inputControllerDidPaste(paste);
         };
       }
     },
@@ -12994,11 +12579,11 @@ $\
       return this.toggleAttributeIfSupported("number");
     },
     insertParagraph() {
-      var _this$delegate24;
-      (_this$delegate24 = this.delegate) === null || _this$delegate24 === void 0 || _this$delegate24.inputControllerWillPerformTyping();
+      var _this$delegate26;
+      (_this$delegate26 = this.delegate) === null || _this$delegate26 === void 0 || _this$delegate26.inputControllerWillPerformTyping();
       return this.withTargetDOMRange(function () {
-        var _this$responder34;
-        return (_this$responder34 = this.responder) === null || _this$responder34 === void 0 ? void 0 : _this$responder34.insertLineBreak();
+        var _this$responder36;
+        return (_this$responder36 = this.responder) === null || _this$responder36 === void 0 ? void 0 : _this$responder36.insertLineBreak();
       });
     },
     insertReplacementText() {
@@ -13281,7 +12866,7 @@ $\
     }
     isSafeAttribute(input) {
       if (input.hasAttribute("data-trix-validate-href")) {
-        return purify_default.isValidAttribute("a", "href", input.value);
+        return purify.isValidAttribute("a", "href", input.value);
       } else {
         return true;
       }

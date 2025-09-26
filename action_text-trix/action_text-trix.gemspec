@@ -16,6 +16,8 @@ Gem::Specification.new do |spec|
 
   spec.files = [
     "LICENSE",
+    "app/assets/javascripts/trix/actiontext.esm.js",
+    "app/assets/javascripts/trix/actiontext.esm.min.js",
     "app/assets/javascripts/trix.js",
     "app/assets/stylesheets/trix.css",
     "lib/action_text/trix.rb",

@@ -7,8 +7,8 @@
   "style": "dist/trix.css",
   "files": [
     "dist/*.css",
-    "dist/*.js",
-    "dist/*.map",
+    "dist/**/*.js",
+    "dist/**/*.map",
     "src/{inspector,trix}/*.js"
   ],
   "repository": {
@@ -82,5 +82,13 @@
   },
   "engines": {
     "node": ">= 18"
+  },
+  "peerDependencies": {
+    "@rails/actiontext": "^8.1.100"
+  },
+  "peerDependenciesMeta": {
+    "@rails/actiontext": {
+      "optional": true
+    }
   }
 }
