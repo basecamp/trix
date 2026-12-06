@@ -1,79 +1,63 @@
 #!/usr/bin/env bash
 set -eo pipefail
 
-# Use binstubs. Work from the root dir.
 app_root="$( cd "$(dirname "$0")/.."; pwd )"
+cd "$app_root"
 
-# Prefer bin/ executables
-export PATH="$app_root/bin:$PATH"
-
+exec 4>&1
 if [ "$1" = "-v" ]; then
   exec 3>&1
 else
   exec 3>/dev/null
-  exec 4>&1
   trap 'echo "Setup failed - run \`bin/setup -v\` to see the error output" >&4' ERR
 fi
 
-brew_install_missing() {
-  if which brew > /dev/null; then
-    if ! which "$1" > /dev/null; then
-      echo " -- Installing Homebrew package: $@"
-      brew reinstall "$@"
-    fi
+install_missing() {
+  if which "$1" > /dev/null 2>&1; then
+    return 0
+  elif which brew > /dev/null 2>&1; then
+    echo " -- Installing Homebrew package: $1"
+    brew install "$1"
+  elif which pacman > /dev/null 2>&1; then
+    echo " -- Installing pacman package: $1"
+    sudo pacman -S --noconfirm "$1"
   else
-    return 1
+    abort "Can't find or install $1. Install it manually."
   fi
 }
 
 abort() {
-  echo "$@"
+  echo "$@" >&4
   return 2
 }
 
 echo "--- Installing GitHub Actions linting tools"
 {
   for tool in actionlint shellcheck zizmor; do
-    if ! which "$tool" > /dev/null; then
-      brew_install_missing "$tool" || abort "Can't find or install $tool. Install it manually."
-    fi
+    install_missing "$tool"
   done
-} >&3 2>&1
-
-echo "--- Installing Ruby gems"
-{
-  if which rbenv > /dev/null; then
-    rbenv install --skip-existing
-  else
-    if ! which ruby > /dev/null; then
-      brew_install_missing ruby || abort "Can't find or install Ruby. Install it from https://www.ruby-lang.org or with https://github.com/rbenv/rbenv"
-    fi
-  fi
-  gem list -i bundler >/dev/null 2>&1 || gem install bundler
-  bundle check || bundle install
 } >&3 2>&1
 
 echo "--- Installing npm modules"
 {
-  if ! which npm > /dev/null; then
-    brew_install_missing "npm" || abort "Can't find or install npm. Install it from https://nodejs.org"
-  fi
-  npm install
+  which node > /dev/null || abort "Can't find node. Install the version in .node-version from https://nodejs.org"
+  which yarn > /dev/null || abort "Can't find yarn. Install it with \`npm install -g yarn\`"
+  yarn install --frozen-lockfile
 } >&3 2>&1
 
-if [ -d "$HOME/.pow" ]; then
-  echo "--- Setting up Pow"
-  { ln -nfs "$app_root" "$HOME/.pow/trix"
-    mkdir -p tmp
-    touch tmp/restart.txt
-  } >&3 2>&1
-fi
+echo "--- Installing Playwright browsers"
+{
+  npx playwright install chromium
+} >&3 2>&1
+
+echo "--- Installing Ruby gems"
+(
+  which ruby > /dev/null || abort "Can't find Ruby. Install it from https://www.ruby-lang.org"
+  cd action_text-trix
+  bundle check || bundle install
+) >&3 2>&1
 
 echo
 echo "Done!"
-if [ -L "$HOME/.pow/trix" ]; then
-  echo " * Open http://trix.dev to develop in-browser"
-else
-  echo " * Run \`bin/rackup\` to develop in-browser"
-fi
-echo " * Run \`bin/blade build\` to build Trix"
+echo " * Run \`yarn start\` to develop in-browser"
+echo " * Run \`bin/ci\` to run the linters and all tests"
