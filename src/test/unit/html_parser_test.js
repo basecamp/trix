@@ -296,6 +296,15 @@ testGroup("HTMLParser", () => {
     assert.documentHTMLEqual(HTMLParser.parse(html).getDocument(), expectedHTML)
   })
 
+  test("does not read attachment attributes from behind a __proto__ key", () => {
+    const json = "{\"contentType\":\"text/html\",\"__proto__\":{\"content\":\"<p>hidden</p>\",\"url\":\"https://example.com/hidden\"}}"
+    const html = `<div data-trix-attachment='${json}'></div>`
+    const [ attachment ] = HTMLParser.parse(html).getDocument().getAttachments()
+
+    assert.notOk(attachment.getContent())
+    assert.notOk(attachment.getURL())
+  })
+
   test("parses attachments whose content contains markup when sanitizing for XML", () => {
     const attachment = JSON.stringify({ contentType: "text/html", content: "<style>p { color: red; }</style><p>a</p>" })
     const html = `<div data-trix-attachment='${attachment}'></div>`
