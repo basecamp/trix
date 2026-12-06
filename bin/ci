@@ -1,18 +1,6 @@
 #!/usr/bin/env bash
 set -e
 
-if [ -n "$CI" ]; then
-  echo "GITHUB_WORKFLOW: $GITHUB_WORKFLOW"
-  echo "GITHUB_RUN_NUMBER: $GITHUB_RUN_NUMBER"
-  echo "GITHUB_RUN_ID: $GITHUB_RUN_ID"
-  echo "GITHUB_ACTOR: $GITHUB_ACTOR"
-  echo "GITHUB_EVENT_NAME: $GITHUB_EVENT_NAME"
-  echo "GITHUB_SHA: $GITHUB_SHA"
-  echo "GITHUB_REF: $GITHUB_REF"
-  echo "GITHUB_HEAD_REF: $GITHUB_HEAD_REF"
-  echo "GITHUB_BASE_REF: $GITHUB_BASE_REF"
-fi
-
 # Lint GitHub Actions workflows
 if command -v actionlint &> /dev/null; then
   actionlint
@@ -22,3 +10,5 @@ if command -v zizmor &> /dev/null; then
 fi
 
 yarn test
+
+(cd action_text-trix && bin/rails test:all)
