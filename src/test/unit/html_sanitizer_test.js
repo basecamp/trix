@@ -189,6 +189,55 @@ testGroup("HTMLSanitizer", () => {
     assert.equal(figure.getAttribute("data-trix-attachment"), "{\"x:}<")
     assert.equal(figure.getAttribute("data-trix-attributes"), "<>")
   })
+
+  testGroup("template content", () => {
+    const sanitizeInTemplate = (inner) =>
+      HTMLSanitizer.sanitize(`<div><template>${inner}</template></div>`).body
+
+    const countInTemplates = (body, selector) =>
+      Array.from(body.querySelectorAll("template"))
+        .reduce((count, template) => count + template.content.querySelectorAll(selector).length, 0)
+
+    test("removes forbidden elements inside template content", () => {
+      const body = sanitizeInTemplate("<form action=\"/steal\" method=\"post\"><input name=\"a\"></form>")
+      assert.equal(countInTemplates(body, "form"), 0, "a <form> inside a <template> must be removed")
+    })
+
+    test("removes forbidden elements inside nested template content", () => {
+      const body = sanitizeInTemplate("<template><form action=\"/steal\" method=\"post\"></form></template>")
+      const innerTemplate = body.querySelector("template").content.querySelector("template")
+
+      assert.ok(innerTemplate, "the inner <template> should survive")
+      assert.equal(innerTemplate.content.querySelectorAll("form").length, 0, "a <form> inside a nested <template> must be removed")
+    })
+
+    test("strips disallowed attributes inside template content", () => {
+      const body = sanitizeInTemplate("<div id=\"keep-me\" onclick=\"pwn()\">text</div>")
+      const div = body.querySelector("template").content.querySelector("div")
+
+      assert.ok(div, "the <div> itself should survive")
+      assert.notOk(div.hasAttribute("id"), "id is not in allowedAttributes and must be stripped")
+      assert.notOk(div.hasAttribute("onclick"), "onclick must be stripped")
+    })
+
+    test("still removes a forbidden element at the top level", () => {
+      const body = HTMLSanitizer.sanitize("<form action=\"/steal\" method=\"post\"></form>").body
+      assert.equal(body.querySelectorAll("form").length, 0)
+    })
+
+    test("still removes a script inside template content", () => {
+      const body = sanitizeInTemplate("<script>window.pwned = true</script>")
+      assert.equal(countInTemplates(body, "script"), 0)
+    })
+
+    test("leaves permitted content inside a template alone", () => {
+      const body = sanitizeInTemplate("<table><tbody><tr><td>cell</td></tr></tbody></table><a href=\"https://example.com/\">link</a>")
+
+      assert.equal(countInTemplates(body, "table"), 1, "a table must survive")
+      assert.equal(countInTemplates(body, "a[href^=\"https:\"]"), 1, "an https link must survive")
+    })
+  })
+
 })
 
 const withDOMPurifyConfig = (attrConfig = {}, fn) => {
