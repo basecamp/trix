@@ -103,11 +103,18 @@ jobs:
         # and the request body fails to serialize. Rails' own CI runs only `rake actiontext`
         # (no system tests), so upstream doesn't see it. Keep json 2.x here until the helper
         # or selenium-webdriver stops mixing key types.
+        #
+        # Capybara 3.40.0 resets the session by clearing storage for the origin "*", which
+        # Chrome 158 rejects, so every system test errors in teardown. Use the fix from
+        # Capybara's master branch until it is released:
+        # https://github.com/teamcapybara/capybara/issues/2865
         run: |
           cd rails
           yarn install --frozen-lockfile
           bundle remove json
           bundle add json --version "~> 2.21"
+          bundle remove capybara
+          bundle add capybara --git https://github.com/teamcapybara/capybara --ref 0a1a87bbcee0b1380e3aa547cabc062e35946fdb
           bundle add action_text-trix --path ".."
           bundle show --paths action_text-trix
       - name: Action Text tests
