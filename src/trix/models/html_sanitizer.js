@@ -40,8 +40,7 @@ const DEFAULT_ALLOWED_ATTRIBUTES = "style href src width height language class".
 const DEFAULT_FORBIDDEN_PROTOCOLS = "javascript:".split(" ")
 // A <style> element in sanitized content applies its rules to the whole document, so
 // attachment content carrying one can exfiltrate data from the page it renders in through
-// attribute-selector CSS. It's forbidden like <script>. HTMLParser opts back out: it reads
-// pasted stylesheets through getComputedStyle and never emits the <style> as content.
+// attribute-selector CSS. It's forbidden like <script>.
 export const DEFAULT_FORBIDDEN_ELEMENTS = "script iframe form noscript style".split(" ")
 
 export default class HTMLSanitizer extends BasicObject {
