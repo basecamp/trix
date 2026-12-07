@@ -161,8 +161,35 @@ testGroup("HTMLParser", () => {
   test("parses entire HTML document", () => {
     const html =
       "<html><head><style>.bold {font-weight: bold}</style></head><body><span class=\"bold\">abc</span></body></html>"
-    const expectedHTML = "<div><!--block--><strong>abc</strong></div>"
+    const expectedHTML = "<div><!--block-->abc</div>"
     assert.documentHTMLEqual(HTMLParser.parse(html).getDocument(), expectedHTML)
+  })
+
+  test("does not apply a parsed stylesheet to the host page", () => {
+    const html = "<style>[data-trix-host-secret^=\"K\"] { --trix-host-styled: yes }</style><span>abc</span>"
+    assert.notOk(hostPageStyledWhileParsing(html), "stylesheet matched a host page element")
+  })
+
+  test("does not apply a parsed stylesheet to the host page when parsing next to a reference element", () => {
+    const html = "<style>[data-trix-host-secret^=\"K\"] { --trix-host-styled: yes }</style><span>abc</span>"
+    const referenceElement = document.createElement("div")
+    document.body.appendChild(referenceElement)
+    try {
+      assert.notOk(hostPageStyledWhileParsing(html, { referenceElement }), "stylesheet matched a host page element")
+    } finally {
+      referenceElement.remove()
+    }
+  })
+
+  test("does not apply a stylesheet in the head of a pasted document to the host page", () => {
+    const html = "<html><head><style>[data-trix-host-secret^=\"K\"] { --trix-host-styled: yes }</style></head><body><span>abc</span></body></html>"
+    const options = { purifyOptions: { SAFE_FOR_XML: true } }
+    assert.notOk(hostPageStyledWhileParsing(html, options), "stylesheet matched a host page element")
+  })
+
+  test("does not apply a parsed SVG stylesheet to the host page", () => {
+    const html = "<svg><style>[data-trix-host-secret^=\"K\"] { --trix-host-styled: yes }</style></svg><span>abc</span>"
+    assert.notOk(hostPageStyledWhileParsing(html), "stylesheet matched a host page element")
   })
 
   test("parses inline element following block element", () => {
@@ -445,4 +472,29 @@ const withConfig = (section, newConfig = {}, fn) => {
 const getOrigin = () => {
   const { protocol, hostname, port } = window.location
   return `${protocol}//${hostname}${port ? `:${port}` : ""}`
+}
+
+const hostPageStyledWhileParsing = (html, options) => {
+  const hostElement = document.createElement("div")
+  hostElement.setAttribute("data-trix-host-secret", "K")
+  document.body.appendChild(hostElement)
+
+  const { getComputedStyle } = window
+  let styleChecks = 0
+  let styled = false
+  window.getComputedStyle = (...args) => {
+    styleChecks++
+    styled ||= getComputedStyle(hostElement).getPropertyValue("--trix-host-styled").trim() === "yes"
+    return getComputedStyle(...args)
+  }
+
+  try {
+    HTMLParser.parse(html, options)
+  } finally {
+    window.getComputedStyle = getComputedStyle
+    hostElement.remove()
+  }
+
+  assert.ok(styleChecks > 0, "the parser never computed a style, so the host page was never checked")
+  return styled
 }
