@@ -10836,10 +10836,12 @@ $\
       } = _ref;
       let domRange;
       if (getDocumentProperty("caretPositionFromPoint")) {
+        const caretPosition = callDocumentMethod("caretPositionFromPoint", x, y);
+        if (!caretPosition) return;
         const {
           offsetNode,
           offset
-        } = callDocumentMethod("caretPositionFromPoint", x, y);
+        } = caretPosition;
         domRange = callDocumentMethod("createRange");
         domRange.setStart(offsetNode, offset);
         return domRange;
