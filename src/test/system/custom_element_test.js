@@ -42,6 +42,16 @@ testGroup("Custom element API", { template: "editor_empty" }, () => {
     assert.equal(initializeEventCount, 1)
   })
 
+  test("loads HTML after the editor is detached", () => {
+    const element = getEditorElement()
+    element.classList.add("trix-content")
+    element.remove()
+
+    element.editor.loadHTML("<p>Updated content</p>")
+
+    expectDocument("Updated content\n", element)
+  })
+
   test("files are accepted by default", () => {
     getComposition().insertFile(createFile())
     assert.equal(getComposition().getAttachments().length, 1)

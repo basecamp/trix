@@ -8989,7 +8989,8 @@ $\
         this.containerElement.removeAttribute("id");
         this.containerElement.setAttribute("data-trix-internal", "");
         this.containerElement.style.display = "none";
-        return this.referenceElement.parentNode.insertBefore(this.containerElement, this.referenceElement.nextSibling);
+        const parent = this.referenceElement.parentNode || getDocumentProperty("body", this.referenceElement.ownerDocument);
+        return parent.insertBefore(this.containerElement, this.referenceElement.nextSibling);
       } else {
         this.containerElement = makeElement({
           tagName: "div",
