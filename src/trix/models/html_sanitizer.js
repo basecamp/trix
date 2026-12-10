@@ -38,6 +38,13 @@ DOMPurify.addHook("uponSanitizeAttribute", function (node, data) {
 const JSON_ATTRIBUTES = "data-trix-attachment data-trix-attributes".split(" ")
 const DEFAULT_ALLOWED_ATTRIBUTES = "style href src width height language class".split(" ")
 const DEFAULT_FORBIDDEN_PROTOCOLS = "javascript:".split(" ")
+// Trix never edits template content. An application renders it as it is, such as quoted
+// email in a shadow root, so inside a template Trix also keeps the attributes HTML email
+// uses for layout. The list holds only presentational attributes: none of them submits,
+// clicks, holds a URL, or names another element by id.
+const TEMPLATE_PRESENTATIONAL_ATTRIBUTES = ("align alt bgcolor border " +
+  "cellpadding cellspacing clear color colspan dir face lang noshade nowrap rowspan scope size " +
+  "span start summary title valign").split(" ")
 // A <style> element in sanitized content applies its rules to the whole document, so
 // attachment content carrying one can exfiltrate data from the page it renders in through
 // attribute-selector CSS. It's forbidden like <script>.
@@ -71,6 +78,7 @@ export default class HTMLSanitizer extends BasicObject {
   constructor(html, { allowedAttributes, forbiddenProtocols, forbiddenElements, purifyOptions } = {}) {
     super(...arguments)
     this.allowedAttributes = allowedAttributes || DEFAULT_ALLOWED_ATTRIBUTES
+    this.templateAllowedAttributes = this.allowedAttributes.concat(TEMPLATE_PRESENTATIONAL_ATTRIBUTES)
     this.forbiddenProtocols = forbiddenProtocols || DEFAULT_FORBIDDEN_PROTOCOLS
     this.forbiddenElements = forbiddenElements || DEFAULT_FORBIDDEN_ELEMENTS
     this.purifyOptions = purifyOptions || {}
@@ -109,9 +117,9 @@ export default class HTMLSanitizer extends BasicObject {
   // A TreeWalker does not descend into a <template>'s content: that content lives in a
   // separate DocumentFragment rather than as child nodes of the element. Since both the
   // forbidden-element list and the attribute allowlist ride this one traversal, anything
-  // inside a template would otherwise be left entirely unsanitized. Recurse into the
+  // inside a template would otherwise be left unsanitized by Trix. Recurse into the
   // fragment, the same way DOMPurify handles this structure in _sanitizeShadowDOM.
-  sanitizeTree(root, nodesToRemove) {
+  sanitizeTree(root, nodesToRemove, allowedAttributes = this.allowedAttributes) {
     const walker = walkTree(root)
 
     while (walker.nextNode()) {
@@ -121,9 +129,9 @@ export default class HTMLSanitizer extends BasicObject {
           if (this.elementIsRemovable(node)) {
             nodesToRemove.push(node)
           } else {
-            this.sanitizeElement(node)
+            this.sanitizeElement(node, allowedAttributes)
             if (node.content instanceof DocumentFragment) {
-              this.sanitizeTree(node.content, nodesToRemove)
+              this.sanitizeTree(node.content, nodesToRemove, this.templateAllowedAttributes)
             }
           }
           break
@@ -134,7 +142,7 @@ export default class HTMLSanitizer extends BasicObject {
     }
   }
 
-  sanitizeElement(element) {
+  sanitizeElement(element, allowedAttributes = this.allowedAttributes) {
     if (element.hasAttribute("href")) {
       if (this.forbiddenProtocols.includes(element.protocol)) {
         element.removeAttribute("href")
@@ -142,7 +150,7 @@ export default class HTMLSanitizer extends BasicObject {
     }
 
     Array.from(element.attributes).forEach(({ name }) => {
-      if (!this.allowedAttributes.includes(name) && name.indexOf("data-trix") !== 0) {
+      if (!allowedAttributes.includes(name) && name.indexOf("data-trix") !== 0) {
         element.removeAttribute(name)
       }
     })
