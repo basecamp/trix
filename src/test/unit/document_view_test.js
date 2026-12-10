@@ -29,4 +29,19 @@ testGroup("DocumentView", () => {
     assert.equal(JSON.parse(attachmentJSON).content, content)
     assert.equal(JSON.parse(attributesJSON).caption, "</style>")
   })
+
+  // An application can keep quoted email in attachment content inside a <template> and
+  // render it into a shadow root. Trix doesn't edit that markup, so the attribute allowlist
+  // for editable text must not apply there: a table loses its layout and right-to-left text
+  // its direction.
+  test("renders attachment content inside a template with its presentational attributes", () => {
+    const quoted = "<table border=\"1\" cellpadding=\"4\" bgcolor=\"#eee\"><tbody><tr>" +
+      "<td colspan=\"2\" rowspan=\"1\" align=\"right\" valign=\"top\" dir=\"rtl\">quoted</td>" +
+      "</tr></tbody></table><img src=\"https://example.com/logo.png\" alt=\"Logo\" title=\"Logo\">"
+    const attachment = new Attachment({ content: `<div><template>${quoted}</template></div>`, contentType: "text/html" })
+    const text = Text.textForAttachmentWithAttributes(attachment)
+    const template = DocumentView.render(new Document([ new Block(text) ])).querySelector("figure template")
+
+    assert.equal(template.innerHTML, quoted)
+  })
 })

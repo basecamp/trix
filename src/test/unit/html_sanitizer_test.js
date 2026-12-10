@@ -220,6 +220,44 @@ testGroup("HTMLSanitizer", () => {
       assert.notOk(div.hasAttribute("onclick"), "onclick must be stripped")
     })
 
+    // The report behind this group: a form in attachment content, rendered into a shadow
+    // root, where the browser autofilled a saved password into it and the user's Enter
+    // submitted it same-origin.
+    test("removes a form inside template content along with its autofill fields", () => {
+      const body = sanitizeInTemplate("<form action=\"/password\" method=\"post\">" +
+        "<input type=\"password\" name=\"current_password\" autocomplete=\"current-password\">" +
+        "<button>Send</button></form>")
+
+      assert.equal(countInTemplates(body, "form"), 0)
+      assert.equal(countInTemplates(body, "input, button"), 0)
+    })
+
+    test("keeps the attributes HTML email uses for layout inside template content", () => {
+      const quoted = "<table border=\"1\" cellpadding=\"4\" cellspacing=\"0\" bgcolor=\"#eee\" align=\"center\" summary=\"Quoted\">" +
+        "<colgroup><col span=\"2\"></colgroup><tbody><tr><th scope=\"col\">From</th>" +
+        "<td colspan=\"2\" rowspan=\"1\" valign=\"top\" nowrap=\"\" dir=\"rtl\" lang=\"he\">" +
+        "<font face=\"Arial\" color=\"#333\" size=\"2\">quoted</font></td></tr></tbody></table>" +
+        "<br clear=\"all\"><hr noshade=\"\"><ol start=\"3\"><li>item</li></ol>" +
+        "<img src=\"https://example.com/logo.png\" alt=\"Logo\" title=\"Logo\">"
+      const body = sanitizeInTemplate(quoted)
+
+      assert.equal(body.querySelector("template").innerHTML, quoted)
+    })
+
+    // DOMPurify keeps every one of these attributes, so only Trix's template allowlist
+    // removes them. Rendered into the page rather than a shadow root, they would click or
+    // command a host control, submit a host form, or shadow a host element's id.
+    test("strips attributes that act on other elements inside template content", () => {
+      const body = sanitizeInTemplate("<label for=\"send\" id=\"send-label\">Open</label>" +
+        "<button commandfor=\"dialog\" command=\"close\" popovertarget=\"menu\" name=\"commit\">Open</button>" +
+        "<input type=\"submit\" autocomplete=\"current-password\" data-controller=\"composer\">" +
+        "<div popover=\"\" tabindex=\"0\">menu</div>")
+      const elements = Array.from(body.querySelector("template").content.querySelectorAll("*"))
+
+      assert.deepEqual(elements.map((element) => element.localName), [ "label", "button", "input", "div" ])
+      assert.deepEqual(elements.flatMap((element) => element.getAttributeNames()), [])
+    })
+
     test("still removes a forbidden element at the top level", () => {
       const body = HTMLSanitizer.sanitize("<form action=\"/steal\" method=\"post\"></form>").body
       assert.equal(body.querySelectorAll("form").length, 0)
