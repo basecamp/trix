@@ -167,6 +167,7 @@ class ElementInternalsDelegate {
   value = ""
   #internals
   #formDisabled
+  #customValidationMessage = ""
 
   constructor(element) {
     this.element = element
@@ -245,15 +246,16 @@ class ElementInternalsDelegate {
   }
 
   setCustomValidity(validationMessage) {
-    this.#validate(validationMessage)
+    this.#customValidationMessage = validationMessage
+    this.#validate()
   }
 
-  #validate(customValidationMessage = "") {
+  #validate() {
     const { required, value } = this.element
     const valueMissing = required && !value
-    const customError = !!customValidationMessage
+    const customError = !!this.#customValidationMessage
     const input = makeElement("input", { required })
-    const validationMessage = customValidationMessage || input.validationMessage
+    const validationMessage = this.#customValidationMessage || input.validationMessage
 
     this.#internals.setValidity({ valueMissing, customError }, validationMessage)
   }

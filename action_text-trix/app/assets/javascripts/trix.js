@@ -13994,6 +13994,7 @@ $\
   installDefaultCSSForTagName("trix-editor", "%t {\n    display: block;\n}\n\n%t:empty::before {\n    content: attr(placeholder);\n    color: graytext;\n    cursor: text;\n    pointer-events: none;\n    white-space: pre-line;\n}\n\n%t a[contenteditable=false] {\n    cursor: text;\n}\n\n%t img {\n    max-width: 100%;\n    height: auto;\n}\n\n%t ".concat(attachmentSelector, " figcaption textarea {\n    resize: none;\n}\n\n%t ").concat(attachmentSelector, " figcaption textarea.trix-autoresize-clone {\n    position: absolute;\n    left: -9999px;\n    max-height: 0px;\n}\n\n%t ").concat(attachmentSelector, " figcaption[data-trix-placeholder]:empty::before {\n    content: attr(data-trix-placeholder);\n    color: graytext;\n}\n\n%t [data-trix-cursor-target] {\n    display: ").concat(cursorTargetStyles.display, " !important;\n    width: ").concat(cursorTargetStyles.width, " !important;\n    padding: 0 !important;\n    margin: 0 !important;\n    border: none !important;\n}\n\n%t [data-trix-cursor-target=left] {\n    vertical-align: top !important;\n    margin-left: -1px !important;\n}\n\n%t [data-trix-cursor-target=right] {\n    vertical-align: bottom !important;\n    margin-right: -1px !important;\n}"));
   var _internals = /*#__PURE__*/new WeakMap();
   var _formDisabled = /*#__PURE__*/new WeakMap();
+  var _customValidationMessage = /*#__PURE__*/new WeakMap();
   var _validate = /*#__PURE__*/new WeakSet();
   class ElementInternalsDelegate {
     constructor(element) {
@@ -14006,6 +14007,10 @@ $\
       _classPrivateFieldInitSpec(this, _formDisabled, {
         writable: true,
         value: void 0
+      });
+      _classPrivateFieldInitSpec(this, _customValidationMessage, {
+        writable: true,
+        value: ""
       });
       this.element = element;
       _classPrivateFieldSet(this, _internals, element.attachInternals());
@@ -14064,21 +14069,21 @@ $\
       return _classPrivateFieldGet(this, _internals).reportValidity();
     }
     setCustomValidity(validationMessage) {
-      _classPrivateMethodGet(this, _validate, _validate2).call(this, validationMessage);
+      _classPrivateFieldSet(this, _customValidationMessage, validationMessage);
+      _classPrivateMethodGet(this, _validate, _validate2).call(this);
     }
   }
   function _validate2() {
-    let customValidationMessage = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : "";
     const {
       required,
       value
     } = this.element;
     const valueMissing = required && !value;
-    const customError = !!customValidationMessage;
+    const customError = !!_classPrivateFieldGet(this, _customValidationMessage);
     const input = makeElement("input", {
       required
     });
-    const validationMessage = customValidationMessage || input.validationMessage;
+    const validationMessage = _classPrivateFieldGet(this, _customValidationMessage) || input.validationMessage;
     _classPrivateFieldGet(this, _internals).setValidity({
       valueMissing,
       customError
