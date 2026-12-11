@@ -16,8 +16,8 @@ Copyright © 2026 37signals, LLC
   var style = "dist/trix.css";
   var files = [
   	"dist/*.css",
-  	"dist/*.js",
-  	"dist/*.map",
+  	"dist/**/*.js",
+  	"dist/**/*.map",
   	"src/{inspector,trix}/*.js"
   ];
   var repository = {
@@ -92,6 +92,14 @@ Copyright © 2026 37signals, LLC
   var engines = {
   	node: ">= 18"
   };
+  var peerDependencies = {
+  	"@rails/actiontext": "^8.1.100"
+  };
+  var peerDependenciesMeta = {
+  	"@rails/actiontext": {
+  		optional: true
+  	}
+  };
   var _package = {
   	name: name,
   	version: version,
@@ -110,7 +118,9 @@ Copyright © 2026 37signals, LLC
   	resolutions: resolutions,
   	scripts: scripts,
   	dependencies: dependencies,
-  	engines: engines
+  	engines: engines,
+  	peerDependencies: peerDependencies,
+  	peerDependenciesMeta: peerDependenciesMeta
   };
 
   const attachmentSelector = "[data-trix-attachment]";
