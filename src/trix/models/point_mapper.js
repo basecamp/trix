@@ -8,7 +8,10 @@ export default class PointMapper {
   createDOMRangeFromPoint({ x, y }) {
     let domRange
     if (getDocumentProperty("caretPositionFromPoint")) {
-      const { offsetNode, offset } = callDocumentMethod("caretPositionFromPoint", x, y)
+      const caretPosition = callDocumentMethod("caretPositionFromPoint", x, y)
+      if (!caretPosition) return
+
+      const { offsetNode, offset } = caretPosition
       domRange = callDocumentMethod("createRange")
       domRange.setStart(offsetNode, offset)
       return domRange
