@@ -3809,13 +3809,14 @@ $\
       return sanitizer;
     }
     constructor(html) {
-      let {
+      let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      super(...arguments);
+      const {
         allowedAttributes,
         forbiddenProtocols,
         forbiddenElements,
         purifyOptions
-      } = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-      super(...arguments);
+      } = Object.assign(Object.create(null), options);
       this.allowedAttributes = allowedAttributes || DEFAULT_ALLOWED_ATTRIBUTES;
       this.templateAllowedAttributes = this.allowedAttributes.concat(TEMPLATE_PRESENTATIONAL_ATTRIBUTES);
       this.forbiddenProtocols = forbiddenProtocols || DEFAULT_FORBIDDEN_PROTOCOLS;
@@ -3828,7 +3829,11 @@ $\
       this.normalizeListElementNesting();
       const purifyConfig = Object.assign({}, dompurify, this.purifyOptions);
       purify_default.setConfig(purifyConfig);
-      this.body = purify_default.sanitize(this.body);
+      try {
+        this.body = purify_default.sanitize(this.body);
+      } finally {
+        purify_default.clearConfig();
+      }
       return this.body;
     }
     getHTML() {
@@ -8948,11 +8953,12 @@ $\
       return parser;
     }
     constructor(html) {
-      let {
+      let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      super(...arguments);
+      const {
         referenceElement,
         purifyOptions
-      } = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-      super(...arguments);
+      } = Object.assign(Object.create(null), options);
       this.html = html;
       this.referenceElement = referenceElement;
       this.purifyOptions = purifyOptions;

@@ -75,8 +75,9 @@ export default class HTMLSanitizer extends BasicObject {
     return sanitizer
   }
 
-  constructor(html, { allowedAttributes, forbiddenProtocols, forbiddenElements, purifyOptions } = {}) {
+  constructor(html, options = {}) {
     super(...arguments)
+    const { allowedAttributes, forbiddenProtocols, forbiddenElements, purifyOptions } = Object.assign(Object.create(null), options)
     this.allowedAttributes = allowedAttributes || DEFAULT_ALLOWED_ATTRIBUTES
     this.templateAllowedAttributes = this.allowedAttributes.concat(TEMPLATE_PRESENTATIONAL_ATTRIBUTES)
     this.forbiddenProtocols = forbiddenProtocols || DEFAULT_FORBIDDEN_PROTOCOLS
@@ -90,7 +91,11 @@ export default class HTMLSanitizer extends BasicObject {
     this.normalizeListElementNesting()
     const purifyConfig = Object.assign({}, config.dompurify, this.purifyOptions)
     DOMPurify.setConfig(purifyConfig)
-    this.body = DOMPurify.sanitize(this.body)
+    try {
+      this.body = DOMPurify.sanitize(this.body)
+    } finally {
+      DOMPurify.clearConfig()
+    }
 
     return this.body
   }

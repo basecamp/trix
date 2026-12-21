@@ -165,6 +165,24 @@ testGroup("HTMLParser", () => {
     assert.documentHTMLEqual(HTMLParser.parse(html).getDocument(), expectedHTML)
   })
 
+  test("ignores options inherited from Object.prototype", () => {
+    const inherited = {
+      referenceElement: document.createElement("div"),
+      purifyOptions: { FORBID_TAGS: [ "strong" ] },
+    }
+    let parser
+    let parsedDocument
+
+    withObjectPrototype(inherited, () => {
+      parser = new HTMLParser("<div><strong>bold</strong></div>")
+      parsedDocument = HTMLParser.parse("<div><strong>bold</strong></div>").getDocument()
+    })
+
+    assert.equal(parser.referenceElement, undefined)
+    assert.equal(parser.purifyOptions, undefined)
+    assert.documentHTMLEqual(parsedDocument, "<div><!--block--><strong>bold</strong></div>")
+  })
+
   test("does not apply a parsed stylesheet to the host page", () => {
     const html = "<style>[data-trix-host-secret^=\"K\"] { --trix-host-styled: yes }</style><span>abc</span>"
     assert.notOk(hostPageStyledWhileParsing(html), "stylesheet matched a host page element")
@@ -447,6 +465,20 @@ const withParserConfig = (attrConfig = {}, fn) => {
 
 const withTextAttributeConfig = (attrConfig = {}, fn) => {
   withConfig("textAttributes", attrConfig, fn)
+}
+
+const withObjectPrototype = (properties = {}, fn) => {
+  const keys = Object.keys(properties)
+  try {
+    keys.forEach((key) => {
+      Object.prototype[key] = properties[key]
+    })
+    fn()
+  } finally {
+    keys.forEach((key) => {
+      delete Object.prototype[key]
+    })
+  }
 }
 
 const withConfig = (section, newConfig = {}, fn) => {
