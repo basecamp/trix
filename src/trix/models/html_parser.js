@@ -79,7 +79,7 @@ export default class HTMLParser extends BasicObject {
   }
 
   getDocument() {
-    return Document.fromJSON(this.blocks)
+    return Document.fromJSON(this.blocks, this.purifyOptions)
   }
 
   // HTML parsing

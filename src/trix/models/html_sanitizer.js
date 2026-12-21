@@ -21,8 +21,8 @@ const EVENT_HANDLER_ATTRIBUTE_PATTERN = /^on/i
 // that allows only one.
 const attributePurifier = DOMPurify()
 
-const configureAttributePurifier = () => {
-  attributePurifier.setConfig(Object.assign({}, config.dompurify, { TRUSTED_TYPES_POLICY: null }))
+const configureAttributePurifier = (purifyOptions) => {
+  attributePurifier.setConfig(Object.assign({}, config.dompurify, purifyOptions, { TRUSTED_TYPES_POLICY: null }))
 }
 
 DOMPurify.addHook("uponSanitizeAttribute", function (node, data) {
@@ -73,8 +73,8 @@ export default class HTMLSanitizer extends BasicObject {
     }
   }
 
-  static isValidHref(value) {
-    configureAttributePurifier()
+  static isValidHref(value, purifyOptions) {
+    configureAttributePurifier(purifyOptions)
     return attributePurifier.isValidAttribute("a", "href", value)
   }
 

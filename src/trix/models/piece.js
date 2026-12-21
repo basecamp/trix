@@ -9,10 +9,10 @@ export default class Piece extends TrixObject {
     this.types[type] = constructor
   }
 
-  static fromJSON(pieceJSON) {
+  static fromJSON(pieceJSON, purifyOptions) {
     const constructor = this.types[pieceJSON.type]
     if (constructor) {
-      return constructor.fromJSON(pieceJSON)
+      return constructor.fromJSON(pieceJSON, purifyOptions)
     }
   }
 

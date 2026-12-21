@@ -3760,8 +3760,8 @@ $\
   // so it needs no Trusted Types policy, and a second "dompurify" policy would violate a CSP
   // that allows only one.
   const attributePurifier = purify_default();
-  const configureAttributePurifier = () => {
-    attributePurifier.setConfig(Object.assign({}, dompurify, {
+  const configureAttributePurifier = purifyOptions => {
+    attributePurifier.setConfig(Object.assign({}, dompurify, purifyOptions, {
       TRUSTED_TYPES_POLICY: null
     }));
   };
@@ -3806,8 +3806,8 @@ $\
         }
       };
     }
-    static isValidHref(value) {
-      configureAttributePurifier();
+    static isValidHref(value, purifyOptions) {
+      configureAttributePurifier(purifyOptions);
       return attributePurifier.isValidAttribute("a", "href", value);
     }
     static sanitize(html, options) {
@@ -7098,10 +7098,10 @@ $\
       constructor.type = type;
       this.types[type] = constructor;
     }
-    static fromJSON(pieceJSON) {
+    static fromJSON(pieceJSON, purifyOptions) {
       const constructor = this.types[pieceJSON.type];
       if (constructor) {
-        return constructor.fromJSON(pieceJSON);
+        return constructor.fromJSON(pieceJSON, purifyOptions);
       }
     }
     constructor(value) {
@@ -7457,11 +7457,11 @@ $\
   Piece.registerType("attachment", AttachmentPiece);
 
   class StringPiece extends Piece {
-    static fromJSON(pieceJSON) {
+    static fromJSON(pieceJSON, purifyOptions) {
       const attributes = {
         ...pieceJSON.attributes
       };
-      if (attributes.href && !HTMLSanitizer.isValidHref(attributes.href)) {
+      if (attributes.href && !HTMLSanitizer.isValidHref(attributes.href, purifyOptions)) {
         delete attributes.href;
       }
       return new this(pieceJSON.string, attributes);
@@ -7730,8 +7730,8 @@ $\
       const piece = new StringPiece(string, attributes);
       return new this([piece]);
     }
-    static fromJSON(textJSON) {
-      const pieces = Array.from(textJSON).map(pieceJSON => Piece.fromJSON(pieceJSON));
+    static fromJSON(textJSON, purifyOptions) {
+      const pieces = Array.from(textJSON).map(pieceJSON => Piece.fromJSON(pieceJSON, purifyOptions));
       return new this(pieces);
     }
     constructor() {
@@ -7921,8 +7921,8 @@ $\
   }
 
   class Block extends TrixObject {
-    static fromJSON(blockJSON) {
-      const text = Text.fromJSON(blockJSON.text);
+    static fromJSON(blockJSON, purifyOptions) {
+      const text = Text.fromJSON(blockJSON.text, purifyOptions);
       return new this(text, blockJSON.attributes, blockJSON.htmlAttributes);
     }
     constructor(text, attributes, htmlAttributes) {
@@ -8202,8 +8202,8 @@ $\
   };
 
   class Document extends TrixObject {
-    static fromJSON(documentJSON) {
-      const blocks = Array.from(documentJSON).map(blockJSON => Block.fromJSON(blockJSON));
+    static fromJSON(documentJSON, purifyOptions) {
+      const blocks = Array.from(documentJSON).map(blockJSON => Block.fromJSON(blockJSON, purifyOptions));
       return new this(blocks);
     }
     static fromString(string, textAttributes) {
@@ -8974,7 +8974,7 @@ $\
       this.processedElements = [];
     }
     getDocument() {
-      return Document.fromJSON(this.blocks);
+      return Document.fromJSON(this.blocks, this.purifyOptions);
     }
 
     // HTML parsing

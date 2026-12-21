@@ -174,6 +174,14 @@ testGroup("HTMLParser", () => {
     })
   })
 
+  test("keeps link hrefs allowed by the DOMPurify options passed to parse", () => {
+    const html = "<a href=\"custom:value\">custom</a> <a href=\"other:value\">other</a>"
+    const purifyOptions = { ALLOWED_URI_REGEXP: /^custom:/ }
+    const [ custom, , other ] = HTMLParser.parse(html, { purifyOptions }).getDocument().getBlockAtIndex(0).text.getPieces()
+    assert.equal(custom.getAttribute("href"), "custom:value")
+    assert.notOk(other?.hasAttribute("href"))
+  })
+
   test("ignores options inherited from Object.prototype", () => {
     const inherited = {
       referenceElement: document.createElement("div"),
@@ -506,7 +514,8 @@ const withConfig = (section, newConfig = {}, fn) => {
     copy(section, newConfig)
     fn()
   } finally {
-    copy(section, originalConfig)
+    Object.keys(config[section]).forEach((key) => delete config[section][key])
+    Object.assign(config[section], originalConfig)
   }
 }
 
