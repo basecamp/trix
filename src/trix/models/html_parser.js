@@ -67,8 +67,9 @@ export default class HTMLParser extends BasicObject {
     return parser
   }
 
-  constructor(html, { referenceElement, purifyOptions } = {}) {
+  constructor(html, options = {}) {
     super(...arguments)
+    const { referenceElement, purifyOptions } = Object.assign(Object.create(null), options)
     this.html = html
     this.referenceElement = referenceElement
     this.purifyOptions = purifyOptions
@@ -78,7 +79,7 @@ export default class HTMLParser extends BasicObject {
   }
 
   getDocument() {
-    return Document.fromJSON(this.blocks)
+    return Document.fromJSON(this.blocks, this.purifyOptions)
   }
 
   // HTML parsing
