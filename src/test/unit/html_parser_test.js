@@ -165,6 +165,15 @@ testGroup("HTMLParser", () => {
     assert.documentHTMLEqual(HTMLParser.parse(html).getDocument(), expectedHTML)
   })
 
+  test("keeps link hrefs allowed by the configured DOMPurify options", () => {
+    withConfig("dompurify", { ALLOWED_URI_REGEXP: /^(?:https?|custom):/ }, () => {
+      const html = "<a href=\"custom:value\">custom</a> <a href=\"other:value\">other</a>"
+      const [ custom, , other ] = HTMLParser.parse(html).getDocument().getBlockAtIndex(0).text.getPieces()
+      assert.equal(custom.getAttribute("href"), "custom:value")
+      assert.notOk(other?.hasAttribute("href"))
+    })
+  })
+
   test("ignores options inherited from Object.prototype", () => {
     const inherited = {
       referenceElement: document.createElement("div"),

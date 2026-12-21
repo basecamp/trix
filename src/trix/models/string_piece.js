@@ -1,13 +1,12 @@
-import DOMPurify from "dompurify"
-
 import Piece from "trix/models/piece"
+import HTMLSanitizer from "trix/models/html_sanitizer"
 
 import { normalizeNewlines } from "trix/core/helpers"
 
 export default class StringPiece extends Piece {
   static fromJSON(pieceJSON) {
     const attributes = { ...pieceJSON.attributes }
-    if (attributes.href && !DOMPurify.isValidAttribute("a", "href", attributes.href)) {
+    if (attributes.href && !HTMLSanitizer.isValidHref(attributes.href)) {
       delete attributes.href
     }
     return new this(pieceJSON.string, attributes)

@@ -221,6 +221,19 @@ testGroup("HTMLSanitizer", () => {
     }
   })
 
+  test("clears DOMPurify config when it can't be applied", () => {
+    const purifyOptions = { ALLOWED_URI_REGEXP: /^custom:/, TRUSTED_TYPES_POLICY: {} }
+
+    try {
+      // DOMPurify keeps the rules it last parsed unless its config is cleared
+      DOMPurify.isValidAttribute("a", "href", "custom:value")
+      assert.throws(() => HTMLSanitizer.sanitize("<a href=\"custom:value\">link</a>", { purifyOptions }))
+      assert.notOk(DOMPurify.isValidAttribute("a", "href", "custom:value"))
+    } finally {
+      DOMPurify.clearConfig()
+    }
+  })
+
   test("leaves malformed attachment JSON alone", () => {
     const html = "<figure data-trix-attachment=\"{&quot;x:}<\" data-trix-attributes=\"<>\"></figure>"
     const figure = HTMLSanitizer.sanitize(html).body.querySelector("figure")

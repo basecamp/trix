@@ -21,6 +21,10 @@ const EVENT_HANDLER_ATTRIBUTE_PATTERN = /^on/i
 // that allows only one.
 const attributePurifier = DOMPurify()
 
+const configureAttributePurifier = () => {
+  attributePurifier.setConfig(Object.assign({}, config.dompurify, { TRUSTED_TYPES_POLICY: null }))
+}
+
 DOMPurify.addHook("uponSanitizeAttribute", function (node, data) {
   if (data.attrName === "data-trix-serialized-attributes") {
     data.keepAttr = false
@@ -58,7 +62,7 @@ export default class HTMLSanitizer extends BasicObject {
   }
 
   static createAttributeValidator() {
-    attributePurifier.setConfig(Object.assign({}, config.dompurify, { TRUSTED_TYPES_POLICY: null }))
+    configureAttributePurifier()
 
     return (element, name, value) => {
       if (EVENT_HANDLER_ATTRIBUTE_PATTERN.test(name)) {
@@ -67,6 +71,11 @@ export default class HTMLSanitizer extends BasicObject {
         return attributePurifier.isValidAttribute(tagName(element), name, value)
       }
     }
+  }
+
+  static isValidHref(value) {
+    configureAttributePurifier()
+    return attributePurifier.isValidAttribute("a", "href", value)
   }
 
   static sanitize(html, options) {
@@ -90,8 +99,8 @@ export default class HTMLSanitizer extends BasicObject {
     this.sanitizeElements()
     this.normalizeListElementNesting()
     const purifyConfig = Object.assign({}, config.dompurify, this.purifyOptions)
-    DOMPurify.setConfig(purifyConfig)
     try {
+      DOMPurify.setConfig(purifyConfig)
       this.body = DOMPurify.sanitize(this.body)
     } finally {
       DOMPurify.clearConfig()

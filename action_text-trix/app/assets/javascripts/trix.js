@@ -3760,6 +3760,11 @@ $\
   // so it needs no Trusted Types policy, and a second "dompurify" policy would violate a CSP
   // that allows only one.
   const attributePurifier = purify_default();
+  const configureAttributePurifier = () => {
+    attributePurifier.setConfig(Object.assign({}, dompurify, {
+      TRUSTED_TYPES_POLICY: null
+    }));
+  };
   purify_default.addHook("uponSanitizeAttribute", function (node, data) {
     if (data.attrName === "data-trix-serialized-attributes") {
       data.keepAttr = false;
@@ -3792,9 +3797,7 @@ $\
       element.innerHTML = sanitizedHtml;
     }
     static createAttributeValidator() {
-      attributePurifier.setConfig(Object.assign({}, dompurify, {
-        TRUSTED_TYPES_POLICY: null
-      }));
+      configureAttributePurifier();
       return (element, name, value) => {
         if (EVENT_HANDLER_ATTRIBUTE_PATTERN.test(name)) {
           return false;
@@ -3802,6 +3805,10 @@ $\
           return attributePurifier.isValidAttribute(tagName(element), name, value);
         }
       };
+    }
+    static isValidHref(value) {
+      configureAttributePurifier();
+      return attributePurifier.isValidAttribute("a", "href", value);
     }
     static sanitize(html, options) {
       const sanitizer = new this(html, options);
@@ -3828,8 +3835,8 @@ $\
       this.sanitizeElements();
       this.normalizeListElementNesting();
       const purifyConfig = Object.assign({}, dompurify, this.purifyOptions);
-      purify_default.setConfig(purifyConfig);
       try {
+        purify_default.setConfig(purifyConfig);
         this.body = purify_default.sanitize(this.body);
       } finally {
         purify_default.clearConfig();
@@ -4100,7 +4107,7 @@ $\
     getHref() {
       if (!htmlContainsTagName(this.attachment.getContent(), "a")) {
         const href = this.attachment.getHref();
-        if (href && purify_default.isValidAttribute("a", "href", href)) {
+        if (href && HTMLSanitizer.isValidHref(href)) {
           return href;
         }
       }
@@ -7454,7 +7461,7 @@ $\
       const attributes = {
         ...pieceJSON.attributes
       };
-      if (attributes.href && !purify_default.isValidAttribute("a", "href", attributes.href)) {
+      if (attributes.href && !HTMLSanitizer.isValidHref(attributes.href)) {
         delete attributes.href;
       }
       return new this(pieceJSON.string, attributes);
@@ -13287,7 +13294,7 @@ $\
     }
     isSafeAttribute(input) {
       if (input.hasAttribute("data-trix-validate-href")) {
-        return purify_default.isValidAttribute("a", "href", input.value);
+        return HTMLSanitizer.isValidHref(input.value);
       } else {
         return true;
       }
