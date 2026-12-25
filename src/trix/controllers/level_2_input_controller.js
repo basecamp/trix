@@ -15,9 +15,11 @@ export default class Level2InputController extends InputController {
   static events = {
     keydown(event) {
       if (keyEventIsKeyboardCommand(event)) {
-        const command = keyboardCommandFromKeyEvent(event)
-        if (this.delegate?.inputControllerDidReceiveKeyboardCommand(command)) {
-          event.preventDefault()
+        for (const command of keyboardCommandsFromKeyEvent(event)) {
+          if (this.delegate?.inputControllerDidReceiveKeyboardCommand(command)) {
+            event.preventDefault()
+            break
+          }
         }
       } else {
         let name = event.key
@@ -615,16 +617,25 @@ const pasteEventHasPlainTextOnly = function(event) {
   }
 }
 
-const keyboardCommandFromKeyEvent = function(event) {
-  const command = []
+const keyboardCommandsFromKeyEvent = function(event) {
+  const modifiers = []
   if (event.altKey) {
-    command.push("alt")
+    modifiers.push("alt")
   }
   if (event.shiftKey) {
-    command.push("shift")
+    modifiers.push("shift")
   }
-  command.push(event.key)
-  return command
+
+  // Some browsers report Shift+Z as "Z" and Shift+5 as "%". Prefer an exact
+  // shortcut before trying the lowercase letter or the number row digit.
+  const commands = [ [ ...modifiers, event.key ] ]
+  if (event.shiftKey && event.key?.length === 1) {
+    const key = /^Digit[0-9]$/.test(event.code) ? event.code.slice(-1) : event.key.toLowerCase()
+    if (key !== event.key) {
+      commands.push([ ...modifiers, key ])
+    }
+  }
+  return commands
 }
 
 const pointFromEvent = (event) => ({
