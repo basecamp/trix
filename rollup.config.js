@@ -5,10 +5,21 @@ import { babel } from "@rollup/plugin-babel"
 import nodeResolve from "@rollup/plugin-node-resolve"
 import { terser } from "rollup-plugin-terser"
 
-import { version } from "./package.json"
+import packageJson from "./package.json" with { type: "json" }
+
+const { version } = packageJson
 
 const year = new Date().getFullYear()
 const banner = `/*\nTrix ${version}\nCopyright © ${year} 37signals, LLC\n */`
+
+// Rollup 5 hook filters never match virtual modules, so @rollup/plugin-babel's
+// filtered hooks can't provide its helpers module and Rollup leaves it as an
+// unresolved external import. The handlers check the id themselves, so use them
+// without their filters.
+// https://github.com/rollup/rollup/pull/6736
+const babelPlugin = babel({ babelHelpers: "bundled" })
+babelPlugin.resolveId = babelPlugin.resolveId.handler
+babelPlugin.load = babelPlugin.load.handler
 
 const plugins = [
   json(),
@@ -20,7 +31,7 @@ const plugins = [
   commonjs({
     extensions: [ ".js" ]
   }),
-  babel({ babelHelpers: "bundled" }),
+  babelPlugin,
 ]
 
 const defaultConfig = {
