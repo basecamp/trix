@@ -1,23 +1,11 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
-import babelParser from "babel-eslint";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import js from "@eslint/js";
-import { FlatCompat } from "@eslint/eslintrc";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
-const compat = new FlatCompat({
-    baseDirectory: __dirname,
-    recommendedConfig: js.configs.recommended,
-    allConfig: js.configs.all
-});
 
 export default defineConfig([
-    globalIgnores(["dist/**/*.js", "**/vendor/**/*.js", "action_text-trix/**/*.js"]),
+    globalIgnores(["**/.*/", "**/*.mjs", "dist/**/*.js", "**/vendor/**/*.js", "action_text-trix/**/*.js"]),
     {
-        extends: compat.extends("eslint:recommended"),
+        extends: [js.configs.recommended],
 
         languageOptions: {
             globals: {
@@ -35,8 +23,10 @@ export default defineConfig([
                 rangy: "writable",
                 Trix: "writable",
             },
+        },
 
-            parser: babelParser,
+        linterOptions: {
+            reportUnusedDisableDirectives: "off",
         },
 
         rules: {
@@ -73,8 +63,10 @@ export default defineConfig([
             "no-unused-vars": ["error", {
                 vars: "all",
                 args: "none",
+                caughtErrors: "none",
             }],
 
+            "no-useless-assignment": "off",
             "no-var": ["error"],
             "object-curly-spacing": ["error", "always"],
             "prefer-const": ["error"],
