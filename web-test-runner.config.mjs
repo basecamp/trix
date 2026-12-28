@@ -1,4 +1,5 @@
 import { playwrightLauncher } from '@web/test-runner-playwright';
+import { internalIpV4 } from 'internal-ip';
 import path from 'path';
 import fs from 'fs';
 import { SourceMapConsumer } from 'source-map';
@@ -139,8 +140,9 @@ export default {
   // Serve files from project root
   rootDir: '.',
 
-  // Bind to all interfaces so Sauce Connect can reach the server
-  hostname: '0.0.0.0',
+  // Browsers open this address, so it must be reachable through Sauce Connect.
+  // Use the machine's IP address on Sauce Labs, and localhost elsewhere.
+  hostname: sauceLabsConfig ? await internalIpV4() : 'localhost',
 
   // Refuse connections from other machines unless Sauce Connect needs to reach the server
   plugins: sauceLabsConfig ? [] : [
