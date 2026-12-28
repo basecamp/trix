@@ -159,7 +159,13 @@ export default class EditorController extends Controller {
 
   compositionDidChangeAttachmentPreviewURL(attachment) {
     this.compositionController.invalidateViewForObject(attachment)
-    return this.notifyEditorElement("change")
+
+    // Without a permanent URL, the preview can be the image source in the submitted HTML.
+    const value = this.getSerializedHTML()
+    if (value !== this.editorElement.value) {
+      this.updateInputElement(value)
+      return this.editorElement.notify("change")
+    }
   }
 
   compositionDidRemoveAttachment(attachment) {
@@ -500,9 +506,12 @@ export default class EditorController extends Controller {
 
   // Private
 
-  updateInputElement() {
+  getSerializedHTML() {
     const element = this.compositionController.getSerializableElement()
-    const value = serializeToContentType(element, "text/html")
+    return serializeToContentType(element, "text/html")
+  }
+
+  updateInputElement(value = this.getSerializedHTML()) {
     return this.editorElement.setFormValue(value)
   }
 
