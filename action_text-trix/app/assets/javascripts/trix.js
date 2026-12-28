@@ -49,7 +49,7 @@ Copyright © 2026 37signals, LLC
   	"babel-eslint": "^10.1.0",
   	chokidar: "^4.0.2",
   	concurrently: "^7.4.0",
-  	eslint: "^7.32.0",
+  	eslint: "^10.17.0",
   	esm: "^3.2.25",
   	idiomorph: "^0.7.3",
   	qunit: "2.19.1",
