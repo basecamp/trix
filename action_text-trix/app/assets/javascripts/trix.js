@@ -91,7 +91,7 @@ Copyright © 2026 37signals, LLC
   	dompurify: "^3.2.5"
   };
   var engines = {
-  	node: ">= 18"
+  	node: "^20.19.0 || ^22.13.0 || >=24"
   };
   var _package = {
   	name: name,
