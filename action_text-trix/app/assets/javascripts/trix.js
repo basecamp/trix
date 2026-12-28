@@ -62,10 +62,10 @@ Copyright © 2026 37signals, LLC
   	sass: "^2.2.0",
   	"source-map": "^0.8.0",
   	svgo: "^4.1.0",
-  	webdriverio: "^10.2.0"
+  	webdriverio: "^9.33.1"
   };
   var resolutions = {
-  	webdriverio: "^10.2.0",
+  	webdriverio: "^9.33.1",
   	"shell-quote": "^1.8.4"
   };
   var scripts = {
