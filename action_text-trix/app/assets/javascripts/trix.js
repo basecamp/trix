@@ -13399,7 +13399,13 @@ $\
     }
     compositionDidChangeAttachmentPreviewURL(attachment) {
       this.compositionController.invalidateViewForObject(attachment);
-      return this.notifyEditorElement("change");
+
+      // Without a permanent URL, the preview can be the image source in the submitted HTML.
+      const value = this.getSerializedHTML();
+      if (value !== this.editorElement.value) {
+        this.updateInputElement(value);
+        return this.editorElement.notify("change");
+      }
     }
     compositionDidRemoveAttachment(attachment) {
       const managedAttachment = this.attachmentManager.unmanageAttachment(attachment);
@@ -13720,9 +13726,12 @@ $\
 
     // Private
 
-    updateInputElement() {
+    getSerializedHTML() {
       const element = this.compositionController.getSerializableElement();
-      const value = serializeToContentType(element, "text/html");
+      return serializeToContentType(element, "text/html");
+    }
+    updateInputElement() {
+      let value = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : this.getSerializedHTML();
       return this.editorElement.setFormValue(value);
     }
     notifyEditorElement(message, data) {
