@@ -1,5 +1,4 @@
 import { playwrightLauncher } from '@web/test-runner-playwright';
-import { internalIpV4 } from 'internal-ip';
 import path from 'path';
 import fs from 'fs';
 import { SourceMapConsumer } from 'source-map';
@@ -35,84 +34,48 @@ function translateStack(stack) {
   }).join('\n');
 }
 
-// Map SAUCE_REGION env var to hostname
-const sauceRegionHostnames = {
-  'us': 'ondemand.us-west-1.saucelabs.com',
-  'us-west-1': 'ondemand.us-west-1.saucelabs.com',
-  'us-east-4': 'ondemand.us-east-4.saucelabs.com',
-  'eu': 'ondemand.eu-central-1.saucelabs.com',
-  'eu-central-1': 'ondemand.eu-central-1.saucelabs.com',
-};
+const useSauceLabs = Boolean(process.env.SAUCE_ACCESS_KEY);
 
-// Build SauceLabs launchers if credentials are available
-const sauceLabsConfig = process.env.SAUCE_ACCESS_KEY ? {
-  hostname: sauceRegionHostnames[process.env.SAUCE_REGION] || 'ondemand.us-west-1.saucelabs.com',
-  port: 443,
-  path: '/wd/hub',
-  protocol: 'https',
-  user: process.env.SAUCE_USERNAME,
-  key: process.env.SAUCE_ACCESS_KEY,
-} : null;
-
-// Dynamic import for webdriver launcher only when needed
+// Dynamic import for the Sauce Labs launcher only when needed
 const createSauceLabsLaunchers = async () => {
-  if (!sauceLabsConfig) return [];
+  const { createSauceLabsLauncher } = await import('@web/test-runner-saucelabs');
 
-  const { webdriverLauncher } = await import('@web/test-runner-webdriver');
+  const { GITHUB_WORKFLOW, GITHUB_RUN_NUMBER, GITHUB_RUN_ID, SAUCE_USERNAME, SAUCE_ACCESS_KEY, SAUCE_REGION } = process.env;
 
-  const { GITHUB_WORKFLOW, GITHUB_RUN_NUMBER, GITHUB_RUN_ID, SAUCE_TUNNEL_IDENTIFIER } = process.env;
-
-  const buildId = GITHUB_WORKFLOW && GITHUB_RUN_NUMBER && GITHUB_RUN_ID
+  const build = GITHUB_WORKFLOW && GITHUB_RUN_NUMBER && GITHUB_RUN_ID
     ? `${GITHUB_WORKFLOW} #${GITHUB_RUN_NUMBER} (${GITHUB_RUN_ID})`
     : 'local';
 
-  const sauceOptions = {
-    name: 'Trix',
-    build: buildId,
-    // Use tunnelName for SC5 (tunnelIdentifier is SC4 legacy)
-    ...(SAUCE_TUNNEL_IDENTIFIER && { tunnelName: SAUCE_TUNNEL_IDENTIFIER }),
-  };
+  // Starts Sauce Connect, and opens tests at this machine's IP address instead of localhost
+  const sauceLabsLauncher = createSauceLabsLauncher(
+    { user: SAUCE_USERNAME, key: SAUCE_ACCESS_KEY, region: SAUCE_REGION || 'us' },
+    { name: 'Trix', build },
+  );
 
   return [
-    webdriverLauncher({
-      ...sauceLabsConfig,
-      capabilities: {
-        browserName: 'chrome',
-        browserVersion: 'latest',
-        platformName: 'Windows 10',
-        'sauce:options': sauceOptions,
-      },
+    sauceLabsLauncher({
+      browserName: 'chrome',
+      browserVersion: 'latest',
+      platformName: 'Windows 10',
     }),
-    webdriverLauncher({
-      ...sauceLabsConfig,
-      capabilities: {
-        browserName: 'firefox',
-        browserVersion: 'latest',
-        platformName: 'Windows 10',
-        'moz:debuggerAddress': true,  // Required for SauceLabs Firefox
-        'sauce:options': sauceOptions,
-      },
+    sauceLabsLauncher({
+      browserName: 'firefox',
+      browserVersion: 'latest',
+      platformName: 'Windows 10',
+      'moz:debuggerAddress': true,  // Required for SauceLabs Firefox
     }),
-    webdriverLauncher({
-      ...sauceLabsConfig,
-      capabilities: {
-        browserName: 'MicrosoftEdge',
-        browserVersion: 'latest',
-        platformName: 'Windows 10',
-        'sauce:options': sauceOptions,
-      },
+    sauceLabsLauncher({
+      browserName: 'MicrosoftEdge',
+      browserVersion: 'latest',
+      platformName: 'Windows 10',
     }),
     // Android emulator - Chrome browser
-    webdriverLauncher({
-      ...sauceLabsConfig,
-      capabilities: {
-        browserName: 'chrome',
-        platformName: 'Android',
-        'appium:deviceName': 'Android GoogleAPI Emulator',
-        'appium:platformVersion': '14.0',
-        'appium:automationName': 'UiAutomator2',
-        'sauce:options': sauceOptions,
-      },
+    sauceLabsLauncher({
+      browserName: 'chrome',
+      platformName: 'Android',
+      'appium:deviceName': 'Android GoogleAPI Emulator',
+      'appium:platformVersion': '14.0',
+      'appium:automationName': 'UiAutomator2',
     }),
   ];
 };
@@ -131,7 +94,7 @@ function isLoopback(address) {
 }
 
 // Enable real-time progress reporting for local dev (single browser)
-const localDev = !sauceLabsConfig && !process.env.CI;
+const localDev = !useSauceLabs && !process.env.CI;
 
 export default {
   // The test file(s)
@@ -140,12 +103,8 @@ export default {
   // Serve files from project root
   rootDir: '.',
 
-  // Browsers open this address, so it must be reachable through Sauce Connect.
-  // Use the machine's IP address on Sauce Labs, and localhost elsewhere.
-  hostname: sauceLabsConfig ? await internalIpV4() : 'localhost',
-
   // Refuse connections from other machines unless Sauce Connect needs to reach the server
-  plugins: sauceLabsConfig ? [] : [
+  plugins: useSauceLabs ? [] : [
     {
       name: 'loopback-only',
       serverStart({ server }) {
@@ -160,7 +119,7 @@ export default {
   nodeResolve: true,
 
   // Browser configuration - SauceLabs if credentials available, otherwise Playwright
-  browsers: sauceLabsConfig ? await createSauceLabsLaunchers() : defaultBrowsers,
+  browsers: useSauceLabs ? await createSauceLabsLaunchers() : defaultBrowsers,
 
   // Timeouts (generous for SauceLabs network latency and slow tests)
   browserStartTimeout: 120000,
@@ -168,7 +127,7 @@ export default {
   testsFinishTimeout: 600000,
 
   // Parallel browser execution
-  concurrency: sauceLabsConfig ? 4 : 1,
+  concurrency: useSauceLabs ? 4 : 1,
 
   // Use static logging for real-time progress (local dev only)
   staticLogging: localDev,

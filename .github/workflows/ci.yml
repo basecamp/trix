@@ -18,7 +18,6 @@ env:
   SAUCE_USERNAME: ${{ secrets.SAUCE_USERNAME }}
   SAUCE_ACCESS_KEY: ${{ secrets.SAUCE_ACCESS_KEY }}
   SAUCE_REGION: us
-  SAUCE_TUNNEL_IDENTIFIER: trix-${{ github.run_id }}
 
 jobs:
   lint-actions:
@@ -55,15 +54,6 @@ jobs:
           cache: "yarn"
       - name: Install Dependencies
         run: yarn install --frozen-lockfile
-      - name: Start Sauce Connect
-        if: ${{ env.SAUCE_ACCESS_KEY != '' }}
-        uses: saucelabs/sauce-connect-action@cb88b508c6f9ff4d84490093733315dbd55de022 # v3
-        with:
-          username: ${{ env.SAUCE_USERNAME }}
-          accessKey: ${{ env.SAUCE_ACCESS_KEY }}
-          tunnelName: ${{ env.SAUCE_TUNNEL_IDENTIFIER }}
-          region: ${{ env.SAUCE_REGION }}
-          proxyLocalhost: allow
       - name: Install Playwright Browsers
         if: ${{ env.SAUCE_ACCESS_KEY == '' }}
         run: npx playwright install --with-deps chromium
