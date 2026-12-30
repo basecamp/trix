@@ -101,6 +101,51 @@ testGroup("Custom element API", { template: "editor_empty" }, () => {
     assert.deepEqual(events, [ "trix-attachment-edit", "trix-change" ])
   })
 
+  test("changing only an image preview does not trigger trix-change", () => {
+    insertImageAttachment()
+    const element = getEditorElement()
+    const [ attachment ] = getComposition().getAttachments()
+    const value = element.value
+    const previewURL = TEST_IMAGE_URL + "#preview"
+    let changes = 0
+    element.addEventListener("trix-change", () => changes++)
+
+    attachment.setPreviewURL(previewURL)
+
+    assert.equal(element.querySelector("img").src, previewURL)
+    assert.equal(element.value, value)
+    assert.equal(changes, 0)
+
+    attachment.setAttribute("alt", "New description")
+    assert.ok(element.value.includes("New description"))
+    assert.equal(changes, 1)
+  })
+
+  testIf(TrixEditorElement.formAssociated, "changing only an image preview preserves custom validation", () => {
+    insertImageAttachment()
+    const element = getEditorElement()
+    const [ attachment ] = getComposition().getAttachments()
+    element.setCustomValidity("An image description is required")
+
+    attachment.setPreviewURL(TEST_IMAGE_URL + "#preview")
+
+    assert.equal(element.validity.customError, true)
+    assert.equal(element.validationMessage, "An image description is required")
+  })
+
+  test("changing the preview of a linked image without a URL updates the form value", () => {
+    insertImageAttachment({ contentType: "image/gif", href: "/download" })
+    const element = getEditorElement()
+    const [ attachment ] = getComposition().getAttachments()
+    const values = []
+    element.addEventListener("trix-change", () => values.push(element.value))
+
+    attachment.setPreviewURL(TEST_IMAGE_URL)
+
+    assert.ok(element.value.includes(TEST_IMAGE_URL))
+    assert.deepEqual(values, [ element.value ])
+  })
+
   test("editing the document in a trix-attachment-add handler doesn't trigger trix-attachment-add again", () => {
     const element = getEditorElement()
     const composition = getComposition()
