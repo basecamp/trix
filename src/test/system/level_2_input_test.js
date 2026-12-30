@@ -72,6 +72,39 @@ const performInputTypeUsingExecCommand = async (command, { inputType, data }) =>
 }
 
 testGroup("Level 2 Input", testOptions, () => {
+  const pressShiftShortcut = (key, code) => {
+    const modifier = /Mac|^iP/.test(navigator.platform) ? "metaKey" : "ctrlKey"
+    return !triggerEvent(getEditorElement(), "keydown", { key, code, shiftKey: true, [modifier]: true })
+  }
+
+  for (const key of [ "z", "Z" ]) {
+    test(`redoing with a shifted ${key} keyboard command`, async () => {
+      await typeCharacters("abc")
+      const typed = getDocument().copy()
+      await clickToolbarButton({ action: "undo" })
+      assert.notOk(getDocument().isEqualTo(typed))
+
+      assert.ok(pressShiftShortcut(key, "KeyZ"))
+      assert.ok(getDocument().isEqualTo(typed))
+    })
+  }
+
+  test("matching a shifted number row shortcut", () => {
+    getToolbarElement().querySelector("[data-trix-attribute='strike']").dataset.trixKey = "shift+5"
+
+    assert.ok(pressShiftShortcut("%", "Digit5"))
+    assert.ok(isToolbarButtonActive({ attribute: "strike" }))
+  })
+
+  test("preferring an exact shifted shortcut", () => {
+    getToolbarElement().querySelector("[data-trix-attribute='bold']").dataset.trixKey = "shift+5"
+    getToolbarElement().querySelector("[data-trix-attribute='strike']").dataset.trixKey = "shift+%"
+
+    assert.ok(pressShiftShortcut("%", "Digit5"))
+    assert.ok(isToolbarButtonActive({ attribute: "strike" }))
+    assert.notOk(isToolbarButtonActive({ attribute: "bold" }))
+  })
+
   test("insertText", async () => {
     await performInputTypeUsingExecCommand("insertText", { inputType: "insertText", data: "abc" })
     expectDocument("abc\n")
