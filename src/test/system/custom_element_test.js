@@ -688,6 +688,26 @@ testGroup("form property references its <form>", { template: "editors_with_forms
     assert.equal(editor.validity.customError, true)
     assert.equal(editor.validationMessage, "A custom validation message")
   })
+
+  testIf(TrixEditorElement.formAssociated, "keeps a custom validation message after editing", async () => {
+    const editor = document.getElementById("editor-with-ancestor-form")
+    editor.required = true
+    editor.setCustomValidity("A custom validation message")
+    editor.focus()
+
+    await typeCharacters("a")
+
+    assert.equal(editor.validity.valueMissing, false)
+    assert.equal(editor.validity.customError, true)
+    assert.equal(editor.validationMessage, "A custom validation message")
+    assert.equal(editor.form.checkValidity(), false)
+
+    editor.setCustomValidity("")
+
+    assert.equal(editor.validity.customError, false)
+    assert.equal(editor.validationMessage, "")
+    assert.equal(editor.form.checkValidity(), true)
+  })
 })
 
 const configureInputAssociated = ({ target }) => target.willCreateInput = false
