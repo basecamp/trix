@@ -21,6 +21,10 @@ const EVENT_HANDLER_ATTRIBUTE_PATTERN = /^on/i
 // that allows only one.
 const attributePurifier = DOMPurify()
 
+const configureAttributePurifier = (purifyOptions) => {
+  attributePurifier.setConfig(Object.assign({}, config.dompurify, purifyOptions, { TRUSTED_TYPES_POLICY: null }))
+}
+
 DOMPurify.addHook("uponSanitizeAttribute", function (node, data) {
   if (data.attrName === "data-trix-serialized-attributes") {
     data.keepAttr = false
@@ -58,7 +62,7 @@ export default class HTMLSanitizer extends BasicObject {
   }
 
   static createAttributeValidator() {
-    attributePurifier.setConfig(Object.assign({}, config.dompurify, { TRUSTED_TYPES_POLICY: null }))
+    configureAttributePurifier()
 
     return (element, name, value) => {
       if (EVENT_HANDLER_ATTRIBUTE_PATTERN.test(name)) {
@@ -69,14 +73,20 @@ export default class HTMLSanitizer extends BasicObject {
     }
   }
 
+  static isValidHref(value, purifyOptions) {
+    configureAttributePurifier(purifyOptions)
+    return attributePurifier.isValidAttribute("a", "href", value)
+  }
+
   static sanitize(html, options) {
     const sanitizer = new this(html, options)
     sanitizer.sanitize()
     return sanitizer
   }
 
-  constructor(html, { allowedAttributes, forbiddenProtocols, forbiddenElements, purifyOptions } = {}) {
+  constructor(html, options = {}) {
     super(...arguments)
+    const { allowedAttributes, forbiddenProtocols, forbiddenElements, purifyOptions } = Object.assign(Object.create(null), options)
     this.allowedAttributes = allowedAttributes || DEFAULT_ALLOWED_ATTRIBUTES
     this.templateAllowedAttributes = this.allowedAttributes.concat(TEMPLATE_PRESENTATIONAL_ATTRIBUTES)
     this.forbiddenProtocols = forbiddenProtocols || DEFAULT_FORBIDDEN_PROTOCOLS
@@ -89,8 +99,12 @@ export default class HTMLSanitizer extends BasicObject {
     this.sanitizeElements()
     this.normalizeListElementNesting()
     const purifyConfig = Object.assign({}, config.dompurify, this.purifyOptions)
-    DOMPurify.setConfig(purifyConfig)
-    this.body = DOMPurify.sanitize(this.body)
+    try {
+      DOMPurify.setConfig(purifyConfig)
+      this.body = DOMPurify.sanitize(this.body)
+    } finally {
+      DOMPurify.clearConfig()
+    }
 
     return this.body
   }

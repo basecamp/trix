@@ -10,8 +10,8 @@ import {
 } from "trix/core/helpers"
 
 export default class Block extends TrixObject {
-  static fromJSON(blockJSON) {
-    const text = Text.fromJSON(blockJSON.text)
+  static fromJSON(blockJSON, purifyOptions) {
+    const text = Text.fromJSON(blockJSON.text, purifyOptions)
     return new this(text, blockJSON.attributes, blockJSON.htmlAttributes)
   }
 

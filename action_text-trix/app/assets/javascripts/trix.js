@@ -3762,6 +3762,11 @@ $\
   // so it needs no Trusted Types policy, and a second "dompurify" policy would violate a CSP
   // that allows only one.
   const attributePurifier = purify_default();
+  const configureAttributePurifier = purifyOptions => {
+    attributePurifier.setConfig(Object.assign({}, dompurify, purifyOptions, {
+      TRUSTED_TYPES_POLICY: null
+    }));
+  };
   purify_default.addHook("uponSanitizeAttribute", function (node, data) {
     if (data.attrName === "data-trix-serialized-attributes") {
       data.keepAttr = false;
@@ -3794,9 +3799,7 @@ $\
       element.innerHTML = sanitizedHtml;
     }
     static createAttributeValidator() {
-      attributePurifier.setConfig(Object.assign({}, dompurify, {
-        TRUSTED_TYPES_POLICY: null
-      }));
+      configureAttributePurifier();
       return (element, name, value) => {
         if (EVENT_HANDLER_ATTRIBUTE_PATTERN.test(name)) {
           return false;
@@ -3805,19 +3808,24 @@ $\
         }
       };
     }
+    static isValidHref(value, purifyOptions) {
+      configureAttributePurifier(purifyOptions);
+      return attributePurifier.isValidAttribute("a", "href", value);
+    }
     static sanitize(html, options) {
       const sanitizer = new this(html, options);
       sanitizer.sanitize();
       return sanitizer;
     }
     constructor(html) {
-      let {
+      let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      super(...arguments);
+      const {
         allowedAttributes,
         forbiddenProtocols,
         forbiddenElements,
         purifyOptions
-      } = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-      super(...arguments);
+      } = Object.assign(Object.create(null), options);
       this.allowedAttributes = allowedAttributes || DEFAULT_ALLOWED_ATTRIBUTES;
       this.templateAllowedAttributes = this.allowedAttributes.concat(TEMPLATE_PRESENTATIONAL_ATTRIBUTES);
       this.forbiddenProtocols = forbiddenProtocols || DEFAULT_FORBIDDEN_PROTOCOLS;
@@ -3829,8 +3837,12 @@ $\
       this.sanitizeElements();
       this.normalizeListElementNesting();
       const purifyConfig = Object.assign({}, dompurify, this.purifyOptions);
-      purify_default.setConfig(purifyConfig);
-      this.body = purify_default.sanitize(this.body);
+      try {
+        purify_default.setConfig(purifyConfig);
+        this.body = purify_default.sanitize(this.body);
+      } finally {
+        purify_default.clearConfig();
+      }
       return this.body;
     }
     getHTML() {
@@ -4097,7 +4109,7 @@ $\
     getHref() {
       if (!htmlContainsTagName(this.attachment.getContent(), "a")) {
         const href = this.attachment.getHref();
-        if (href && purify_default.isValidAttribute("a", "href", href)) {
+        if (href && HTMLSanitizer.isValidHref(href)) {
           return href;
         }
       }
@@ -7088,10 +7100,10 @@ $\
       constructor.type = type;
       this.types[type] = constructor;
     }
-    static fromJSON(pieceJSON) {
+    static fromJSON(pieceJSON, purifyOptions) {
       const constructor = this.types[pieceJSON.type];
       if (constructor) {
-        return constructor.fromJSON(pieceJSON);
+        return constructor.fromJSON(pieceJSON, purifyOptions);
       }
     }
     constructor(value) {
@@ -7447,11 +7459,11 @@ $\
   Piece.registerType("attachment", AttachmentPiece);
 
   class StringPiece extends Piece {
-    static fromJSON(pieceJSON) {
+    static fromJSON(pieceJSON, purifyOptions) {
       const attributes = {
         ...pieceJSON.attributes
       };
-      if (attributes.href && !purify_default.isValidAttribute("a", "href", attributes.href)) {
+      if (attributes.href && !HTMLSanitizer.isValidHref(attributes.href, purifyOptions)) {
         delete attributes.href;
       }
       return new this(pieceJSON.string, attributes);
@@ -7720,8 +7732,8 @@ $\
       const piece = new StringPiece(string, attributes);
       return new this([piece]);
     }
-    static fromJSON(textJSON) {
-      const pieces = Array.from(textJSON).map(pieceJSON => Piece.fromJSON(pieceJSON));
+    static fromJSON(textJSON, purifyOptions) {
+      const pieces = Array.from(textJSON).map(pieceJSON => Piece.fromJSON(pieceJSON, purifyOptions));
       return new this(pieces);
     }
     constructor() {
@@ -7911,8 +7923,8 @@ $\
   }
 
   class Block extends TrixObject {
-    static fromJSON(blockJSON) {
-      const text = Text.fromJSON(blockJSON.text);
+    static fromJSON(blockJSON, purifyOptions) {
+      const text = Text.fromJSON(blockJSON.text, purifyOptions);
       return new this(text, blockJSON.attributes, blockJSON.htmlAttributes);
     }
     constructor(text, attributes, htmlAttributes) {
@@ -8192,8 +8204,8 @@ $\
   };
 
   class Document extends TrixObject {
-    static fromJSON(documentJSON) {
-      const blocks = Array.from(documentJSON).map(blockJSON => Block.fromJSON(blockJSON));
+    static fromJSON(documentJSON, purifyOptions) {
+      const blocks = Array.from(documentJSON).map(blockJSON => Block.fromJSON(blockJSON, purifyOptions));
       return new this(blocks);
     }
     static fromString(string, textAttributes) {
@@ -8950,11 +8962,12 @@ $\
       return parser;
     }
     constructor(html) {
-      let {
+      let options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+      super(...arguments);
+      const {
         referenceElement,
         purifyOptions
-      } = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-      super(...arguments);
+      } = Object.assign(Object.create(null), options);
       this.html = html;
       this.referenceElement = referenceElement;
       this.purifyOptions = purifyOptions;
@@ -8963,7 +8976,7 @@ $\
       this.processedElements = [];
     }
     getDocument() {
-      return Document.fromJSON(this.blocks);
+      return Document.fromJSON(this.blocks, this.purifyOptions);
     }
 
     // HTML parsing
@@ -13283,7 +13296,7 @@ $\
     }
     isSafeAttribute(input) {
       if (input.hasAttribute("data-trix-validate-href")) {
-        return purify_default.isValidAttribute("a", "href", input.value);
+        return HTMLSanitizer.isValidHref(input.value);
       } else {
         return true;
       }

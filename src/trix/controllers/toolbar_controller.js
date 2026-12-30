@@ -2,7 +2,7 @@ import BasicObject from "trix/core/basic_object"
 
 import { findClosestElementFromNode, handleEvent, triggerEvent } from "trix/core/helpers"
 
-import DOMPurify from "dompurify"
+import HTMLSanitizer from "trix/models/html_sanitizer"
 
 const attributeButtonSelector = "[data-trix-attribute]"
 const actionButtonSelector = "[data-trix-action]"
@@ -223,7 +223,7 @@ export default class ToolbarController extends BasicObject {
 
   isSafeAttribute(input) {
     if (input.hasAttribute("data-trix-validate-href")) {
-      return DOMPurify.isValidAttribute("a", "href", input.value)
+      return HTMLSanitizer.isValidHref(input.value)
     } else {
       return true
     }

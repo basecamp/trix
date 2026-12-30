@@ -5,6 +5,7 @@ import {
   testGroup,
 } from "test/test_helper"
 
+import DOMPurify from "dompurify"
 import { HTMLSanitizer } from "../../trix/models"
 import * as config from "../../trix/config"
 
@@ -182,6 +183,57 @@ testGroup("HTMLSanitizer", () => {
     assert.equal(HTMLSanitizer.sanitize(html).getHTML(), "<div>a</div><div>b</div>")
   })
 
+  test("ignores options inherited from Object.prototype", () => {
+    const inherited = {
+      allowedAttributes: [ "title" ],
+      forbiddenProtocols: [],
+      forbiddenElements: [],
+      purifyOptions: { ADD_TAGS: [ "custom-tag" ] },
+    }
+
+    withObjectPrototype(inherited, () => {
+      const sanitizer = new HTMLSanitizer("<div title=\"leaked\"><a href=\"javascript:alert(1)\">link</a><form></form><custom-tag>x</custom-tag></div>")
+      sanitizer.sanitizeElements()
+
+      assert.notOk(sanitizer.body.querySelector("div").hasAttribute("title"), "inherited allowedAttributes was used")
+      assert.notOk(sanitizer.body.querySelector("a").hasAttribute("href"), "inherited forbiddenProtocols was used")
+      assert.notOk(sanitizer.body.querySelector("form"), "inherited forbiddenElements was used")
+      assert.deepEqual(sanitizer.purifyOptions, {})
+
+      const sanitized = HTMLSanitizer.sanitize("<custom-tag>x</custom-tag>").getHTML()
+      assert.equal(sanitized, "x")
+    })
+  })
+
+  test("ignores inherited options when an options object is passed", () => {
+    withObjectPrototype({ allowedAttributes: [ "title" ], purifyOptions: { ADD_TAGS: [ "custom-tag" ] } }, () => {
+      const sanitized = HTMLSanitizer.sanitize("<div title=\"leaked\" class=\"kept\"><custom-tag>x</custom-tag></div>", { allowedAttributes: [ "class" ] }).getHTML()
+      assert.equal(sanitized, "<div class=\"kept\">x</div>")
+    })
+  })
+
+  test("clears DOMPurify config after sanitizing", () => {
+    try {
+      HTMLSanitizer.sanitize("<a href=\"custom:value\">link</a>", { purifyOptions: { ALLOWED_URI_REGEXP: /^custom:/ } })
+      assert.notOk(DOMPurify.isValidAttribute("a", "href", "custom:value"))
+    } finally {
+      DOMPurify.clearConfig()
+    }
+  })
+
+  test("clears DOMPurify config when it can't be applied", () => {
+    const purifyOptions = { ALLOWED_URI_REGEXP: /^custom:/, TRUSTED_TYPES_POLICY: {} }
+
+    try {
+      // DOMPurify keeps the rules it last parsed unless its config is cleared
+      DOMPurify.isValidAttribute("a", "href", "custom:value")
+      assert.throws(() => HTMLSanitizer.sanitize("<a href=\"custom:value\">link</a>", { purifyOptions }))
+      assert.notOk(DOMPurify.isValidAttribute("a", "href", "custom:value"))
+    } finally {
+      DOMPurify.clearConfig()
+    }
+  })
+
   test("leaves malformed attachment JSON alone", () => {
     const html = "<figure data-trix-attachment=\"{&quot;x:}<\" data-trix-attributes=\"<>\"></figure>"
     const figure = HTMLSanitizer.sanitize(html).body.querySelector("figure")
@@ -280,6 +332,20 @@ testGroup("HTMLSanitizer", () => {
 
 const withDOMPurifyConfig = (attrConfig = {}, fn) => {
   withConfig("dompurify", attrConfig, fn)
+}
+
+const withObjectPrototype = (properties = {}, fn) => {
+  const keys = Object.keys(properties)
+  try {
+    keys.forEach((key) => {
+      Object.prototype[key] = properties[key]
+    })
+    fn()
+  } finally {
+    keys.forEach((key) => {
+      delete Object.prototype[key]
+    })
+  }
 }
 
 const withConfig = (section, newConfig = {}, fn) => {

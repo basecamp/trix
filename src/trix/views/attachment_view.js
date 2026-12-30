@@ -3,7 +3,6 @@ import { ZERO_WIDTH_SPACE } from "trix/constants"
 import { callDocumentMethod, copyObject, escapeAngleBracketsInJSON, makeElement } from "trix/core/helpers"
 import ObjectView from "trix/views/object_view"
 import HTMLSanitizer from "trix/models/html_sanitizer"
-import DOMPurify from "dompurify"
 
 const { css } = config
 
@@ -128,7 +127,7 @@ export default class AttachmentView extends ObjectView {
   getHref() {
     if (!htmlContainsTagName(this.attachment.getContent(), "a")) {
       const href = this.attachment.getHref()
-      if (href && DOMPurify.isValidAttribute("a", "href", href)) {
+      if (href && HTMLSanitizer.isValidHref(href)) {
         return href
       }
     }

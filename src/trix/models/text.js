@@ -20,8 +20,8 @@ export default class Text extends TrixObject {
     return new this([ piece ])
   }
 
-  static fromJSON(textJSON) {
-    const pieces = Array.from(textJSON).map((pieceJSON) => Piece.fromJSON(pieceJSON))
+  static fromJSON(textJSON, purifyOptions) {
+    const pieces = Array.from(textJSON).map((pieceJSON) => Piece.fromJSON(pieceJSON, purifyOptions))
     return new this(pieces)
   }
 

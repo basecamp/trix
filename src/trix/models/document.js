@@ -10,8 +10,8 @@ import ObjectMap from "trix/core/collections/object_map"
 import { arraysAreEqual, getBlockConfig, normalizeRange, rangeIsCollapsed } from "trix/core/helpers"
 
 export default class Document extends TrixObject {
-  static fromJSON(documentJSON) {
-    const blocks = Array.from(documentJSON).map((blockJSON) => Block.fromJSON(blockJSON))
+  static fromJSON(documentJSON, purifyOptions) {
+    const blocks = Array.from(documentJSON).map((blockJSON) => Block.fromJSON(blockJSON, purifyOptions))
     return new this(blocks)
   }
 

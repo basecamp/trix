@@ -165,6 +165,41 @@ testGroup("HTMLParser", () => {
     assert.documentHTMLEqual(HTMLParser.parse(html).getDocument(), expectedHTML)
   })
 
+  test("keeps link hrefs allowed by the configured DOMPurify options", () => {
+    withConfig("dompurify", { ALLOWED_URI_REGEXP: /^(?:https?|custom):/ }, () => {
+      const html = "<a href=\"custom:value\">custom</a> <a href=\"other:value\">other</a>"
+      const [ custom, , other ] = HTMLParser.parse(html).getDocument().getBlockAtIndex(0).text.getPieces()
+      assert.equal(custom.getAttribute("href"), "custom:value")
+      assert.notOk(other?.hasAttribute("href"))
+    })
+  })
+
+  test("keeps link hrefs allowed by the DOMPurify options passed to parse", () => {
+    const html = "<a href=\"custom:value\">custom</a> <a href=\"other:value\">other</a>"
+    const purifyOptions = { ALLOWED_URI_REGEXP: /^custom:/ }
+    const [ custom, , other ] = HTMLParser.parse(html, { purifyOptions }).getDocument().getBlockAtIndex(0).text.getPieces()
+    assert.equal(custom.getAttribute("href"), "custom:value")
+    assert.notOk(other?.hasAttribute("href"))
+  })
+
+  test("ignores options inherited from Object.prototype", () => {
+    const inherited = {
+      referenceElement: document.createElement("div"),
+      purifyOptions: { FORBID_TAGS: [ "strong" ] },
+    }
+    let parser
+    let parsedDocument
+
+    withObjectPrototype(inherited, () => {
+      parser = new HTMLParser("<div><strong>bold</strong></div>")
+      parsedDocument = HTMLParser.parse("<div><strong>bold</strong></div>").getDocument()
+    })
+
+    assert.equal(parser.referenceElement, undefined)
+    assert.equal(parser.purifyOptions, undefined)
+    assert.documentHTMLEqual(parsedDocument, "<div><!--block--><strong>bold</strong></div>")
+  })
+
   test("does not apply a parsed stylesheet to the host page", () => {
     const html = "<style>[data-trix-host-secret^=\"K\"] { --trix-host-styled: yes }</style><span>abc</span>"
     assert.notOk(hostPageStyledWhileParsing(html), "stylesheet matched a host page element")
@@ -449,6 +484,20 @@ const withTextAttributeConfig = (attrConfig = {}, fn) => {
   withConfig("textAttributes", attrConfig, fn)
 }
 
+const withObjectPrototype = (properties = {}, fn) => {
+  const keys = Object.keys(properties)
+  try {
+    keys.forEach((key) => {
+      Object.prototype[key] = properties[key]
+    })
+    fn()
+  } finally {
+    keys.forEach((key) => {
+      delete Object.prototype[key]
+    })
+  }
+}
+
 const withConfig = (section, newConfig = {}, fn) => {
   const originalConfig = Object.assign({}, config[section])
   const copy = (section, properties) => {
@@ -465,7 +514,8 @@ const withConfig = (section, newConfig = {}, fn) => {
     copy(section, newConfig)
     fn()
   } finally {
-    copy(section, originalConfig)
+    Object.keys(config[section]).forEach((key) => delete config[section][key])
+    Object.assign(config[section], originalConfig)
   }
 }
 
