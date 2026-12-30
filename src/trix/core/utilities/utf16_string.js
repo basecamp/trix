@@ -103,7 +103,20 @@ if (hasArrayFrom && hasStringCodePointAt) {
 
 // Creates a string based on an array of numeric code points.
 if (hasStringFromCodePoint) {
-  ucs2encode = (array) => String.fromCodePoint(...Array.from(array || []))
+  // Spreading a long array into a single call exceeds the engine's argument
+  // limit and throws a RangeError, so encode the code points in chunks.
+  const chunkSize = 8192
+
+  ucs2encode = function(array) {
+    const codepoints = Array.from(array || [])
+    let string = ""
+
+    for (let index = 0; index < codepoints.length; index += chunkSize) {
+      string += String.fromCodePoint(...codepoints.slice(index, index + chunkSize))
+    }
+
+    return string
+  }
 } else {
   ucs2encode = function(array) {
     const characters = (() => {
