@@ -394,6 +394,12 @@ var document = element.editor.getDocument()
 document.toString()  // is a JavaScript string
 ```
 
+By default, attachments are represented by an object replacement character (`￼`) in the string. Pass `includeAttachmentCaptions: true` to include each attachment's caption in place of that character instead. Attachments without a caption keep the object replacement character.
+
+```js
+document.toString({ includeAttachmentCaptions: true })
+```
+
 ### Immutability and Equality
 
 Documents are immutable values. Each change you make in an editor replaces the previous document with a new document. Capturing a snapshot of the editor’s content is as simple as keeping a reference to its document, since that document will never change over time. (This is how Trix implements undo.)

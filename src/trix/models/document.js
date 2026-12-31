@@ -759,8 +759,8 @@ export default class Document extends TrixObject {
     return new this.constructor(blocks)
   }
 
-  toString() {
-    return this.blockList.toString()
+  toString(options) {
+    return this.getBlocks().map((block) => block.toString(options)).join("")
   }
 
   toJSON() {

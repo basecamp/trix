@@ -172,8 +172,8 @@ export default class Block extends TrixObject {
     }
   }
 
-  toString() {
-    return this.text.toString()
+  toString(options) {
+    return this.text.toString(options)
   }
 
   toJSON() {
