@@ -52,7 +52,13 @@ export default class AttachmentPiece extends Piece {
     return super.isEqualTo(piece) && this.attachment.id === piece?.attachment?.id
   }
 
-  toString() {
+  toString({ includeAttachmentCaptions } = {}) {
+    if (includeAttachmentCaptions) {
+      const caption = this.getCaption()
+      if (caption) {
+        return caption
+      }
+    }
     return OBJECT_REPLACEMENT_CHARACTER
   }
 

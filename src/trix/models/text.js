@@ -222,8 +222,8 @@ export default class Text extends TrixObject {
     return this.copyWithPieceList(pieceList)
   }
 
-  toString() {
-    return this.pieceList.toString()
+  toString(options) {
+    return this.getPieces().map((piece) => piece.toString(options)).join("")
   }
 
   toJSON() {

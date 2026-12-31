@@ -5,6 +5,7 @@ import Block from "trix/models/block"
 import Attachment from "trix/models/attachment"
 import Document from "trix/models/document"
 import HTMLParser from "trix/models/html_parser"
+import { OBJECT_REPLACEMENT_CHARACTER } from "trix/constants"
 
 testGroup("Document", () => {
   const createDocumentWithAttachment = function (attachment) {
@@ -25,6 +26,23 @@ testGroup("Document", () => {
     assert.equal(document.getStringAtRange([ 0, 2 ]), "He")
     assert.equal(document.getStringAtRange([ 0, 3 ]), "Hey")
     assert.equal(document.getStringAtRange([ 0, 4 ]), "Hey\n")
+  })
+
+  test("toString includes attachment captions when requested", () => {
+    const attachment = new Attachment({ url: "a" })
+    const text = Text.textForStringWithAttributes("before ")
+      .appendText(Text.textForAttachmentWithAttributes(attachment, { caption: "a caption" }))
+      .appendText(Text.textForStringWithAttributes(" after"))
+    const document = new Document([ new Block(text) ])
+
+    assert.equal(document.toString(), `before ${OBJECT_REPLACEMENT_CHARACTER} after\n`)
+    assert.equal(document.toString({ includeAttachmentCaptions: true }), "before a caption after\n")
+  })
+
+  test("toString keeps the object replacement character for attachments without a caption", () => {
+    const document = createDocumentWithAttachment(new Attachment({ url: "a" }))
+
+    assert.equal(document.toString({ includeAttachmentCaptions: true }), `${OBJECT_REPLACEMENT_CHARACTER}\n`)
   })
 
   test("findRangesForTextAttribute", () => {
